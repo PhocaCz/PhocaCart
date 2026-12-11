@@ -4,8 +4,11 @@
 		<element>com_phocacart</element>
 		<type>component</type>
 		<version>6.2.0</version>
-		<note>
-			<item><![CDATA[Maintenance release.]]></item>
-		</note>
+		<addition>
+			<item><![CDATA[Added support for Booking feature]]></item>
+		</addition>
+		<change>
+			<item><![CDATA[AI libraries updated]]></item>
+		</change>
 	</changelog>
 </changelogs>
