@@ -304,6 +304,24 @@
 				"title": "COM_PHOCACART_BULK_PRICE_EDITOR"
 			},
 			"45": {
+				"image": "class:calendar",
+				"view": "phocacartsubscriptions",
+				"link": "option=com_phocacart&amp;view=phocacartsubscriptions",
+				"title": "COM_PHOCACART_SUBSCRIPTIONS"
+			},
+			"46": {
+				"image": "class:calendar",
+				"view": "phocacartbookings",
+				"link": "option=com_phocacart&amp;view=phocacartbookings",
+				"title": "COM_PHOCACART_BOOKINGS"
+			},
+			"47": {
+				"image": "class:calendar",
+				"view": "phocacartbookingslots",
+				"link": "option=com_phocacart&amp;view=phocacartbookingslots",
+				"title": "COM_PHOCACART_BOOKING_SLOTS"
+			},
+			"48": {
 				"image": "class:info",
 				"view": "phocacartinfo",
 				"link": "option=com_phocacart&amp;view=phocacartinfo",
@@ -350,7 +368,6 @@
 		"Phoca Cart Extensions": {
 			"Phoca Cart Extensions": "https://www.phoca.cz/phocacart-extensions"
 		}
-	}
-	
-	
+	},
+	"projectBranch": "master"
 }

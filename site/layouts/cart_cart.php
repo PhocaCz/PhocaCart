@@ -121,6 +121,12 @@ if (!empty($d['fullitems'])) {
 	echo '</div>';// end row
 
 	foreach($d['fullitems'][1] as $k => $v) {
+
+		// Info about Key Product (product with attributes - advanced stock managment)
+		// $productKeyInfo = PhocacartAttribute::getCombinationsDataByKey($v['idkey']);
+		// echo $productKeyInfo['sku'];
+
+
 		$link = PhocacartRoute::getItemRoute((int)$v['id'], (int)$v['catid'], $v['alias']);
 		if ($v['netto']) {
 			$priceItem = (int)$v['quantity'] * $v['netto'];
@@ -128,8 +134,6 @@ if (!empty($d['fullitems'])) {
 			$priceItem = (int)$v['quantity'] * $v['brutto'];
 		}
 		$priceItem = $price->getPriceFormat($priceItem);
-
-
 		// echo '<tr>';
 		echo '<div class="'.$r.' ph-cart-cart-row-item">';
 		// Display image next to product title

@@ -2,12 +2,12 @@
 <extension type="component" method="upgrade" version="6.0">
 	<name>com_phocacart</name>
 	<author>Jan Pavelka (www.phoca.cz)</author>
-	<creationDate>01/10/2026</creationDate>
+	<creationDate>11/12/2026</creationDate>
 	<authorEmail></authorEmail>
 	<authorUrl>https://www.phoca.cz</authorUrl>
 	<copyright>Jan Pavelka</copyright>
 	<license>GNU/GPL</license>
-	<version>6.1.9</version>
+	<version>6.2.0</version>
 	<description>COM_PHOCACART_XML_DESCRIPTION</description>
 	<namespace path="src">Phoca\Component\PhocaCart</namespace>
 	<scriptfile>script.php</scriptfile>
@@ -106,6 +106,9 @@
 				<menu img="class:sections" alt="COM_PHOCACART_SECTIONS" view="phocacartsections" link="option=com_phocacart&amp;view=phocacartsections">COM_PHOCACART_SECTIONS</menu>
 				<menu img="class:units" alt="COM_PHOCACART_UNITS" view="phocacartunits" link="option=com_phocacart&amp;view=phocacartunits">COM_PHOCACART_UNITS</menu>
 				<menu img="class:bulkprices" alt="COM_PHOCACART_BULK_PRICE_EDITOR" view="phocacartbulkprices" link="option=com_phocacart&amp;view=phocacartbulkprices">COM_PHOCACART_BULK_PRICE_EDITOR</menu>
+				<menu img="class:calendar" alt="COM_PHOCACART_SUBSCRIPTIONS" view="phocacartsubscriptions" link="option=com_phocacart&amp;view=phocacartsubscriptions">COM_PHOCACART_SUBSCRIPTIONS</menu>
+				<menu img="class:calendar" alt="COM_PHOCACART_BOOKINGS" view="phocacartbookings" link="option=com_phocacart&amp;view=phocacartbookings">COM_PHOCACART_BOOKINGS</menu>
+				<menu img="class:calendar" alt="COM_PHOCACART_BOOKING_SLOTS" view="phocacartbookingslots" link="option=com_phocacart&amp;view=phocacartbookingslots">COM_PHOCACART_BOOKING_SLOTS</menu>
 				<menu img="class:info" alt="COM_PHOCACART_INFO" view="phocacartinfo" link="option=com_phocacart&amp;view=phocacartinfo">COM_PHOCACART_INFO</menu>
 			</submenu>
 
@@ -144,6 +147,7 @@
 		</api>
 	
 	
+	<changelogurl>https://raw.githubusercontent.com/PhocaCz/PhocaCart/master/changelog6.xml</changelogurl>
 
 	<updateservers>
 		<server type="extension" name="COM_PHOCACART" priority="1"><![CDATA[https://raw.githubusercontent.com/PhocaCz/PhocaCart/master/manifest.xml]]></server>

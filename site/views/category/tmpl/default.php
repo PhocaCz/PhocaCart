@@ -142,6 +142,7 @@ if (!empty($this->items) && $this->t['pluginlayout']) {
 			$d['s']				= $this->s;
 			$d['linkqvb']		= Route::_(PhocacartRoute::getItemRoute($v->id, $v->catid, $v->alias, $v->catalias));
 			$d['id']			= (int)$v->id;
+			$d['type']		= (int)$v->type;
 			$d['catid']				= $this->t['display_products_all_subcategories'] == 1 ? $v->catid : $this->t['categoryid'];
 			$d['return']		= $this->t['actionbase64'];
 			$icon['quickview'] 	= $layoutQVB->render($d);
@@ -298,6 +299,7 @@ if (!empty($this->items) && $this->t['pluginlayout']) {
 			$dF['catid']				= $this->t['display_products_all_subcategories'] == 1 ? $v->catid : $this->t['categoryid'];
 			$dF['return']				= $this->t['actionbase64'];
 			$dF['typeview']				= 'Category';
+			$dA['type']					= (int)$v->type;
 			$dA['addtocart']			= $this->t['category_addtocart'];
 			$dA['addtocart_icon']		= $this->t['display_addtocart_icon'];
 

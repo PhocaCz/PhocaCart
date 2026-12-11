@@ -13,8 +13,8 @@
 		<tags>
 			<tag>stable</tag>
 		</tags>
-		<maintainer><![CDATA[ Phoca.cz ]]></maintainer>
-		<maintainerurl>https://www.phoca.cz/</maintainerurl>
+		<maintainer><![CDATA[ Phoca FOSS & Open Source Community ]]></maintainer>
+		<maintainerurl>https://github.com/PhocaCz</maintainerurl>
 		<section>Updates</section>
 		<targetplatform name="joomla" version="3.([89]|10)"/>
 		<client>administrator</client>
@@ -32,8 +32,8 @@
 		<tags>
 			<tag>stable</tag>
 		</tags>
-		<maintainer><![CDATA[ Phoca.cz ]]></maintainer>
-		<maintainerurl>https://www.phoca.cz/</maintainerurl>
+		<maintainer><![CDATA[ Phoca FOSS & Open Source Community ]]></maintainer>
+		<maintainerurl>https://github.com/PhocaCz</maintainerurl>
 		<section>Updates</section>
 		<targetplatform name="joomla" version="4\.*"/>
 		<client>administrator</client>
@@ -51,8 +51,8 @@
 		<tags>
 			<tag>stable</tag>
 		</tags>
-		<maintainer><![CDATA[ Phoca.cz ]]></maintainer>
-		<maintainerurl>https://www.phoca.cz/</maintainerurl>
+		<maintainer><![CDATA[ Phoca FOSS & Open Source Community ]]></maintainer>
+		<maintainerurl>https://github.com/PhocaCz</maintainerurl>
 		<section>Updates</section>
 		<targetplatform name="joomla" version="5\.*"/>
 		<client>administrator</client>
@@ -62,17 +62,18 @@
 		<description><![CDATA[ Phoca Cart is a powerful, fully-featured e-commerce solution built natively for Joomla. ]]></description>
 		<element>com_phocacart</element>
 		<type>component</type>
-		<version>6.1.9</version>
-		<infourl title="Phoca Cart 6.1.9">http://www.phoca.cz/version/index.php?phocacart=6.1.9</infourl>
+		<version>6.2.0</version>
+		<infourl title="Phoca Cart 6.2.0">http://www.phoca.cz/version/index.php?phocacart=6.2.0</infourl>
+		<changelogurl>https://raw.githubusercontent.com/PhocaCz/PhocaCart/master/changelog6.xml</changelogurl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaCart/releases/download/6.1.9/com_phocacart_v6.1.9.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaCart/releases/download/6.2.0/com_phocacart_v6.2.0.zip</downloadurl>
 		</downloads>
-		<sha512>a1ee8dff77d99fef8e7d1db72c8526b1f2cf65e58658cb5e3cb2720c2064baee29c58b4cb686ff5966d44727cca6ae0db7e45feb534424a291bf3cde72e2b49a</sha512>
+		<sha512>3302591dde012bddcb3fbe61bf97157e0460e9f004c098400a09386760e379601788c2592849d1af1561420f696f21d9121876d3523a105708154eeb4ec15d99</sha512>
 		<tags>
 			<tag>stable</tag>
 		</tags>
-		<maintainer><![CDATA[ Phoca.cz ]]></maintainer>
-		<maintainerurl>https://www.phoca.cz/</maintainerurl>
+		<maintainer><![CDATA[ Phoca FOSS & Open Source Community ]]></maintainer>
+		<maintainerurl>https://github.com/PhocaCz</maintainerurl>
 		<section>Updates</section>
 		<targetplatform name="joomla" version="6\.*"/>
 		<client>administrator</client>

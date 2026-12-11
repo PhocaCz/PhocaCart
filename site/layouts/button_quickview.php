@@ -10,7 +10,19 @@ defined('_JEXEC') or die();
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 $d = $displayData;
-?>
+$isBookingProduct = (isset($d['type']) && (int)$d['type'] === 7);
+if ($isBookingProduct) {
+	// ICON ATTRIBUTE REQUIRED AND ATTRIBUTES NOT DISPLAYED - so we should redirect to detail view
+
+	echo '<div class="ph-category-item-addtocart">';
+	echo '<a href="'.$d['linkqvb'].'" title="'. Text::_('COM_PHOCACART_CHOOSE_VARIANT') /* Text::_('COM_PHOCACART_SELECT_OPTIONS') */.'" data-bs-toggle="tooltip" data-placement="top">';
+	//echo '<span class="'.$d['s']['i']['shopping-cart'].'"></span>';
+    echo RenderIcon::icon($d['s']['i']['quick-view']);
+	echo '</a>';
+	echo '</div>';
+
+} else {
+    ?>
 <div class="<?php echo $d['s']['c']['pull-right'] ?> ph-category-item-quickview-box">
     <?php echo isset($d['button']) && $d['button'] == 1 ? '' : '<div class="ph-category-item-quickview">'; ?>
         <form action="<?php echo $d['linkqvb']; ?>" method="post" id="phQuickView<?php echo (int)$d['id']; ?>" class="phItemQuickViewBoxForm">
@@ -29,4 +41,5 @@ $d = $displayData;
             <?php echo HTMLHelper::_('form.token'); ?>
         </form>
     <?php echo isset($d['button']) && $d['button'] == 1 ? '' : '</div>'; ?>
-</div>
+</div><?php
+}

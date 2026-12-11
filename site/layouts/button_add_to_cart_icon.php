@@ -14,8 +14,8 @@ $d = $displayData;
 //echo $layoutPFS->render($dF);// Start Form
 //echo $layoutPFE->render();// End Form
 
-
-if ($d['selectoptions'] == 1) {
+$isBookingProduct = (isset($d['type']) && (int)$d['type'] === 7);
+if ($d['selectoptions'] == 1 || $isBookingProduct) {
 	// ICON ATTRIBUTE REQUIRED AND ATTRIBUTES NOT DISPLAYED - so we should redirect to detail view
 
 	echo '<div class="ph-category-item-addtocart">';

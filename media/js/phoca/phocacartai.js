@@ -106,7 +106,8 @@ function phAiGenerateAnswer(typeId) {
     const apiKey        = phParams['aiApiKey'];
     const model         = phParams['aiModel'];
     const parameters    = phParams[paramName];
-    const apiUrl        = 'https://api.openai.com/v1/completions';
+    const apiUrl        = 'https://api.openai.com/v1/chat/completions';
+    //const apiUrl        = 'https://api.openai.com/v1/completions';
 
     const prompt = document.getElementById(questionId).value;
 
@@ -117,12 +118,25 @@ function phAiGenerateAnswer(typeId) {
         dataParams = JSON.parse(parameters);
     } 
 
-    const data = {
+    /*const data = {
         prompt: prompt,
         model: model
     };
 
     Object.assign(data, data, dataParams);
+    */
+
+    if (typeof dataParams.max_tokens !== 'undefined' && typeof dataParams.max_completion_tokens === 'undefined') {
+        dataParams.max_completion_tokens = dataParams.max_tokens;
+        delete dataParams.max_tokens;
+    }
+
+    const data = {
+        model: model,
+        messages: [{ role: 'user', content: prompt }]
+    };
+
+    Object.assign(data, dataParams);
 
     if (apiKey == '') {
         document.getElementById(messageId).innerHTML = '<div class="ph-msg-error-box">' + phLang['COM_PHOCACART_ERROR_YOU_DID_NOT_PROVIDE_API_KEY'] + '</div>';
@@ -150,8 +164,10 @@ function phAiGenerateAnswer(typeId) {
             
         }
 
-        if (typeof data.choices[0].text !== 'undefined' && data.choices[0].text != '') {
-            let answer = data.choices[0].text;
+        /*if (typeof data.choices[0].text !== 'undefined' && data.choices[0].text != '') {
+            let answer = data.choices[0].text;*/
+        if (typeof data.choices !== 'undefined' && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+            let answer = data.choices[0].message.content;
             answer = answer.trim();
             document.getElementById(targetId).value = answer;
         }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelogs>
+	<changelog>
+		<element>com_phocacart</element>
+		<type>component</type>
+		<version>6.2.0</version>
+		<note>
+			<item><![CDATA[Maintenance release.]]></item>
+		</note>
+	</changelog>
+</changelogs>
