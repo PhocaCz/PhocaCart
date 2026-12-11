@@ -7,7 +7,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
-use Phoca\PhocaCart\Filesystem\File;
+use Phoca\Component\Phocacart\Administrator\Filesystem\File;
 $d = $displayData;
 
 if (isset($d['publicplayfile']) && $d['publicplayfile'] != '') {

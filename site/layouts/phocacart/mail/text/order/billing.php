@@ -16,9 +16,9 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Plugin\PluginHelper;
-use Phoca\PhocaCart\Dispatcher\Dispatcher;
-use Phoca\PhocaCart\Mail\MailHelper;
-use Phoca\PhocaCart\Utils\TextUtils;
+use Phoca\Component\Phocacart\Administrator\Dispatcher\EventDispatcher;
+use Phoca\Component\Phocacart\Administrator\Mail\MailHelper;
+use Phoca\Component\Phocacart\Administrator\Utils\TextUtils;
 
 echo TextUtils::underline(Text::_('COM_PHOCACART_BILLING_ADDRESS')) . "\n\n";
 

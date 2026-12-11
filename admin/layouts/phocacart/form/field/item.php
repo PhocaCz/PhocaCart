@@ -73,7 +73,7 @@ $attr2 .= ' placeholder="' . $this->escape($hint ?: Text::_('COM_PHOCACART_TYPE_
 $attr2 .= $dataAttribute;
 
 $attr2 .= ' remote-search';
-$attr2 .= ' url="' . Route::_('index.php?option=com_phocacart&task=phocacartitems.search&format=json') . '"';
+$attr2 .= ' url="' . Route::_('index.php?option=com_phocacart&task=items.search&format=json') . '"';
 $attr2 .= ' term-key="search"';
 $attr2 .= ' min-term-length="1"';
 

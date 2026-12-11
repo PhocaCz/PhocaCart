@@ -8,34 +8,177 @@
 
 :root {
 
-    --ph-error: #dc3545;
-    --ph-success: #28a745;
-    --ph-warning: #ffc107;
-    --ph-info: #17a2b8;
-    --ph-grey: #999;
-    --ph-grey-bg: #f9f9f9;
-    --ph-white-bg: #fff;
-    --ph-grey-color: #999;
-	--ph-grey-border: #f0f0f0;
+    --ph-color-danger: #dc3545;
+    --ph-color-success: #28a745;
+    --ph-color-warning: #ffc107;
+    --ph-color-info: #17a2b8;
+    --ph-color-primary: #08b2d9;
+    --ph-color-surface: #fff;
+    --ph-color-surface-subtle: #f9f9f9;
+    --ph-color-surface-muted: #f0f0f0;
+    --ph-color-text: #333;
+    --ph-color-text-muted: #555;
+    --ph-color-text-subtle: #777;
+    --ph-color-text-dim: #999;
+    --ph-color-text-disabled: #ccc;
+    --ph-color-border: #ddd;
+    --ph-color-border-strong: #d0d0d0;
+    --ph-color-border-subtle: #eee;
+    --ph-color-on-emphasis: #fff;
+    --ph-color-overlay: #fff;
+    --ph-color-shadow: rgba(0, 0, 0, 0.3);
+    --ph-color-checkmark-shadow: rgba(0, 0, 0, 0.7);
+    --ph-color-validation-shadow: #ff9494;
+    --ph-error: var(--ph-color-danger);
+    --ph-success: var(--ph-color-success);
+    --ph-warning: var(--ph-color-warning);
+    --ph-info: var(--ph-color-info);
+    --ph-grey: var(--ph-color-text-dim);
+    --ph-grey-bg: var(--ph-color-surface-subtle);
+    --ph-white-bg: var(--ph-color-surface);
+    --ph-grey-color: var(--ph-color-text-dim);
+    --ph-grey-border: var(--ph-color-surface-muted);
 
-    --ph-loading-1: #c1e2f1;
-    --ph-loading-2: #45a7d4;
+   /* --ph-loading-1: #c1e2f1;
+    --ph-loading-2: #45a7d4;*/
 
-	--ph-price-filter-bg: #08b2d9;
-	--ph-price-filter-border: #079ec0;
-    --ph-main: #08b2d9;
+    --ph-loading-1: #ccc;
+    --ph-loading-2: #555;
+
+    --ph-price-filter-bg: var(--ph-color-primary);
+    --ph-price-filter-border: #079ec0;
+    --ph-main: var(--ph-color-primary);
 
 
     --ph-icon-default: #d0d0d0;
     --ph-icon-featured: #f0ad4e;
     --ph-icon-hot: #d9534f;
     --ph-icon-new: #337ab7;
+
+    --ph-subscription-status-neutral-bg: #f3f4f6;
+    --ph-subscription-status-neutral-text: #374151;
+    --ph-subscription-status-active-bg: #dcfce7;
+    --ph-subscription-status-active-text: #166534;
+    --ph-subscription-status-active-border: #bbf7d0;
+    --ph-subscription-status-future-bg: #dbeafe;
+    --ph-subscription-status-future-text: #1e40af;
+    --ph-subscription-status-future-border: #bfdbfe;
+    --ph-subscription-status-expired-bg: #f3f4f6;
+    --ph-subscription-status-expired-text: #6b7280;
+    --ph-subscription-status-expired-border: #e5e7eb;
+    --ph-subscription-status-on-hold-bg: #ffedd5;
+    --ph-subscription-status-on-hold-text: #9a3412;
+    --ph-subscription-status-on-hold-border: #fed7aa;
+    --ph-subscription-status-pending-bg: #fef9c3;
+    --ph-subscription-status-pending-text: #854d0e;
+    --ph-subscription-status-pending-border: #fef08a;
+    --ph-subscription-status-failed-bg: #fee2e2;
+    --ph-subscription-status-failed-text: #991b1b;
+    --ph-subscription-status-failed-border: #fecaca;
+    --ph-subscription-status-trial-bg: #f3e8ff;
+    --ph-subscription-status-trial-text: #6b21a8;
+    --ph-subscription-status-trial-border: #e9d5ff;
+    --ph-subscription-status-card-expired-bg: #fff1f2;
+    --ph-subscription-status-card-expired-text: #be123c;
+    --ph-subscription-status-card-expired-border: #fda4af;
+    --ph-subscription-status-canceled-bg: #e5e7eb;
+    --ph-subscription-status-canceled-text: #374151;
+    --ph-subscription-status-canceled-border: #d1d5db;
+
+    --ph-booking-white-bg: var(--ph-color-surface);
+    --ph-booking-grey-bg: var(--ph-color-surface-subtle);
+    --ph-booking-primary: #2878d0;
+    --ph-booking-primary-hover: #5b9bd5;
+    --ph-booking-primary-light: #f0f6ff;
+    --ph-booking-primary-light-alt: #e8f0fb;
+    --ph-booking-primary-range: #dceaf9;
+    --ph-booking-primary-range-text: #1c5290;
+    --ph-booking-border: var(--ph-color-border-strong);
+    --ph-booking-border-light: var(--ph-color-border);
+    --ph-booking-border-lighter: var(--ph-color-border-subtle);
+    --ph-booking-text: var(--ph-color-text);
+    --ph-booking-text-muted: var(--ph-color-text-muted);
+    --ph-booking-text-subtle: var(--ph-color-text-muted);
+    --ph-booking-text-light: var(--ph-color-text-subtle);
+    --ph-booking-text-lighter: var(--ph-color-text-subtle);
+    --ph-booking-text-disabled: var(--ph-color-text-disabled);
+    --ph-booking-danger: #c0392b;
+    --ph-booking-danger-hover: #a02619;
+    --ph-booking-danger-bg: #ffeaea;
+    --ph-booking-danger-bg-alt: #ffdede;
+    --ph-booking-danger-border: #e08888;
+    --ph-booking-danger-border-dashed: #f5c6cb;
+    --ph-booking-cart-border: #cce0ff;
+    --ph-booking-nav-bg: #f0f4f8;
+    --ph-booking-nav-border: #d0d7de;
+    --ph-booking-nav-hover: #e2e8f0;
+    --ph-color-white-fixed: #fff;
 }
 
 [data-bs-theme="dark"] {
-        --ph-grey-bg: #3e3e3e;
-        --ph-white-bg: #3e3e3e;
-        --ph-grey-border: #9e9e9e;
+    --ph-color-surface: #2b2b2b;
+    --ph-color-surface-subtle: #18181b;
+    --ph-color-surface-muted: #3e3e3e;
+    --ph-color-text: #f8fafc;
+    --ph-color-text-muted: #cbd5e1;
+    --ph-color-text-subtle: #94a3b8;
+    --ph-color-text-dim: #94a3b8;
+    --ph-color-text-disabled: #52525b;
+    --ph-color-border: #475569;
+    --ph-color-border-strong: #555;
+    --ph-color-border-subtle: #334155;
+    --ph-color-overlay: #000;
+    --ph-grey-border: #9e9e9e;
+
+    --ph-loading-1: #555;
+    --ph-loading-2: #ccc;
+
+    --ph-subscription-status-neutral-bg: #374151;
+    --ph-subscription-status-neutral-text: #f3f4f6;
+    --ph-subscription-status-active-bg: #14532d;
+    --ph-subscription-status-active-text: #bbf7d0;
+    --ph-subscription-status-active-border: #166534;
+    --ph-subscription-status-future-bg: #1e3a8a;
+    --ph-subscription-status-future-text: #bfdbfe;
+    --ph-subscription-status-future-border: #1d4ed8;
+    --ph-subscription-status-expired-bg: #374151;
+    --ph-subscription-status-expired-text: #d1d5db;
+    --ph-subscription-status-expired-border: #4b5563;
+    --ph-subscription-status-on-hold-bg: #7c2d12;
+    --ph-subscription-status-on-hold-text: #fed7aa;
+    --ph-subscription-status-on-hold-border: #9a3412;
+    --ph-subscription-status-pending-bg: #713f12;
+    --ph-subscription-status-pending-text: #fef08a;
+    --ph-subscription-status-pending-border: #854d0e;
+    --ph-subscription-status-failed-bg: #7f1d1d;
+    --ph-subscription-status-failed-text: #fecaca;
+    --ph-subscription-status-failed-border: #991b1b;
+    --ph-subscription-status-trial-bg: #581c87;
+    --ph-subscription-status-trial-text: #e9d5ff;
+    --ph-subscription-status-trial-border: #6b21a8;
+    --ph-subscription-status-card-expired-bg: #881337;
+    --ph-subscription-status-card-expired-text: #fda4af;
+    --ph-subscription-status-card-expired-border: #9f1239;
+    --ph-subscription-status-canceled-bg: #374151;
+    --ph-subscription-status-canceled-text: #e5e7eb;
+    --ph-subscription-status-canceled-border: #4b5563;
+
+    --ph-booking-primary: #3b82f6;
+    --ph-booking-primary-hover: #60a5fa;
+    --ph-booking-primary-light: #1e3a5f;
+    --ph-booking-primary-light-alt: #1e3a5f;
+    --ph-booking-primary-range: #1e3a5f;
+    --ph-booking-primary-range-text: #bfdbfe;
+    --ph-booking-danger: #f87171;
+    --ph-booking-danger-hover: #f87171;
+    --ph-booking-danger-bg: #451a1a;
+    --ph-booking-danger-bg-alt: #451a1a;
+    --ph-booking-danger-border: #7f1d1d;
+    --ph-booking-danger-border-dashed: #7f1d1d;
+    --ph-booking-cart-border: #1e40af;
+    --ph-booking-nav-bg: #334155;
+    --ph-booking-nav-border: #475569;
+    --ph-booking-nav-hover: #475569;
 }
 
 .ph-top {
@@ -145,7 +288,7 @@
 }
 
 .ph-item-tag-box span a {
-    color: #fff;
+    color: var(--ph-color-on-emphasis);
     text-decoration: none;
 }
 
@@ -235,7 +378,6 @@
     text-decoration: line-through;
 }
 
-.ph-checkout-cart-brutto,
 .ph-cart-total,
 .ph-category-price-box .ph-price-brutto,
 .ph-item-price-box .ph-price-brutto {
@@ -289,7 +431,7 @@
 
 .ph-reviews-review {
     font-style: italic;
-    color: #555;
+    color: var(--ph-color-text-muted);
     padding-top: 1em;
 }
 
@@ -306,44 +448,11 @@ span.ph-stars span {
     background-position: 0 0;
 }
 
-.ph-checkout-cart-box {
-    width: 100%;
-}
-
-.ph-checkout-cart-image,
-.ph-checkout-cart-quantity {
-    text-align: center;
-}
-.ph-checkout-cart-product {
-    text-align: left;
-}
-
-.ph-checkout-total-discount,
-.ph-checkout-total-coupon,
-.ph-checkout-total-amount,
-.ph-checkout-cart-netto,
-.ph-checkout-cart-brutto,
-.ph-checkout-cart-tax {
-    text-align: right;
-}
-
-.ph-checkout-cart-box tr td ul {
-    margin-left: -2em;
-    margin-top: -1.5em;
-}
-.ph-checkout-cart-box tr td ul li,
 .ph-cart-small-box tr td ul li {
     color: var(--ph-grey);
     padding: 0;
     margin: 0 auto;
     line-height: 1;
-}
-.ph-checkout-cart-box tr td ul li span.ph-cart-small-attribute {
-    line-height: 2;
-}
-
-table tr th.ph-checkout-cart-image {
-    width: 10%;
 }
 
 .ph-input-select-currencies-button {
@@ -351,8 +460,7 @@ table tr th.ph-checkout-cart-image {
 }
 
 /* Account, Checkout */
-.ph-account-box-action,
-.ph-checkout-box-action {
+.ph-account-box-action {
     padding: 5px;
     border-left: 1px solid var(--ph-grey-border);
     border-right: 1px solid var(--ph-grey-border);
@@ -362,20 +470,17 @@ table tr th.ph-checkout-cart-image {
     margin-bottom: 0;
     background: var(--ph-grey-bg);
 }
-.ph-account-box-action-raw,
-.ph-checkout-box-action-raw {
+.ph-account-box-action-raw {
     padding: 5px;
     margin: 0 25px 20px auto;
 }
-.row.ph-account-box-row,
-.row.ph-checkout-box-row {
+.row.ph-account-box-row {
     padding-left: 0 !important;
     padding-right: 0 !important;
     margin-top: 1em;
 }
 
-.ph-account-box-header,
-.ph-checkout-box-header {
+.ph-account-box-header {
     border: 1px solid var(--ph-grey-border);
     border-radius: 4px 4px 0 0;
     margin-top: 20px;
@@ -386,28 +491,20 @@ table tr th.ph-checkout-cart-image {
     margin-top: -5px;
 }
 
-.ph-checkout-box-header {
-    margin-top: 20px;
-}
-
-.ph-account-box-header-pas,
-.ph-checkout-box-header-pas {
+.ph-account-box-header-pas {
     border: 1px solid var(--ph-grey-border);
     border-radius: 4px 4px 4px 4px;
     margin-top: 20px;
     background: var(--ph-white-bg);
 }
 .ph-account-box-header-pas h3,
-.ph-account-box-header h3,
-.ph-checkout-box-header-pas h3,
-.ph-checkout-box-header h3 {
+.ph-account-box-header h3 {
     margin: 0;
     padding: 10px;
     font-size: 120%;
 }
 
-.ph-account-box-action .ph-box-header,
-.ph-checkout-box-action .ph-box-header {
+.ph-account-box-action .ph-box-header {
     font-weight: bold;
     color: var(--ph-grey-color);
     text-transform: uppercase;
@@ -416,8 +513,7 @@ table tr th.ph-checkout-cart-image {
     margin-top: 0;
 }
 
-.ph-account-btn-login,
-.ph-checkout-btn-login {
+.ph-account-btn-login {
     margin-top: -7px;
     margin-bottom: 7px !important;
 }
@@ -433,80 +529,6 @@ table tr th.ph-checkout-cart-image {
 }
 .ph-right-border {
     border-right: 1px solid var(--ph-grey-border);
-}
-
-.ph-checkout-icon-finished,
-.ph-checkout-icon-ok {
-    font-size: 130%;
-    color: var(--ph-success);
-    margin-right: 3px;
-    margin-top: 3px;
-}
-
-.ph-checkout-icon-pending,
-.ph-checkout-icon-not-ok {
-    font-size: 130%;
-    color: var(--ph-error);
-    margin-right: 3px;
-    margin-top: 3px;
-}
-
-.ph-checkout-icon-spec-finished {
-    background: var(--ph-success);
-    display: inline-block;
-    color: #fff;
-    font-weight: bold;
-    text-align: center;
-    border-radius: 0 3px 0 0;
-    width: 2em;
-    padding: 0.5em;
-    margin: 2px -6px 2px 2px;
-
-}
-
-.ph-checkout-icon-spec-pending {
-    background: var(--ph-grey-color);
-    display: inline-block;
-    color: #fff;
-    font-weight: bold;
-    text-align: center;
-    border-radius: 0 3px 0 0;
-    width: 2em;
-    padding: 0.5em;
-    margin: 2px -6px 2px 2px;
-}
-
-.ph-checkout-address-edit,
-.ph-checkout-check-box,
-.ph-checkout-address-save {
-    margin: 1em;
-}
-.ph-checkout-payment-edit,
-.ph-checkout-shipping-edit {
-    margin: 1em;
-}
-
-.ph-checkout-payment-save,
-.ph-checkout-shipping-save {
-    margin: 1em;
-}
-
-.ph-checkout-payment-netto,
-.ph-checkout-payment-brutto,
-.ph-checkout-payment-tax,
-.ph-checkout-shipping-netto,
-.ph-checkout-shipping-brutto,
-.ph-checkout-shipping-tax {
-    text-align: right;
-}
-
-.ph-checkout-payment-brutto,
-.ph-checkout-shipping-brutto {
-    font-weight: bold;
-}
-
-.ph-checkout-checkbox-confirm {
-    padding-right: 2em;
 }
 
 .ph-download-header-box-row,
@@ -536,12 +558,6 @@ table tr th.ph-checkout-cart-image {
 .ph-terms-box-in {
     font-size: 90%;
     padding: 2em;
-}
-
-.ph-checkout-payment-desc,
-.ph-checkout-shipping-desc {
-    font-size: small;
-    font-style: italic;
 }
 
 /* IDnR */
@@ -826,7 +842,7 @@ table.ph-comparison-table tr td.ph-middle {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: #fff;
+    background-color: var(--ph-color-overlay);
     filter: alpha(opacity=70);
     -moz-opacity: 0.7;
     -khtml-opacity: 0.7;
@@ -845,7 +861,7 @@ table.ph-comparison-table tr td.ph-middle {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #fff;
+    background-color: var(--ph-color-overlay);
     filter: alpha(opacity=70);
     -moz-opacity: 0.7;
     -khtml-opacity: 0.7;
@@ -857,7 +873,7 @@ table.ph-comparison-table tr td.ph-middle {
 [data-bs-theme="dark"] {
     #phOverlay,
     #phOverlayDiv {
-        background-color: #000;
+        background-color: var(--ph-color-overlay);
     }
 }
 
@@ -882,7 +898,7 @@ table.ph-comparison-table tr td.ph-middle {
 .ph-corner-icon {
 	font-weight: bold;
 	text-transform: uppercase;
-	color: #fff;
+	color: var(--ph-color-on-emphasis);
 	text-align: center;
 	text-shadow: rgba(0,0,0,0.3) 2px 2px 1px;
 	-webkit-transform: rotate(45deg);
@@ -961,7 +977,7 @@ table.ph-comparison-table tr td.ph-middle {
 .ph-corner-icon {
 	font-weight: bold;
 	text-transform: uppercase;
-	color: #fff;
+	color: var(--ph-color-on-emphasis);
 	text-align: center;
 	position: absolute;
 	padding: 13px 7px;
@@ -1038,7 +1054,7 @@ table.ph-comparison-table tr td.ph-middle {
 .ph-corner-icon {
     font-weight: bold;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--ph-color-on-emphasis);
     text-align: center;
     padding: 0.2em 0.5em;
     margin: 0.2em 0.2em;
@@ -1176,11 +1192,6 @@ ul.ph-filter-module-category-tree li .checkbox {
     padding-bottom: 0;
 }
 
-.ph-checkout-shipping-row .form-group .control-label,
-.ph-checkout-billing-row .form-group .control-label {
-    text-align: left;
-}
-
 .ph-icon-pdf-text-box {
     margin-top: -12px;
 }
@@ -1203,52 +1214,12 @@ ul.ph-filter-module-category-tree li .checkbox {
     border-radius: 2px;
     text-decoration: none;
     font-size: 16px;
-}
-
-.phSelectBoxButton.on {
-    border: 2px solid transparent;
-    padding: 7px;
-    width: 15px;
-    height: 15px;
-    color: #fff;
-    box-sizing: content-box;
-    border-radius: 2px;
-    text-decoration: none;
-    font-size: 16px;
-}
-
-.phSelectBoxButton.on:after {
     position: relative;
-    top: -2px;
-    left: -3px;
-    line-height: 1;
-    -webkit-font-smoothing: antialiased;
-    box-sizing: content-box;
-    border-radius: 2px;
-    text-decoration: none;
-    text-shadow: -2px 0 #fff, 0 2px #fff, 2px 0 #fff, 0 -2px #fff;
-}
-
-.phSelectBoxButton.on:after {
-    font-family: "Glyphicons Halflings";
-    content: "\e013"; /* Ok/check mark */
-}
-.phSelectBoxButton.bs.on:after {
-    font-family: "Glyphicons Halflings";
-    content: "\e013"; /* Ok/check mark */
-}
-.phSelectBoxButton.fa.on:after {
-    font-family: FontAwesome;
-    content: "\f00c"; /* Ok/check mark */
-}
-.phSelectBoxButton.fa.fa5.on:after {
-    font-family: "Font Awesome 5 Free";
-    content: "\f00c"; /* Ok/check mark */
 }
 
 .phSelectBoxButton:hover,
 .phSelectBoxButton.on:hover {
-    border: 2px solid #fff;
+    border: 2px solid var(--ph-color-on-emphasis);
 }
 
 a.phSelectBoxButton:hover,
@@ -1273,49 +1244,43 @@ a.phSelectBoxButton.on:focus {
     position: relative;
 }
 
-.phSelectBoxButton.on {
-    border: 2px solid transparent;
-    color: #fff;
-    box-sizing: content-box;
-    border-radius: 2px;
-    text-decoration: none;
+.phSelectBoxImage img {
+    display: block;
 }
 
-.phSelectBoxImage.on:after {
+/*.phSelectBoxButton.on::after,
+.phSelectBoxImage.on::after,
+#phItemAttributesBox .phCheckBoxButton.on::after {
     position: absolute;
-    top: 30%;
-    left: 40%;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    color: var(--ph-color-on-emphasis);
+    content: "\2713";
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
     line-height: 1;
-    -webkit-font-smoothing: antialiased;
-    box-sizing: content-box;
-    border-radius: 2px;
-    text-decoration: none;
-    color: var(--ph-warning);
-    text-shadow: -2px 0 #fff, 0 2px #fff, 2px 0 #fff, 0 -2px #fff;
-}
+    pointer-events: none;
+    text-shadow: -1px 0 var(--ph-color-checkmark-shadow), 0 1px var(--ph-color-checkmark-shadow), 1px 0 var(--ph-color-checkmark-shadow), 0 -1px var(--ph-color-checkmark-shadow);
+}*/
 
-.phSelectBoxImage.on:after {
-    font-family: "Glyphicons Halflings";
-    content: "\e013"; /* Ok/check mark */
-}
-.phSelectBoxImage.bs.on:after {
-    font-family: "Glyphicons Halflings";
-    content: "\e013"; /* Ok/check mark */
-}
-
-.phSelectBoxImage.fa.on:after {
-    font-family: FontAwesome;
-    content: "\f00c"; /* Ok/check mark */
-}
-.phSelectBoxImage.fa.fa5.on:after {
-    font-family: "Font Awesome 5 Free";
-    content: "\f00c"; /* Ok/check mark */
+.phSelectBoxButton.on::after,
+.phSelectBoxImage.on::after,
+#phItemAttributesBox .phCheckBoxButton.on::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: "";
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30'%3E%3Cpath fill='none' stroke='%23000' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round' d='M4.5 12.75l6 6 9-13.5'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round' d='M4.5 12.75l6 6 9-13.5'/%3E%3C/svg%3E") center / 80% 80% no-repeat;
 }
 
 .phSelectBoxImage:hover,
 .phSelectBoxImage.on:hover {
-    border: 2px solid #fff;
-    background: #fff;
+    border: 2px solid var(--ph-color-surface);
+    background: var(--ph-color-surface);
 }
 
 a.phSelectBoxImage:hover,
@@ -1385,127 +1350,62 @@ a.phSelectBoxText.on:focus {
     float: none;
 }
 
-.ph-checkout-cart-image.ph-row-image img {
-    margin: 5px;
-}
-
 #phQuickViewPopup .ph-image-full,
 #phQuickViewPopup .img-thumbnail .ph-image-full {
     border: 0;
     box-shadow: none;
 }
 
-/* Checkbox Color Button */
-
-/* Hide standard checkbox */
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxColor input[type='checkbox']{
-    display: none;
+/* Visual attribute checkboxes */
+#phItemAttributesBox .ph-attribute-visual-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
 }
 
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxColor {
-    margin: 1px;
-    padding: 0px;
-    border: 2px solid transparent;
-    box-shadow: none;
-    border-radius: 2px;
-}
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxColor:hover {
-    margin: 1px;
-    padding: 0px;
-    border: 2px solid #fff;
-    box-shadow: none;
-    border-radius: 2px;
-}
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxColor svg,
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxColor span.glyphicon,
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxColor span.fa {
-    display: inline-block;
-    margin: 0;
-    padding: 3px 6px 7px 6px;
-    width: 14px;
-    height: 14px;
-    cursor: pointer;
-    border: 2px solid transparent;
-    box-sizing: content-box;
-    border-radius: 2px;
-    text-decoration: none;
-    box-shadow: none;
-    opacity: 0;
-    font-size: 16px;
-}
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxColor.active svg,
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxColor.active span.glyphicon,
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxColor.active span.fa {
-    border: 2px solid transparent;
-    margin: 0;
-    padding: 3px 6px 7px 6px;
-    width: 14px;
-    height: 14px;
-    color: #fff;
-    box-sizing: content-box;
-    border-radius: 2px;
-    text-decoration: none;
-    opacity: 1;
-    text-shadow: -2px 0 #fff, 0 2px #fff, 2px 0 #fff, 0 -2px #fff;
-    font-size: 16px;
-}
-
-/* Checkbox Image Button */
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxImage {
-    margin: 0;
-    padding: 0px;
-    border: 0;
-    box-shadow: none;
-    border-radius: 0;
-    background: transparent;
+#phItemAttributesBox .phCheckBoxButton {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin: 3px;
+    cursor: pointer;
+    vertical-align: middle;
 }
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxImage:hover {
-    margin: 0;
-    padding: 0px;
+
+#phItemAttributesBox .phCheckBoxButton input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
     border: 0;
-    box-shadow: none;
-    border-radius: 0;
-    position: relative;
-    margin: 3px;
-}
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxImage span.glyphicon,
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxImage span.fa {
-    cursor: pointer;
     opacity: 0;
-    font-weight: bold;
-    position: absolute;
-    cursor: pointer;
-    box-sizing: content-box;
-    text-decoration: none;
 }
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxImage.active span.glyphicon,
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxImage.active span.fa {
-    opacity: 1;
-    color: #fff;
-    position: absolute;
-    top: 30%;
-    left: 40%;
-    line-height: 1;
-    -webkit-font-smoothing: antialiased;
-    box-sizing: content-box;
+
+#phItemAttributesBox .phCheckBoxButton:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+#phItemAttributesBox .phCheckBoxColor {
+    width: 30px;
+    height: 30px;
+    box-sizing: border-box;
+    border: 2px solid transparent;
     border-radius: 2px;
-    text-decoration: none;
-    color: var(--ph-warning);
-    font-weight: bold;
-    text-shadow: -2px 0 #fff, 0 2px #fff, 2px 0 #fff, 0 -2px #fff;
-    font-size: 16px;
+}
+
+#phItemAttributesBox .phCheckBoxImage img {
+    display: block;
 }
 
 .ph-req {
     font-weight: bold;
     color: var(--ph-error);
-}
-
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxColor,
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxImage {
-    display: inline;
 }
 
 /* Phoca Cart Cart Module */
@@ -1560,37 +1460,12 @@ table.ph-cart-small-box {
     padding-left: 30%;
 }
 
-/* Checkout */
-.ph-checkout-cart-box .col-sm-1,
-.ph-checkout-cart-box .col-md-1,
-.ph-checkout-cart-box .col-sm-2,
-.ph-checkout-cart-box .col-md-2,
-.ph-checkout-cart-box .col-sm-4,
-.ph-checkout-cart-box .col-md-4,
-.ph-checkout-cart-box .col-sm-5,
-.ph-checkout-cart-box .col-md-5,
-.ph-checkout-cart-box .col-sm-6,
-.ph-checkout-cart-box .col-md-6,
-.ph-checkout-cart-box .col-sm-7,
-.ph-checkout-cart-box .col-md-7,
-.ph-checkout-cart-box .col-sm-12,
-.ph-checkout-cart-box .col-md-12 {
-}
-
 .ph-vertical-align {
     display: flex;
     align-items: center;
 }
 
 .ph-vertical-align-row {
-}
-
-.ph-checkout-attribute-box {
-    padding: 0;
-    margin: 0;
-    margin-top: -1.5em;
-    margin-bottom: 1.5em;
-    margin-left: 1.5em;
 }
 
 .ph-mod-color-box {
@@ -1601,15 +1476,7 @@ table.ph-cart-small-box {
     padding: 1em;
 }
 
-/* Discount row */
-.ph-checkout-discount-row {
-    /* conflict with flex
-	margin-top: -20px;
-	margin-bottom: 20px;*/
-}
-
-.ph-price-discount,
-.ph-checkout-discount-row div {
+.ph-price-discount {
     color: var(--ph-info);
 }
 
@@ -1774,7 +1641,7 @@ h3.gridlist {
 select:invalid,
 select:invalid + .chosen-container .chosen-single {
     border: 1px solid var(--ph-error) !important;
-    box-shadow: 0 0 4px #ff9494 !important;
+    box-shadow: 0 0 4px var(--ph-color-validation-shadow) !important;
 }
 
 .ph-shipping-info-box {
@@ -2215,19 +2082,6 @@ img.ph-lazyload:not([src]) {
     height: calc(100% - 120px);
 }
 
-.ph-checkout-box-apply-coupon {
-    margin-top: 1em;
-}
-.ph-checkout-box-apply-coupon .btn {
-    margin-left: 0.5em;
-}
-.ph-checkout-box-reward-points {
-    margin-top: 1em;
-}
-.ph-checkout-box-reward-points .btn {
-    margin-left: 0.5em;
-}
-
 .ph-item-play-file {
     margin: 1em auto;
     /*text-align: center;*/
@@ -2341,7 +2195,6 @@ span.badge.ph-label-close,
     margin-left: 1em;
 }
 
-.ph-checkout-checkbox-confirm input[type="checkbox"],
 .ph-checkbox-container input[type="checkbox"] {
 	margin-right: 0.3em;
 }
@@ -2374,6 +2227,11 @@ span.badge.ph-label-close,
     max-width: 3em;
     margin-left: 0.25em;
     margin-right: 0.25em;
+}
+
+.ph-item-add-to-cart-box .phoca-quantity-spinner .ph-input-quantity {
+    margin-left: 0;
+    margin-right: 0;
 }
 
 .ph-form-quantity {
@@ -2451,28 +2309,11 @@ span.badge.ph-label-close,
 .ph-comparison-table .pc-si.pc-si-remove,
 .btn.bootstrap-touchspin-up .pc-si,
 .btn.bootstrap-touchspin-down .pc-si,
-.ph-checkout-cart-quantity .btn .pc-si,
 .ph-cart-cart-quantity .btn .pc-si,
 .ph-filter-box .btn .pc-si,
 .ph-pag-top-row .btn .pc-si {
     margin: 0;
 }
-
-/* color (select), image (select) attributes */
-.phSelectBoxImage.svg.on:after,
-.phSelectBoxButton.svg.on:after {
-    content: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8'%3F%3E%3Csvg version='1.1' width='18' height='18' viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cg transform='matrix(70.621 0 0 75.852 -335.45 -322.37)' fill='%23fff' stroke-width='.013663'%3E%3Cpath d='m5.75 6.75-1 1c0.75 1.0833 1.5 2.1667 2.25 3.25h1c1.3333-2 2.6667-4 4-6-0.33333-0.25-0.66667-0.5-1-0.75-1.1667 1.3333-2.3333 2.6667-3.5 4-0.58333-0.5-1.1667-1-1.75-1.5z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E ");
-}
-.phSelectBoxButton.svg {
-    position: relative;
-}
-.phSelectBoxButton.svg.on:after {
-    position: absolute;
-    top: 0px;
-    left: 0px;
-    margin: 5px;
-}
-
 
 /* Swiper */
 .phBrandsModuleBox .ph-item-content,
@@ -2499,7 +2340,7 @@ span.badge.ph-label-close,
 
 .ph-msg-error-box {
     background: var(--ph-error);
-    color: #fff;
+    color: var(--ph-color-on-emphasis);
     padding: 1em;
     margin: 1em auto;
     display: block;
@@ -2507,7 +2348,7 @@ span.badge.ph-label-close,
 
 .ph-msg-success-box {
     background: var(--ph-success);
-    color: #fff;
+    color: var(--ph-color-on-emphasis);
     padding: 1em;
     margin: 1em auto;
     display: block;
@@ -2515,7 +2356,7 @@ span.badge.ph-label-close,
 
 .ph-msg-info-box {
     background: var(--ph-info);
-    color: #fff;
+    color: var(--ph-color-on-emphasis);
     padding: 1em;
     margin: 1em auto;
     display: block;
@@ -2523,7 +2364,7 @@ span.badge.ph-label-close,
 
 .ph-msg-warning-box {
     background: var(--ph-warning);
-    color: #fff;
+    color: var(--ph-color-on-emphasis);
     padding: 1em;
     margin: 1em auto;
     display: block;
@@ -2533,8 +2374,8 @@ span.badge.ph-label-close,
 .ph-msg-warning-box .pc-si,
 .ph-msg-error-box .pc-si,
 .ph-msg-success-box .pc-si {
-    fill: #fff;
-    stroke: #fff;
+    fill: var(--ph-color-on-emphasis);
+    stroke: var(--ph-color-on-emphasis);
     margin-right: 0.5em;
 }
 
@@ -2610,7 +2451,7 @@ form.ph-form-placeholder input.form-control:focus,
     left: 10px;
     font-size: 0.75em;
     opacity: 1;
-    background: #fff;
+    background: var(--ph-color-surface);
     display: inline-block;
     padding-left: 5px;
     padding-right: 5px;
@@ -2625,13 +2466,6 @@ form.ph-form-placeholder input.form-control:focus,
     pointer-events: none;
     transition: 0.2s ease all;
     color: var(--ph-grey-color);
-}
-
-form.ph-form-placeholder .ph-checkout-shipping-row,
-form.ph-form-placeholder .ph-checkout-billing-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-self: flex-start;
 }
 
 .ph-box-header {
@@ -2757,83 +2591,6 @@ ul.ph-filter-module-category-tree {
 }
 
 
-/* Subscripton */
-.ph-price-subscription-base-price,
-.ph-price-subscription-signup-fee,
-.ph-price-subscription-renewal-discount{
-    color: var(--ph-grey);
-}
-
-
-.ph-status-label {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 12px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.2;
-  border-radius: 999px;
-  white-space: nowrap;
-  background-color: #f3f4f6;
-  color: #374151;
-}
-
-.ph-status-label-status-active {
-  background-color: #dcfce7;
-  color: #166534;
-  border: 1px solid #bbf7d0;
-}
-
-.ph-status-label-status-future {
-  background-color: #dbeafe;
-  color: #1e40af;
-  border: 1px solid #bfdbfe;
-}
-
-.ph-status-label-status-expired {
-  background-color: #f3f4f6;
-  color: #6b7280;
-  border: 1px solid #e5e7eb;
-}
-
-.ph-status-label-status-on-hold {
-  background-color: #ffedd5;
-  color: #9a3412;
-  border: 1px solid #fed7aa;
-}
-
-.ph-status-label-status-pending {
-  background-color: #fef9c3;
-  color: #854d0e;
-  border: 1px solid #fef08a;
-}
-
-.ph-status-label-status-failed {
-  background-color: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
-}
-
-.ph-status-label-status-in-trial {
-  background-color: #f3e8ff;
-  color: #6b21a8;
-  border: 1px solid #e9d5ff;
-}
-
-.ph-status-label-status-card-expired {
-  background-color: #fff1f2;
-  color: #be123c;
-  border: 1px solid #fda4af;
-}
-
-.ph-status-label-status-canceled {
-  background-color: #e5e7eb;
-  color: #374151;
-  border: 1px solid #d1d5db;
-}
-
-
 .pc-cancellation-action-box {
     border-radius: 1em;
     padding: 0.5em;
@@ -2843,13 +2600,13 @@ ul.ph-filter-module-category-tree {
 }
 
 .ph-category-item-body {
-    padding: 0;
+    padding: 1em;
     margin: 0;
 }
 
 [data-bs-theme="dark"] {
     .ph-qr-code {
-        background: #fff;
+        background: var(--ph-color-white-fixed);
         padding: 0.5em;
         display: inline-block;
     }
@@ -2868,416 +2625,21 @@ ul.ph-filter-module-category-tree {
 }
 
 
-/* =========================================================
-   Phoca Cart Booking Styles
-   ========================================================= */
-
-:root {
-  --ph-booking-white-bg: #fff;
-  --ph-booking-grey-bg: #fafafa;
-  --ph-booking-primary: #2878d0;
-  --ph-booking-primary-hover: #5b9bd5;
-  --ph-booking-primary-light: #f0f6ff;
-  --ph-booking-primary-light-alt: #e8f0fb;
-  --ph-booking-primary-range: #dceaf9;
-  --ph-booking-primary-range-text: #1c5290;
-  --ph-booking-border: #d0d0d0;
-  --ph-booking-border-light: #dcdcdc;
-  --ph-booking-border-lighter: #eeeeee;
-  --ph-booking-text: #333333;
-  --ph-booking-text-muted: #555555;
-  --ph-booking-text-subtle: #444444;
-  --ph-booking-text-light: #888888;
-  --ph-booking-text-lighter: #777777;
-  --ph-booking-text-disabled: #cccccc;
-  --ph-booking-danger: #c0392b;
-  --ph-booking-danger-hover: #a02619;
-  --ph-booking-danger-bg: #ffeaea;
-  --ph-booking-danger-bg-alt: #ffdede;
-  --ph-booking-danger-border: #e08888;
-  --ph-booking-danger-border-dashed: #f5c6cb;
-  --ph-booking-cart-border: #cce0ff;
-  --ph-booking-nav-bg: #f0f4f8;
-  --ph-booking-nav-border: #d0d7de;
-  --ph-booking-nav-hover: #e2e8f0;
-}
-
-[data-bs-theme="dark"] {
-  --ph-booking-white-bg: #2b2b2b;
-  --ph-booking-grey-bg: #18181b;
-  --ph-booking-primary: #3b82f6;
-  --ph-booking-primary-hover: #60a5fa;
-  --ph-booking-primary-light: #1e3a5f;
-  --ph-booking-primary-light-alt: #1e3a5f;
-  --ph-booking-primary-range: #1e3a5f;
-  --ph-booking-primary-range-text: #bfdbfe;
-  --ph-booking-border: #555555;
-  --ph-booking-border-light: #475569;
-  --ph-booking-border-lighter: #334155;
-  --ph-booking-text: #f8fafc;
-  --ph-booking-text-muted: #cbd5e1;
-  --ph-booking-text-subtle: #cbd5e1;
-  --ph-booking-text-light: #94a3b8;
-  --ph-booking-text-lighter: #94a3b8;
-  --ph-booking-text-disabled: #52525b;
-  --ph-booking-danger: #f87171;
-  --ph-booking-danger-hover: #f87171;
-  --ph-booking-danger-bg: #451a1a;
-  --ph-booking-danger-bg-alt: #451a1a;
-  --ph-booking-danger-border: #7f1d1d;
-  --ph-booking-danger-border-dashed: #7f1d1d;
-  --ph-booking-cart-border: #1e40af;
-  --ph-booking-nav-bg: #334155;
-  --ph-booking-nav-border: #475569;
-  --ph-booking-nav-hover: #475569;
-}
-
-/* Booking */
-.ph-booking-slot-picker {
-  margin: 1rem 0;
-}
-
-.ph-booking-section-title {
-  margin-bottom: .75rem;
-  font-size: 1.05rem;
-}
-
-.ph-booking-date-group {
-  margin-bottom: 1.25rem;
-}
-
-.ph-booking-date-header {
-  font-weight: 600;
-  color: var(--ph-booking-text-muted);
-  margin-bottom: .5rem;
-  padding: .25rem 0;
-  border-bottom: 1px solid var(--ph-booking-border-light);
-}
-
-.ph-booking-slots-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
-
-.ph-booking-slot-option {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  cursor: pointer;
-  border: 2px solid var(--ph-booking-border);
-  border-radius: 6px;
-  padding: .5rem .9rem;
-  background: var(--ph-booking-white-bg);
-  color: var(--ph-booking-text);
-  transition: border-color .2s, background .2s;
-}
-
-.ph-booking-slot-option:hover {
-  border-color: var(--ph-booking-primary-hover);
-  background: var(--ph-booking-primary-light);
-}
-
-.ph-booking-slot-option input[type=radio] {
-  accent-color: var(--ph-booking-primary);
-}
-
-.ph-booking-slot-option input[type=radio]:checked + .ph-booking-slot-time {
-  font-weight: 700;
-  color: var(--ph-booking-primary);
-}
-
-.ph-booking-slot-option:has(input:checked) {
-  border-color: var(--ph-booking-primary);
-  background: var(--ph-booking-primary-light-alt);
-}
-
-.ph-booking-slot-time {
-  font-size: .95rem;
-  color: var(--ph-booking-text);
-}
-
-.ph-booking-slot-remaining {
-  font-size: .8rem;
-  color: var(--ph-booking-text-light);
-}
-
-.ph-booking-no-slots {
-  margin: 1rem 0;
-}
-
-.ph-booking-daterange-picker {
-  margin: 1rem 0;
-}
-
-.ph-booking-daterange-fields {
-  display: flex;
-  align-items: flex-end;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.ph-booking-field-group {
-  display: flex;
-  flex-direction: column;
-  gap: .25rem;
-}
-
-.ph-booking-field-group label {
-  font-weight: 600;
-  font-size: .9rem;
-  color: var(--ph-booking-text-subtle);
-}
-
-.ph-booking-date-input {
-  padding: .45rem .6rem;
-  border: 2px solid var(--ph-booking-border);
-  border-radius: 6px;
-  font-size: .95rem;
-  min-width: 160px;
-  background-color: var(--ph-booking-white-bg);
-  color: var(--ph-booking-text);
-  transition: border-color .2s;
-}
-
-.ph-booking-date-input:focus {
-  outline: none;
-  border-color: var(--ph-booking-primary);
-}
-
-.ph-booking-date-input.ph-invalid {
-  border-color: var(--ph-booking-danger);
-}
-
-.ph-booking-field-separator {
-  font-size: 1.4rem;
-  color: var(--ph-booking-text-light);
-  padding-bottom: .5rem;
-}
-
-.ph-booking-time-info {
-  color: var(--ph-booking-text-muted);
-  font-size: .8rem;
-}
-
-.ph-booking-nights-summary {
-  margin-top: .75rem;
-  font-size: .95rem;
-  color: var(--ph-booking-primary);
-  font-weight: 600;
-}
-
-.ph-booking-unavailable-notice {
-  margin-top: .5rem;
-  background: var(--ph-booking-danger-bg);
-  color: var(--ph-booking-danger);
-  border: 1px solid var(--ph-booking-danger-border);
-  padding: 1em;
-}
-
-/* Booking Visual Calendar */
-.ph-booking-calendar-wrapper {
-  margin: 1rem 0 1.25rem 0;
-  max-width: 380px;
-}
-
-.ph-booking-calendar-legend {
-  display: flex;
-  gap: 1rem;
-  font-size: .85rem;
-  color: var(--ph-booking-text-muted);
-  margin-bottom: .6rem;
-}
-
-.ph-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-}
-
-.ph-legend-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  display: inline-block;
-}
-
-.ph-legend-available {
-  background: var(--ph-booking-white-bg);
-  border: 2px solid var(--ph-booking-primary);
-}
-
-.ph-legend-booked {
-  background: var(--ph-booking-danger-bg-alt);
-  border: 1px solid var(--ph-booking-danger-border);
-}
-
-.ph-legend-selected {
-  background: var(--ph-booking-primary);
-}
-
-.ph-booking-calendar-box {
-  background: var(--ph-booking-white-bg);
-  border: 1px solid var(--ph-booking-border-light);
-  border-radius: 8px;
-  padding: .75rem;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-}
-
-.ph-cal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: .6rem;
-}
-
-.ph-cal-title {
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--ph-booking-text);
-}
-
-.ph-cal-nav {
-  background: var(--ph-booking-nav-bg);
-  border: 1px solid var(--ph-booking-nav-border);
-  border-radius: 4px;
-  width: 30px;
-  height: 30px;
-  line-height: 26px;
-  text-align: center;
-  font-size: 1.2rem;
-  cursor: pointer;
-  color: var(--ph-booking-text);
-  transition: background .15s;
-}
-
-.ph-cal-nav:hover {
-  background: var(--ph-booking-nav-hover);
-}
-
-.ph-cal-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-  font-weight: 600;
-  font-size: .8rem;
-  color: var(--ph-booking-text-lighter);
-  margin-bottom: .4rem;
-}
-
-.ph-cal-days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
-}
-
-.ph-cal-cell {
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: .88rem;
-  border-radius: 4px;
-}
-
-.ph-cal-empty {
-  background: transparent;
-}
-
-.ph-cal-day-disabled,
-.ph-cal-disabled {
-  color: var(--ph-booking-text-disabled);
-  cursor: not-allowed;
-  background: var(--ph-booking-grey-bg);
-}
-
-.ph-cal-booked {
-  background: var(--ph-booking-danger-bg);
-  color: var(--ph-booking-danger);
-  text-decoration: line-through;
-  cursor: not-allowed;
-  font-weight: 600;
-  border: 1px dashed var(--ph-booking-danger-border-dashed);
-}
-
-.ph-cal-available {
-  background: var(--ph-booking-white-bg);
-  cursor: pointer;
-  border: 1px solid var(--ph-booking-border-lighter);
-  color: var(--ph-booking-text);
-  transition: background .15s, border-color .15s;
-}
-
-.ph-cal-available:hover {
-  background: var(--ph-booking-primary-light);
-  border-color: var(--ph-booking-primary);
-  color: var(--ph-booking-primary);
-  font-weight: 600;
-}
-
-.ph-cal-selected-start,
-.ph-cal-selected-end {
-  background: var(--ph-booking-primary) !important;
-  color: #fff !important;
-  font-weight: 700;
-  border-color: var(--ph-booking-primary);
-}
-
-.ph-cal-in-range {
-  background: var(--ph-booking-primary-range) !important;
-  color: var(--ph-booking-primary-range-text) !important;
-  font-weight: 600;
-  border-radius: 0;
-}
-
-/* Booking Cart & Checkout Badge */
-.ph-booking-cart-info {
-  margin-top: .35rem;
-  font-size: .85rem;
-  color: var(--ph-booking-primary);
-  background: var(--ph-booking-primary-light);
-  border: 1px solid var(--ph-booking-cart-border);
-  border-radius: 4px;
-  padding: .25rem .5rem;
-  display: inline-flex;
-  gap: 0.25em;
-}
-
-.ph-booking-cart-info .ph-booking-icon {
-  margin-right: .3rem;
-}
-
-/* Quantity read-only badge (checkout / cart) */
-.form-control.ph-booking-quantity-readonly {
-  background-color: var(--ph-booking-primary-light);
-  color: var(--ph-booking-text);
-
-}
-
-/* Reset-selection button inside calendar title bar */
-.ph-cal-title-box {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.ph-cal-reset-btn {
-  font-size: 0.75rem;
-  padding: 0.15rem 0.45rem;
-  background: var(--ph-booking-nav-bg);
-  border: 1px solid var(--ph-booking-nav-border);
-  border-radius: 4px;
-  color: var(--ph-booking-danger);
-  cursor: pointer;
-  font-weight: 600;
-  transition: background 0.15s, color 0.15s;
-}
-
-.ph-cal-reset-btn:hover {
-  background: var(--ph-booking-danger-bg);
-  color: var(--ph-booking-danger-hover);
-}
-
 .ph-account-box-action tr td {
     vertical-align: middle;
+}
+
+.ph-js-icon-submit {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: none;
+}
+
+.row > .ph-cb:not(:last-child) { 
+    display: none; 
 }

@@ -7,13 +7,16 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Price\Price;
+use Phoca\Component\Phocacart\Administrator\Render\RenderFront;
+use Phoca\Component\Phocacart\Administrator\Tax\Tax;
 use Joomla\CMS\Language\Text;
 $d 		= $displayData;
-$price 	= new PhocacartPrice();
-$taxes 	= PhocacartTax::getAllTaxesIncludingCountryRegionPlugin();
+$price 	= new Price();
+$taxes 	= Tax::getAllTaxesIncludingCountryRegionPlugin();
 
 
-$p = array();
+$p = [];
 $p['report_calculation'] 		= $d['params']->get( 'report_calculation', 1);
 $p['report_display_tax'] 		= $d['params']->get( 'report_display_tax', 1);
 $p['report_display_rounding'] 	= $d['params']->get( 'report_display_rounding', 1);
@@ -107,7 +110,7 @@ echo '<div '.$cRDoc.'>';// start doc
 if ($d['format'] == 'raw' || $d['format'] == 'pdf') {
 
 
-	$header = PhocacartRenderFront::renderArticle($p['report_header'], $d['format']);
+	$header = RenderFront::renderArticle($p['report_header'], $d['format']);
 	if ($header != '') {
 		echo '<div '.$cRHead.'>';
 		echo $header;

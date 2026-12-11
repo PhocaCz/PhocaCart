@@ -8,6 +8,11 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU/GPL, see LICENSE.php
  */
 
+let phPageRequestController = null;
+let phPageRequestTimer = null;
+let phPageRequestSequence = 0;
+const phPagePartRequestControllers = new Map();
+
 function phRemoveUrlParameter(param, url) {
 	let rtn = url.split("?")[0];
 	//let param;
@@ -26,12 +31,111 @@ function phRemoveUrlParameter(param, url) {
 	return rtn;
  }
 
+/**
+ * Scrolls to the system message container (#ph-msg-ns parent) when present,
+ * or to the requested target using the legacy animation mode.
+ * @param {string} targetId Element ID to scroll to when no message box is shown
+ * @param {number|string} animation 0 for instant, 1 for 1500 ms, 2 for 1000 ms
+ */
+function phScrollToElement(targetId, animation) {
+	console.log(animation);
+
+    const DURATIONS = { 1: 2000, 2: 1500 };
+    const duration = DURATIONS[Number(animation)] || 0;
+
+    // Target: ph-msg-ns takes precedence over targetId
+    const msg = document.getElementById('ph-msg-ns');
+    const target = (msg && msg.parentElement) || (targetId && document.getElementById(targetId));
+    if (!target) {
+        return;
+    }
+
+    const startTop = window.scrollY;
+    const targetTop = target.getBoundingClientRect().top + startTop;
+
+    // 'instant' ignores the CSS scroll-behavior: smooth
+    function jumpTo(top) {
+        window.scrollTo({ top: top, left: 0, behavior: 'instant' });
+    }
+
+    // Smooth motion, deceleration only near the end (exponent 2 = mild, 3 = medium)
+    function easeOut(t) {
+        return 1 - Math.pow(1 - t, 2);
+    }
+
+    // No animation requested, or already at the target: jump directly
+    if (duration === 0 || Math.abs(targetTop - startTop) < 1) {
+        jumpTo(targetTop);
+        return;
+    }
+
+    // Prevent the browser from restoring the scroll position and overriding the animation
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+
+    let startTime = null;
+
+    function step(timestamp) {
+        if (startTime === null) {
+            startTime = timestamp;
+        }
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        jumpTo(startTop + (targetTop - startTop) * easeOut(progress));
+
+        if (progress < 1) {
+            requestAnimationFrame(step);
+        }
+    }
+
+    requestAnimationFrame(step);
+}
+
+
+/**
+ * Returns a modal's content body using the active Phoca Cart UI framework.
+ * @param {HTMLElement|null} modalElement Target modal element
+ * @returns {HTMLElement|null}
+ */
+function phGetModalBody(modalElement) {
+	if (!modalElement) {
+		return null;
+	}
+
+	const phParams = Joomla.getOptions('phParamsPC') || {};
+	const selector = phParams['theme'] === 'uikit' ? '.uk-modal-body' : '.modal-body';
+	return modalElement.querySelector(selector);
+}
+
 
 function startOverlay(outputDiv) {
 
-	const phOverlay = jQuery('<div id="phOverlayDiv"><div id="phLoaderFull"> </div></div>');
-	phOverlay.appendTo(outputDiv);
-	jQuery("#phOverlayDiv").fadeIn().css("display","block");
+	const outputElement = document.querySelector(outputDiv);
+	if (!outputElement) {
+		return;
+	}
+	const existingOverlay = outputElement.querySelector('#phOverlayDiv');
+	if (existingOverlay) {
+		if (existingOverlay._phOverlayTimer) {
+			clearTimeout(existingOverlay._phOverlayTimer);
+		}
+		existingOverlay.style.display = 'block';
+		existingOverlay.dataset.phocaStartedAt = Date.now();
+		existingOverlay.style.opacity = '0.7';
+		return;
+	}
+
+	const phOverlay = document.createElement('div');
+	phOverlay.id = 'phOverlayDiv';
+	phOverlay.innerHTML = '<div id="phLoaderFull"> </div>';
+	phOverlay.dataset.phocaStartedAt = Date.now();
+	outputElement.appendChild(phOverlay);
+	phOverlay.style.display = 'block';
+	phOverlay.style.opacity = '0';
+	requestAnimationFrame(function() {
+		phOverlay.style.transition = 'opacity 400ms';
+		phOverlay.style.opacity = '0.7';
+	});
 
 }
 
@@ -39,16 +143,43 @@ function startFullOverlay(phA) {
 	if (phA == 2) {
 
 	} else {
-		const phOverlay = jQuery('<div id="phOverlay"><div id="phLoaderFull"> </div></div>');
-		phOverlay.appendTo(document.body);
-		jQuery("#phOverlay").fadeIn().css("display","block");
+		const phOverlay = document.createElement('div');
+		phOverlay.id = 'phOverlay';
+		phOverlay.innerHTML = '<div id="phLoaderFull"> </div>';
+		document.body.appendChild(phOverlay);
+		phOverlay.style.display = 'block';
+		phOverlay.style.opacity = '0';
+		requestAnimationFrame(function() {
+			phOverlay.style.transition = 'opacity 400ms';
+			phOverlay.style.opacity = '1';
+		});
 
 	}
 
 }
 
 function stopOverlay() {
-	jQuery("#phOverlay").fadeIn().css("display","none");
+	document.querySelectorAll('#phOverlay, #phOverlayDiv').forEach(function(phOverlay) {
+		if (phOverlay._phOverlayTimer) {
+			clearTimeout(phOverlay._phOverlayTimer);
+		}
+		phOverlay.style.transition = 'opacity 400ms';
+		phOverlay.style.opacity = '0';
+		phOverlay._phOverlayTimer = setTimeout(function() {
+			phOverlay.remove();
+		}, 400);
+	});
+}
+
+function phSerializeCartForm(form) {
+	const formData = new FormData(form);
+	const formValues = new URLSearchParams();
+	formData.forEach(function(value, name) {
+		if (typeof value === 'string') {
+			formValues.append(name, value);
+		}
+	});
+	return formValues.toString();
 }
 
 function phRemoveParamFromUrl(key, sourceURL) {
@@ -69,7 +200,7 @@ function phRemoveParamFromUrl(key, sourceURL) {
     return rtn;
 }
 
-function phUpdatePageAndParts(url, source) {
+function phUpdatePageAndParts(url, source, updateHistory = true) {
 
 	const phVars 		= Joomla.getOptions('phVarsPC');
 	const phParamsS 	= Joomla.getOptions('phParamsModPhocacartSearch');
@@ -79,24 +210,12 @@ function phUpdatePageAndParts(url, source) {
 		ds = '';
 	}
 
-	// Firefox problem
-	// FROM:
-	// window.history.pushState({},"", url);// update URL
-	// TO:
-	if (url == '') {
-		window.history.pushState({},"", location.pathname);// update URL
-	} else {
-		window.history.pushState({},"", url);// update URL
+	const rawUrl = new URL(url || window.location.pathname, window.location.href);
+	if (updateHistory) {
+		window.history.pushState({}, "", rawUrl.pathname + rawUrl.search + rawUrl.hash);
 	}
-
-	let urlMain = '';
-	if (url != '') {
-		// Remove format and set the raw
-		urlMain = phRemoveParamFromUrl('format', url);
-		urlMain = url + '&format=raw';
-	} else {
-		urlMain = '?format=raw';
-	}
+	rawUrl.searchParams.set('format', 'raw');
+	const urlMain = rawUrl.pathname + rawUrl.search + rawUrl.hash;
 
 	// Remove possible conflict params in URL 
 	let urlModule	= phRemoveParamFromUrl('option', urlMain);
@@ -108,18 +227,26 @@ function phUpdatePageAndParts(url, source) {
 	let urlSearchModule = phVars['basePath'] + ds + 'index.php?option=com_ajax&module=phocacart_search';
 	let urlFilterModule = phVars['basePath'] + ds + 'index.php?option=com_ajax&module=phocacart_filter';
 
-	if (urlModule.indexOf("?") == 0) {
-		urlSearchModule = urlSearchModule + '&' +urlModule.substr(1);
-		urlFilterModule = urlFilterModule + '&' +urlModule.substr(1);
+	const moduleParameters = new URLSearchParams(urlModule.replace(/^[?&]/, ''));
+	const ajaxContext = phVars['ajaxContext'] || {};
+	const contextParameters = [
+		['ph_option', ajaxContext['option']],
+		['ph_view', ajaxContext['view']],
+		['ph_id', ajaxContext['id']],
+		['ph_catid', ajaxContext['catid']],
+		['Itemid', ajaxContext['Itemid']]
+	];
 
-	} else if (urlModule.indexOf("&") == 0) {
-		urlSearchModule = urlSearchModule + urlModule;
-		urlFilterModule = urlFilterModule + urlModule;
+	for (const [parameter, value] of contextParameters) {
+		if (value !== undefined && value !== null && value !== '') {
+			moduleParameters.set(parameter, value);
+		}
+	}
 
-	} else {
-		urlSearchModule = urlSearchModule + '&' + urlModule;
-		urlFilterModule = urlFilterModule + '&' + urlModule;
-
+	const moduleQuery = moduleParameters.toString();
+	if (moduleQuery !== '') {
+		urlSearchModule += '&' + moduleQuery;
+		urlFilterModule += '&' + moduleQuery;
 	}
 
 	if (typeof phParamsS != 'undefined' && phVars['mod_phocacart_search'] == 1 && parseInt(phParamsS['displayActiveParameters']) > 0) {
@@ -140,102 +267,173 @@ function phUpdatePageAndParts(url, source) {
 function phRenderPage(sFormData, phUrlJs) {
 
 	const phVars 		= Joomla.getOptions('phVarsPC');
-	const phParams	= Joomla.getOptions('phParamsPC');
-
 	const outputDiv 	= '#' + phVars['renderPageOutput'];
-	let phUrl 		= phVars['renderPageUrl'];
+	const phUrl = typeof phUrlJs !== "undefined" ? phUrlJs : phVars['renderPageUrl'];
 	const isPOS 		= phVars['isPOS'];
-	const loadChosen	= phParams['loadChosen'];
+	const requestSequence = ++phPageRequestSequence;
+	if (phPageRequestController) {
+		phPageRequestController.abort();
+	}
+	if (phPageRequestTimer) {
+		clearTimeout(phPageRequestTimer);
+	}
+	phPageRequestController = new AbortController();
+	const requestController = phPageRequestController;
 
 	startOverlay(outputDiv);
 
-	phUrl = typeof phUrlJs !== "undefined" ? phUrlJs : phUrl;
-	jQuery.ajax({
-		type: "POST",
-		url: phUrl,
-		async: true,
-		cache: "false",
-		data: sFormData,
-		dataType:"HTML",
-		success: function(data){
-
-			jQuery(outputDiv).html(data);
+	const requestBody = typeof sFormData === 'string' ? sFormData : new URLSearchParams(sFormData).toString();
+	fetch(phUrl, {
+		method: 'POST',
+		headers: {
+			'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+			'X-Requested-With': 'XMLHttpRequest'
+		},
+		body: requestBody,
+		signal: requestController.signal
+	}).then(function(response) {
+		if (!response.ok) {
+			throw new Error('AJAX page request failed with status ' + response.status);
+		}
+		return response.text();
+	}).then(function(responseText) {
+		if (requestSequence !== phPageRequestSequence) {
+			return;
+		}
+		const overlay = document.querySelector(outputDiv + ' #phOverlayDiv');
+		const startedAt = overlay ? Number(overlay.dataset.phocaStartedAt || Date.now()) : Date.now();
+		const remainingFadeIn = Math.max(0, 400 - (Date.now() - startedAt));
+		phPageRequestTimer = setTimeout(function() {
+			if (requestSequence !== phPageRequestSequence) {
+				return;
+			}
+			document.querySelectorAll(outputDiv).forEach(function(element) {
+				const currentOverlay = element.querySelector('#phOverlayDiv');
+				if (currentOverlay) currentOverlay.remove();
+				element.innerHTML = responseText;
+				if (currentOverlay) element.appendChild(currentOverlay);
+			});
 			if (isPOS == 1) {
 				phPosManagePage();
 			}
-			if (loadChosen == 1) {
-				jQuery('select').chosen('destroy').chosen({disable_search_threshold : 10, allow_single_deselect : true});
-			}
 			if (typeof phChangeAttributeType === "function") {
-				phChangeAttributeType();// Recreate the select attribute (color, image) after AJAX
+				phChangeAttributeType();
 			}
-			if(typeof phLazyLoadInstance !== "undefined" && phLazyLoadInstance) {
-				phLazyLoadInstance.update();// Lazy load - reload if enabled
+			if (typeof phSyncFilterControlsFromUrl === "function") {
+				phSyncFilterControlsFromUrl(window.location.href);
 			}
+			if (typeof phLazyLoadInstance !== "undefined" && phLazyLoadInstance) {
+				phLazyLoadInstance.update();
+			}
+			requestAnimationFrame(stopOverlay);
+		}, remainingFadeIn);
+	}).catch(function(error) {
+		if (error.name !== 'AbortError' && requestSequence === phPageRequestSequence) {
 			stopOverlay();
 		}
-	})
+	});
 
 	return false;
 }
 
 function phRenderPagePart(sFormData, outputDiv, phUrl) {
 
-	jQuery.ajax({
-		type: "POST",
-		url: phUrl,
-		async: true,
-		cache: "false",
-		data: sFormData,
-		dataType:"HTML",
-		success: function(data){
-			outputDiv = '.'+ outputDiv;
-			jQuery(outputDiv).html(data);
+	const selector = '.' + outputDiv;
+	const previousController = phPagePartRequestControllers.get(selector);
+	if (previousController) {
+		previousController.abort();
+	}
+	const controller = new AbortController();
+	phPagePartRequestControllers.set(selector, controller);
+	const requestBody = typeof sFormData === 'string' ? sFormData : new URLSearchParams(sFormData).toString();
+	fetch(phUrl, {
+		method: 'POST',
+		headers: {
+			'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+			'X-Requested-With': 'XMLHttpRequest'
+		},
+		body: requestBody,
+		signal: controller.signal
+	}).then(function(response) {
+		if (!response.ok) {
+			throw new Error('AJAX page part request failed with status ' + response.status);
 		}
-	})
+		return response.text();
+	}).then(function(responseText) {
+		if (phPagePartRequestControllers.get(selector) !== controller) {
+			return;
+		}
+		document.querySelectorAll(selector).forEach(function(element) {
+			element.innerHTML = responseText;
+		});
+		if (outputDiv === 'phFilterBox' && typeof phPriceFilterRange === 'function') {
+			if (typeof phSyncFilterControlsFromUrl === 'function') {
+				phSyncFilterControlsFromUrl(window.location.href);
+			}
+			phPriceFilterRange();
+		}
+		phPagePartRequestControllers.delete(selector);
+	}).catch(function(error) {
+		if (phPagePartRequestControllers.get(selector) === controller) {
+			phPagePartRequestControllers.delete(selector);
+		}
+		if (error.name !== 'AbortError') {
+			console.error(error);
+		}
+	});
 }
 
 function phDisableRequirement() {
 
 	const phParams 	= Joomla.getOptions('phParamsPC');
-	const loadChosen= phParams['loadChosen'];
-	const selectC 	= jQuery("#jform_country_phs");
-	const selectR 	= jQuery("#jform_region_phs");
-	const checked 	= jQuery('#phCheckoutBillingSameAsShipping').prop('checked');
+	//const loadChosen= phParams['loadChosen'];
+	const selectC = document.querySelector("#jform_country_phs");
+	const selectR = document.querySelector("#jform_region_phs");
+	const billingSameAsShipping = document.querySelector('#phCheckoutBillingSameAsShipping');
+	const checked = billingSameAsShipping ? billingSameAsShipping.checked : false;
 	if (checked) {
 
-		jQuery(".phShippingFormFields").prop("readonly", true);
-		selectC.attr("disabled", "disabled");
-		selectR.attr("disabled", "disabled");
-		jQuery(".phShippingFormFieldsRequired").removeAttr('aria-required');
-		jQuery(".phShippingFormFieldsRequired").removeAttr('required');
+		document.querySelectorAll(".phShippingFormFields").forEach(function(element) { element.readOnly = true; });
+		if (selectC) { selectC.disabled = true; }
+		if (selectR) { selectR.disabled = true; }
+		document.querySelectorAll(".phShippingFormFieldsRequired").forEach(function(element) {
+			element.removeAttribute('aria-required');
+			element.removeAttribute('required');
+		});
 
-		if (loadChosen > 0) {
-			jQuery(".phShippingFormFieldsRequired").trigger("chosen:updated");
-			jQuery(".phShippingFormFields").trigger("chosen:updated");
-		}
+		/*if (loadChosen > 0) {
+			j Query(".phShippingFormFieldsRequired").trigger("chosen:updated");
+			j Query(".phShippingFormFields").trigger("chosen:updated");
+		}*/
 
-		jQuery('#phShippingAddress').addClass('ph-disabled');
+		const shippingAddress = document.querySelector('#phShippingAddress');
+		if (shippingAddress) { shippingAddress.classList.add('ph-disabled'); }
 	} else {
-		jQuery(".phShippingFormFieldsRequired").prop('aria-required', 'true');
-		jQuery(".phShippingFormFieldsRequired").prop('required', 'true');
-		jQuery(".phShippingFormFields").removeAttr('readonly');
-		selectC.removeAttr("disabled");
-		selectR.removeAttr("disabled");
+		document.querySelectorAll(".phShippingFormFieldsRequired").forEach(function(element) {
+			element.setAttribute('aria-required', 'true');
+			element.required = true;
+		});
+		document.querySelectorAll(".phShippingFormFields").forEach(function(element) { element.readOnly = false; });
+		if (selectC) { selectC.disabled = false; }
+		if (selectR) { selectR.disabled = false; }
 
-		if (loadChosen > 0) {
-			jQuery(".phShippingFormFieldsRequired").trigger("chosen:updated");
-			jQuery(".phShippingFormFields").trigger("chosen:updated");
-		}
-		jQuery('#phShippingAddress').removeClass('ph-disabled');
+		/*if (loadChosen > 0) {
+			j Query(".phShippingFormFieldsRequired").trigger("chosen:updated");
+			j Query(".phShippingFormFields").trigger("chosen:updated");
+		}*/
+		const shippingAddress = document.querySelector('#phShippingAddress');
+		if (shippingAddress) { shippingAddress.classList.remove('ph-disabled'); }
 	}
 }
 
 function phRenderBillingAndShippingSame() {
 	phDisableRequirement();
-	jQuery("#phCheckoutBillingSameAsShipping").on('click', function() {
-		phDisableRequirement();
-	})
+	const billingSameAsShipping = document.querySelector("#phCheckoutBillingSameAsShipping");
+	if (billingSameAsShipping) {
+		billingSameAsShipping.addEventListener('click', function() {
+			phDisableRequirement();
+		});
+	}
 }
 
 // ------
@@ -254,21 +452,21 @@ function phEventChangeFormPagination(sForm, sItem) {
 	// and set it to top
 	// top id: itemorderingtop, limittop
 	// bottom id: itemordering, limit
-	let phSelectBoxVal  = jQuery(sItem).val();
-	let phSelectBoxId 	= "#" + jQuery(sItem).attr("id") + "top";
-	jQuery(phSelectBoxId).val(phSelectBoxVal);
+	let phSelectBoxVal = sItem.value;
+	let phSelectBox = document.getElementById(sItem.id + "top");
+	if (phSelectBox) { phSelectBox.value = phSelectBoxVal; }
 
-	let formName = jQuery(sForm).attr("name");
+	let formName = sForm.getAttribute("name");
 
 	if (phParams['ajaxPaginationCategory'] == 1 || phVars['isPOS'] == 1) {
 		// Everything is AJAX - pagination top even pagination bottom
 		let phUrl = window.location.href;
-		phRenderPage(jQuery(sForm).serialize(), phUrl);
+		phRenderPage(phSerializeCartForm(sForm), phUrl);
 	} else {
 		// Only top pagination is ajax, bottom pagination is not ajax start prev 1 2 3 next end
 		if (formName == "phitemstopboxform") {// AJAX - Top pagination always ajax
 			let phUrl = window.location.href;
-			phRenderPage(jQuery(sForm).serialize(), phUrl);
+			phRenderPage(phSerializeCartForm(sForm), phUrl);
 		} else {
 			sForm.submit();// STANDARD
 			startFullOverlay(phA);
@@ -304,35 +502,96 @@ function phNumberFormat (number, decimals, decPoint, thousandsSep) {
 	return s.join(dec)
 }
 
+function phGetPriceFormat(price) {
+	const phParams = Joomla.getOptions('phParamsPC') || {};
+	const priceFormat = phParams['priceFormat'] || {};
+	const numericPrice = Number(price);
+	const isNegative = numericPrice < 0;
+	const formattedPrice = phNumberFormat(
+		isNegative ? Math.abs(numericPrice) : price,
+		priceFormat['decimals'],
+		priceFormat['decSymbol'],
+		priceFormat['thousandsSep']
+	);
+	const currencySymbol = priceFormat['currencySymbol'] || '';
+
+	let priceWithCurrency;
+	switch (Number(priceFormat['format'])) {
+		case 1:
+			priceWithCurrency = formattedPrice + currencySymbol;
+			break;
+		case 2:
+			priceWithCurrency = currencySymbol + formattedPrice;
+			break;
+		case 3:
+			priceWithCurrency = currencySymbol + ' ' + formattedPrice;
+			break;
+		default:
+			priceWithCurrency = formattedPrice + ' ' + currencySymbol;
+			break;
+	}
+
+	const prefix = priceFormat['prefix'] || '';
+	const suffix = priceFormat['suffix'] || '';
+	return (isNegative ? '- ' : '') + prefix + priceWithCurrency + suffix;
+}
+
 
 // ------
 // Events
 // ------
-jQuery(document).ready(function(){
+function phInitializeCartEvents() {
+	window.addEventListener('popstate', function() {
+		const phVars = Joomla.getOptions('phVarsPC') || {};
+		const phParams = Joomla.getOptions('phParamsPC') || {};
+		const isCatalogView = phVars.view === 'items' || phVars.view === 'category';
+		const ajaxCatalogEnabled = Number(phParams.ajaxSearchingFilteringItems) === 1 || Number(phParams.ajaxPaginationCategory) === 1;
+		if (isCatalogView && ajaxCatalogEnabled) {
+			phUpdatePageAndParts(window.location.pathname + window.location.search, 1, false);
+		}
+	});
 
 	// ::EVENT (CLICK) Change Layout Type Clicking on Grid, Gridlist, List
-	jQuery(".phItemSwitchLayoutType").on('click', function (e) {
+	document.addEventListener('click', function(e) {
+		const layoutButton = e.target.closest('.phItemSwitchLayoutType');
+		if (!layoutButton) {
+			return;
+		}
 
-		const phDataL 	= jQuery(this).data("layouttype");// Get the right button (list, grid, gridlist)
-		const sForm 	= jQuery(this).closest("form");// Find in which form the right button was clicked
-		const sFormData = sForm.serialize() + "&layouttype=" + phDataL;
+		const phDataL = layoutButton.getAttribute("data-layouttype");// Get the right button (list, grid, gridlist)
+		const sForm = layoutButton.closest("form");// Find in which form the right button was clicked
+		if (!sForm) {
+			return;
+		}
+		const sFormData = phSerializeCartForm(sForm) + "&layouttype=" + encodeURIComponent(phDataL);
 
-		jQuery(".phItemSwitchLayoutType").removeClass("active");
-		jQuery(".phItemSwitchLayoutType." + phDataL).addClass("active");
+		document.querySelectorAll(".phItemSwitchLayoutType").forEach(function(element) {
+			element.classList.remove("active");
+		});
+		document.querySelectorAll(".phItemSwitchLayoutType." + CSS.escape(phDataL)).forEach(function(element) {
+			element.classList.add("active");
+		});
 		let phUrl = window.location.href;
 		phRenderPage(sFormData, phUrl);
-	})
+	});
 
 	// ::EVENT (CLICK) Pagination - Clicking on Start Prev 1 2 3 Next End
-	jQuery(document).on('click', ".phPaginationBox .pagination li a", function (e) {
+	document.addEventListener('click', function(e) {
+		const paginationLink = e.target.closest(".phPaginationBox .pagination li a");
+		if (!paginationLink) {
+			return;
+		}
 
 		const phVars 	= Joomla.getOptions('phVarsPC');
 		const phParams 	= Joomla.getOptions('phParamsPC');
 
 		if (phParams['ajaxPaginationCategory'] == 1 || phVars['isPOS'] == 1) {
-			let phUrl = jQuery(this).attr("href");
-			const sForm = jQuery(this).closest("form");// Find in which form the right button was clicked
-			const sFormData = sForm.serialize();
+			let phUrl = paginationLink.getAttribute("href");
+			const sForm = paginationLink.closest("form");// Find in which form the right button was clicked
+			if (!sForm) {
+				return;
+			}
+			const sFormData = phSerializeCartForm(sForm);
 
 			phRenderPage(sFormData, phUrl);
 
@@ -346,9 +605,15 @@ jQuery(document).ready(function(){
 			window.history.pushState("", "", phUrl);// change url bar
 			e.preventDefault();
 		}
-	})
+	});
 	phRenderBillingAndShippingSame();
-})
+}
+
+if (document.readyState === 'loading') {
+	document.addEventListener('DOMContentLoaded', phInitializeCartEvents);
+} else {
+	phInitializeCartEvents();
+}
 
 
 // ------
@@ -448,6 +713,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
 		if (e.target && e.target.matches('form.phCheckoutPaymentBoxForm')) {
+			if (e.target.closest('[data-ph-opc="1"]')) return;
+
             e.preventDefault(); 
 
             phHandleAddPaymentEvent(e.target);
@@ -460,6 +727,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
 		if (e.target && e.target.matches('form.phCheckoutShippingBoxForm')) {
+			if (e.target.closest('[data-ph-opc="1"]')) return;
+
             e.preventDefault(); 
 
             phHandleAddShippingEvent(e.target);
@@ -473,3 +742,125 @@ document.addEventListener('DOMContentLoaded', function() {
 		
     }, true);
 });
+
+/** Loads a fresh iframe into a framework-aware modal from a delegated link. */
+function phLoadModalIframe(link, allowGeolocation) {
+	const modalId = link.getAttribute('data-id');
+	const src = link.getAttribute('data-src');
+	const modal = modalId ? document.getElementById(modalId) : null;
+	const modalBody = phGetModalBody(modal);
+
+	if (!src || !modalBody) {
+		console.error('Cannot load Phoca Cart modal iframe.', {
+			modalId: modalId,
+			hasSource: Boolean(src)
+		});
+		return;
+	}
+
+	const iframe = document.createElement('iframe');
+	iframe.setAttribute('frameborder', '0');
+	iframe.setAttribute('height', '100%');
+	iframe.setAttribute('width', '100%');
+
+	if (allowGeolocation) {
+		iframe.setAttribute('allow', 'geolocation');
+	}
+
+	modalBody.replaceChildren(iframe);
+	iframe.setAttribute('src', src);
+}
+
+/** Syncs floating-label input values to their HTML attributes. */
+function phUpdatePlaceholderValue(event) {
+	const input = event.target;
+	if (!input.matches('.ph-form-input-box input')) {
+		return;
+	}
+
+	input.setAttribute('value', input.value);
+}
+
+/**
+ * Initializes shared frontend interactions for dynamic forms and modal links.
+ */
+function phInitializeFrontendCommonEvents() {
+	const phVars = Joomla.getOptions('phVarsPC') || {};
+	if (Object.prototype.hasOwnProperty.call(phVars, 'scrollTo')) {
+		console.log(phVars);
+		phScrollToElement(phVars['scrollTo'], phVars['scrollAnimation']);
+	}
+
+	document.addEventListener('click', function(event) {
+		const link = event.target.closest('a.phModalContainerButton, a.phModalContainerCommonIframeButton');
+		if (!link) {
+			return;
+		}
+
+		let allowGeolocation = false;
+		if (link.classList.contains('phModalContainerCommonIframeButton')) {
+			const phParams = Joomla.getOptions('phParamsPC') || {};
+			const dataAllowGeolocation = link.getAttribute('data-allow-geolocation');
+			allowGeolocation = dataAllowGeolocation === null
+				? Number(phParams['modalCommonIframeAllowGeolocation']) === 1
+				: ['1', 'true'].includes(dataAllowGeolocation.toLowerCase());
+		}
+
+		phLoadModalIframe(link, allowGeolocation);
+	});
+
+	document.addEventListener('input', phUpdatePlaceholderValue);
+	document.addEventListener('keyup', phUpdatePlaceholderValue);
+
+	document.addEventListener('change', function(event) {
+		const select = event.target;
+		if (select.matches('select.ph-js-pagination-change')) {
+			if (!select.form) {
+				console.error('Pagination select has no form.');
+				return;
+			}
+
+			phEventChangeFormPagination(select.form, select);
+			return;
+		}
+
+		if (select.matches('select.ph-js-auto-submit') || select.getAttribute('data-auto-submit') === '1') {
+			if (!select.form) {
+				console.error('Auto-submit select has no form.');
+				return;
+			}
+
+			select.form.submit();
+		}
+	});
+
+	document.addEventListener('submit', function(event) {
+		const form = event.target;
+		if (!form.matches('form.ph-js-cancellation-form')) {
+			return;
+		}
+
+		const checkbox = form.querySelector('#ph-cancellation-confirm-checkbox');
+		if (!checkbox) {
+			console.error('Cancellation form is missing its confirmation checkbox.');
+			event.preventDefault();
+			return;
+		}
+
+		if (!checkbox.checked) {
+			event.preventDefault();
+			return;
+		}
+
+		const submitButton = form.querySelector('#ph-cancellation-submit-btn');
+		if (submitButton) {
+			submitButton.disabled = true;
+		}
+	});
+}
+
+if (document.readyState === 'loading') {
+	document.addEventListener('DOMContentLoaded', phInitializeFrontendCommonEvents);
+} else {
+	phInitializeFrontendCommonEvents();
+}

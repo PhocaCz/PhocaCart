@@ -9,8 +9,8 @@
 defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\Constants\EmailDocumentType;
-use Phoca\PhocaCart\Mail\MailHelper;
+use Phoca\Component\Phocacart\Administrator\Constants\EmailDocumentType;
+use Phoca\Component\Phocacart\Administrator\Mail\MailHelper;
 
 /** @var \Joomla\CMS\Layout\FileLayout $this */
 /** @var array $displayData */

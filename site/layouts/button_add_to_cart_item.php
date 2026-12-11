@@ -7,6 +7,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 $d = $displayData;
@@ -56,9 +57,9 @@ $d = $displayData;
         }
     }
 	if ($d['addtocart'] == 1) {
-		?><button type="submit" class="<?php echo $d['s']['c']['btn.btn-primary'] ?> ph-btn phProductAddToCart<?php echo $d['typeview'] . (int)$d['id'] .' '.$d['class_btn']; ?>"><?php echo PhocacartRenderIcon::icon($btnIcon, '', ' ') . $btnText; ?></button><?php
+		?><button type="submit" class="<?php echo $d['s']['c']['btn.btn-primary'] ?> ph-btn phProductAddToCart<?php echo $d['typeview'] . (int)$d['id'] .' '.$d['class_btn']; ?>"><?php echo RenderIcon::icon($btnIcon, '', ' ') . $btnText; ?></button><?php
 	} else if ($d['addtocart'] == 4) {
-		?><button type="submit" class="<?php echo $d['s']['c']['btn.btn-primary'] ?> ph-btn phProductAddToCart<?php echo $d['typeview']. (int)$d['id'] .' '.$d['class_btn']; ?>" title="<?php echo $btnText; ?>"><?php echo PhocacartRenderIcon::icon($btnIcon) ?></button><?php
+		?><button type="submit" class="<?php echo $d['s']['c']['btn.btn-primary'] ?> ph-btn phProductAddToCart<?php echo $d['typeview']. (int)$d['id'] .' '.$d['class_btn']; ?>" title="<?php echo $btnText; ?>"><?php echo RenderIcon::icon($btnIcon) ?></button><?php
 	} ?>
 	<?php /* <input type="submit" value="submit" name="submit" role="button" /> */ ?>
 	</div>

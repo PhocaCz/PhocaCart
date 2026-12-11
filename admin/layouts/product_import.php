@@ -8,17 +8,20 @@
  */
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Product\Product;
+use Phoca\Component\Phocacart\Administrator\Related\Related;
+use Phoca\Component\Phocacart\Administrator\Utils\Utils;
 function filter_xml($matches) {
     return trim(htmlspecialchars($matches[1]));
 }
 
 
-$paramsC 				= PhocacartUtils::getComponentParameters();
+$paramsC 				= Utils::getComponentParameters();
 $import_export_type		= $paramsC->get( 'import_export_type', 0 );
 $import_column			= $paramsC->get( 'import_column', 1 );
 
 $d 		= $displayData;
-$data	= array();
+$data	= [];
 
 $xml = false;
 $csv = false;
@@ -30,7 +33,7 @@ if (isset($d['file_type']) && $d['file_type'] == 1) {
 	$xml = false;
 }
 
-$productIdChange = array();// Needed for related table, when the product changes its ID (autoincrement), recreat related table
+$productIdChange = [];// Needed for related table, when the product changes its ID (autoincrement), recreat related table
 
 
 
@@ -41,7 +44,7 @@ if($xml) {
 	if (!empty($d['products'])){
 		foreach($d['products'] as $k => $v) {
 
-			$data = array();
+			$data = [];
 
 			if (isset($v['item']) && $v['item'] != '') {
 
@@ -77,10 +80,10 @@ if($xml) {
 				$data = json_decode($json, true);
 
 
-				$data['tax_id'] 				= array();
-				$data['manufacturer_id'] 		= array();
-				$data['catid_multiple']			= array();
-				$data['catid_multiple_ordering']= array();
+				$data['tax_id'] 				= [];
+				$data['manufacturer_id'] 		= [];
+				$data['catid_multiple']			= [];
+				$data['catid_multiple_ordering']= [];
 
 
 				// TITLE
@@ -92,13 +95,13 @@ if($xml) {
 				// TAX
 				// Specific rules
 				if (isset($data['tax'])) {
-					$data['tax_id'] = PhocacartUtils::getIntFromString($data['tax']);
+					$data['tax_id'] = Utils::getIntFromString($data['tax']);
 					unset($data['tax']);
 				}
 
 				// MANUFACTURER
 				if (isset($data['manufacturer'])) {
-					$data['manufacturer_id'] = PhocacartUtils::getIntFromString($data['manufacturer']);
+					$data['manufacturer_id'] = Utils::getIntFromString($data['manufacturer']);
 					unset($data['manufacturer']);
 				}
 
@@ -107,15 +110,15 @@ if($xml) {
 
 					if (isset($data['categories']['category']['id']) && $data['categories']['category']['ordering']) {
 
-						$idC = (int)PhocacartUtils::getIntFromString($data['categories']['category']['id']);
-						$data['catid_multiple'][0] 				= (int)PhocacartUtils::getIntFromString($idC);
+						$idC = (int)Utils::getIntFromString($data['categories']['category']['id']);
+						$data['catid_multiple'][0] 				= (int)Utils::getIntFromString($idC);
 						$data['catid_multiple_ordering'][$idC]	= (int)$data['categories']['category']['ordering'];
 
 					} else if (is_array($data['categories']['category'])) {
 
 						$categories = $data['categories']['category'];
 						foreach($categories as $kC => $vC) {
-							$idC = (int)PhocacartUtils::getIntFromString($vC['id']);
+							$idC = (int)Utils::getIntFromString($vC['id']);
 							$data['catid_multiple'][] 				= $idC;
 							$data['catid_multiple_ordering'][$idC]	= $vC['ordering'];
 						}
@@ -136,18 +139,18 @@ if($xml) {
 
 					if (is_array($data['images']['image'])) {
 						$images 					= $data['images']['image'];
-						$data['images'] 			= array();
+						$data['images'] 			= [];
 						foreach($images as $kI => $vI) {
 							$data['images'][]['image'] = $vI;
 						}
 					} else {
 						$image 						= $data['images']['image'];
-						$data['images'] 			= array();
+						$data['images'] 			= [];
 						$data['images'][0]['image'] = $image;
 					}
 
 				} else {
-					$data['images'] = array();
+					$data['images'] = [];
 				}
 
 				// ATTRIBUTES
@@ -156,7 +159,7 @@ if($xml) {
 					if (isset($data['attributes']['attribute']['id'])) {
 						// ATTRIBUTES STRING
 						$attribute 			= $data['attributes']['attribute'];
-						$data['attributes'] = array();
+						$data['attributes'] = [];
 
 						// OPTIONS
 						if (isset($attribute['options']['option']['id'])) {
@@ -175,7 +178,7 @@ if($xml) {
 					} else if (is_array($data['attributes']['attribute'])) {
 						// ATTRIBUTES ARRAY
 						$attributes 			= $data['attributes']['attribute'];
-						$data['attributes'] 	= array();
+						$data['attributes'] 	= [];
 
 						// OPTIONS
 
@@ -196,7 +199,7 @@ if($xml) {
 
 
 				} else {
-					$data['attributes'] = array();
+					$data['attributes'] = [];
 				}
 
 				// SPECIFICATIONS
@@ -205,17 +208,17 @@ if($xml) {
 					if (isset($data['specifications']['specification']['id'])) {
 						// SPECIFICATIONS STRING
 						$specification 				= $data['specifications']['specification'];
-						$data['specifications'] 	= array();
+						$data['specifications'] 	= [];
 						$data['specifications'][0]	= $specification;
 					} else if (is_array($data['specifications']['specification'])) {
 						// SPECIFICATIONS ARRAY
 						$specifications 			= $data['specifications']['specification'];
-						$data['specifications'] 	= array();
+						$data['specifications'] 	= [];
 						$data['specifications']		= $specifications;
 
 					}
 				} else {
-					$data['specifications'] = array();
+					$data['specifications'] = [];
 				}
 
 				// ADVANCED STOCK OPTIONS
@@ -224,17 +227,17 @@ if($xml) {
 					if (isset($data['advanced_stock_options']['advanced_stock_option']['id'])) {
 						// ADVANCED STOCK OPTIONS
 						$aso 								= $data['advanced_stock_options']['advanced_stock_option'];
-						$data['advanced_stock_options'] 	= array();
+						$data['advanced_stock_options'] 	= [];
 						$data['advanced_stock_options'][0]	= $aso;
 					} else if (is_array($data['advanced_stock_options']['advanced_stock_option'])) {
 						// ADVANCED STOCK OPTIONS
 						$asos 								= $data['advanced_stock_options']['advanced_stock_option'];
-						$data['advanced_stock_options'] 	= array();
+						$data['advanced_stock_options'] 	= [];
 						$data['advanced_stock_options']		= $asos;
 
 					}
 				} else {
-					$data['advanced_stock_options'] = array();
+					$data['advanced_stock_options'] = [];
 				}
 
 				// DISCOUNTS
@@ -243,17 +246,17 @@ if($xml) {
 					if (isset($data['discounts']['discount']['id'])) {
 						// DISCOUNTS STRING
 						$discount 				= $data['discounts']['discount'];
-						$data['discounts'] 	= array();
+						$data['discounts'] 	= [];
 						$data['discounts'][0]	= $discount;
 					} else if (is_array($data['discounts']['discount'])) {
 						// DISCOUNTS ARRAY
 						$discounts 			= $data['discounts']['discount'];
-						$data['discounts'] 	= array();
+						$data['discounts'] 	= [];
 						$data['discounts']	= $discounts;
 
 					}
 				} else {
-					$data['discounts'] = array();
+					$data['discounts'] = [];
 				}
 
 				// GROUPS IN DISCOUNT
@@ -265,22 +268,22 @@ if($xml) {
 							if (is_array($data['discounts'][$kD]['groups']['group']) && isset($data['discounts'][$kD]['groups']['group'][0])) {
 
 								$groups 						= $data['discounts'][$kD]['groups']['group'];
-								$data['discounts'][$kD]['groups'] 	= array();
+								$data['discounts'][$kD]['groups'] 	= [];
 
 								foreach($groups as $kG => $vG) {
 									if (isset($vG['id'])) {
-										$data['discounts'][$kD]['groups'][] = (int)PhocacartUtils::getIntFromString($vG['id']);
+										$data['discounts'][$kD]['groups'][] = (int)Utils::getIntFromString($vG['id']);
 									}
 								}
 							} else {
 								$group 						= $data['discounts'][$kD]['groups']['group'];
 
-								$data['discounts'][$kD]['groups'] 			= array();
-								$data['discounts'][$kD]['groups'][0] 		= (int)PhocacartUtils::getIntFromString($group['id']);
+								$data['discounts'][$kD]['groups'] 			= [];
+								$data['discounts'][$kD]['groups'][0] 		= (int)Utils::getIntFromString($group['id']);
 							}
 
 						} else {
-							$data['discounts'][$kD]['groups'] = array();
+							$data['discounts'][$kD]['groups'] = [];
 						}
 					}
 				}
@@ -291,12 +294,12 @@ if($xml) {
 
 					if (is_array($data['groups']['group']) && isset($data['groups']['group'][0])) {
 						$groups 					= $data['groups']['group'];
-						$data['groups'] 			= array();
+						$data['groups'] 			= [];
 
 						foreach($groups as $kG => $vG) {
 
 							if (isset($vG['id'])) {
-								$data['groups'][] = (int)PhocacartUtils::getIntFromString($vG['id']);
+								$data['groups'][] = (int)Utils::getIntFromString($vG['id']);
 
 							}
 						}
@@ -304,12 +307,12 @@ if($xml) {
 					} else {
 						$group 						= $data['groups']['group'];
 
-						$data['groups'] 			= array();
-						$data['groups'][0] 			= (int)PhocacartUtils::getIntFromString($group['id']);
+						$data['groups'] 			= [];
+						$data['groups'][0] 			= (int)Utils::getIntFromString($group['id']);
 					}
 
 				} else {
-					$data['groups'] = array();
+					$data['groups'] = [];
 				}
 
 
@@ -319,27 +322,27 @@ if($xml) {
 					if (is_array($data['price_groups']['price_group']) && isset($data['price_groups']['price_group'][0])) {
 
 						$groups 					= $data['price_groups']['price_group'];
-						$data['price_groups'] 		= array();
+						$data['price_groups'] 		= [];
 						foreach($groups as $kG => $vG) {
 
-							$data['price_groups'][$kG]['id'] 			= (int)PhocacartUtils::getIntFromString($vG['id']);
-							$data['price_groups'][$kG]['product_id'] 	= (int)PhocacartUtils::getIntFromString($vG['product_id']);
-							$data['price_groups'][$kG]['group_id'] 		= (int)PhocacartUtils::getIntFromString($vG['group_id']);
+							$data['price_groups'][$kG]['id'] 			= (int)Utils::getIntFromString($vG['id']);
+							$data['price_groups'][$kG]['product_id'] 	= (int)Utils::getIntFromString($vG['product_id']);
+							$data['price_groups'][$kG]['group_id'] 		= (int)Utils::getIntFromString($vG['group_id']);
 							$data['price_groups'][$kG]['price'] 		= $vG['price'];
 						}
 					} else {
 						$group 						= $data['price_groups']['price_group'];
 
-						$data['price_groups'] 			= array();
-						$data['price_groups'][0]['id'] 			= (int)PhocacartUtils::getIntFromString($group['id']);
-						$data['price_groups'][0]['product_id'] 	= (int)PhocacartUtils::getIntFromString($group['product_id']);
-						$data['price_groups'][0]['group_id'] 	= (int)PhocacartUtils::getIntFromString($group['group_id']);
+						$data['price_groups'] 			= [];
+						$data['price_groups'][0]['id'] 			= (int)Utils::getIntFromString($group['id']);
+						$data['price_groups'][0]['product_id'] 	= (int)Utils::getIntFromString($group['product_id']);
+						$data['price_groups'][0]['group_id'] 	= (int)Utils::getIntFromString($group['group_id']);
 						$data['price_groups'][0]['price'] 		= $group['price'];
 					}
 
 
 				} else {
-					$data['price_groups'] = array();
+					$data['price_groups'] = [];
 				}
 
 				// POINT GROUPS
@@ -347,25 +350,25 @@ if($xml) {
 
 					if (is_array($data['point_groups']['point_group']) && isset($data['point_groups']['point_group'][0])) {
 						$groups 					= $data['point_groups']['point_group'];
-						$data['point_groups'] 		= array();
+						$data['point_groups'] 		= [];
 						foreach($groups as $kG => $vG) {
-							$data['point_groups'][$kG]['id'] 			= (int)PhocacartUtils::getIntFromString($vG['id']);
-							$data['point_groups'][$kG]['product_id'] 	= (int)PhocacartUtils::getIntFromString($vG['product_id']);
-							$data['point_groups'][$kG]['group_id'] 		= (int)PhocacartUtils::getIntFromString($vG['group_id']);
+							$data['point_groups'][$kG]['id'] 			= (int)Utils::getIntFromString($vG['id']);
+							$data['point_groups'][$kG]['product_id'] 	= (int)Utils::getIntFromString($vG['product_id']);
+							$data['point_groups'][$kG]['group_id'] 		= (int)Utils::getIntFromString($vG['group_id']);
 							$data['point_groups'][$kG]['points_received'] = $vG['points_received'];
 						}
 					} else {
 						$group 						= $data['point_groups']['point_group'];
 
-						$data['point_groups'] 			= array();
-						$data['point_groups'][0]['id'] 			= (int)PhocacartUtils::getIntFromString($group['id']);
-						$data['point_groups'][0]['product_id'] 	= (int)PhocacartUtils::getIntFromString($group['product_id']);
-						$data['point_groups'][0]['group_id'] 	= (int)PhocacartUtils::getIntFromString($group['group_id']);
+						$data['point_groups'] 			= [];
+						$data['point_groups'][0]['id'] 			= (int)Utils::getIntFromString($group['id']);
+						$data['point_groups'][0]['product_id'] 	= (int)Utils::getIntFromString($group['product_id']);
+						$data['point_groups'][0]['group_id'] 	= (int)Utils::getIntFromString($group['group_id']);
 						$data['point_groups'][0]['points_received'] = $group['points_received'];
 					}
 
 				} else {
-					$data['point_groups'] = array();
+					$data['point_groups'] = [];
 				}
 
 
@@ -375,27 +378,27 @@ if($xml) {
 					if (is_array($data['price_histories']['price_history']) && isset($data['price_histories']['price_history'][0])) {
 
 						$histories 					= $data['price_histories']['price_history'];
-						$data['price_histories'] 		= array();
+						$data['price_histories'] 		= [];
 						foreach($histories as $kG => $vG) {
 
-							$data['price_histories'][$kG]['id'] 			= (int)PhocacartUtils::getIntFromString($vG['id']);
-							$data['price_histories'][$kG]['product_id'] 	= (int)PhocacartUtils::getIntFromString($vG['product_id']);
+							$data['price_histories'][$kG]['id'] 			= (int)Utils::getIntFromString($vG['id']);
+							$data['price_histories'][$kG]['product_id'] 	= (int)Utils::getIntFromString($vG['product_id']);
 							$data['price_histories'][$kG]['date'] 			= $vG['date'];
 							$data['price_histories'][$kG]['price'] 			= $vG['price'];
 						}
 					} else {
 						$group 						= $data['price_histories']['price_history'];
 
-						$data['price_histories'] 			= array();
-						$data['price_histories'][0]['id'] 			= (int)PhocacartUtils::getIntFromString($group['id']);
-						$data['price_histories'][0]['product_id'] 	= (int)PhocacartUtils::getIntFromString($group['product_id']);
+						$data['price_histories'] 			= [];
+						$data['price_histories'][0]['id'] 			= (int)Utils::getIntFromString($group['id']);
+						$data['price_histories'][0]['product_id'] 	= (int)Utils::getIntFromString($group['product_id']);
 						$data['price_histories'][0]['date'] 		= $group['date'];
 						$data['price_histories'][0]['price'] 		= $group['price'];
 					}
 
 
 				} else {
-					$data['price_histories'] = array();
+					$data['price_histories'] = [];
 				}
 
 
@@ -404,18 +407,18 @@ if($xml) {
 
 					if (is_array($data['related']['related_product']) && isset($data['related']['related_product'][0])) {
 						$relateds 					= $data['related']['related_product'];
-						$data['related'] 			= array();
+						$data['related'] 			= [];
 						foreach($relateds as $kR => $vR) {
-							$data['related'][] = (int)PhocacartUtils::getIntFromString($vR);
+							$data['related'][] = (int)Utils::getIntFromString($vR);
 						}
 					} else {
 						$related 			= $data['related']['related_product'];
-						$data['related'] 	= array();
-						$data['related'][0] = (int)PhocacartUtils::getIntFromString($related);
+						$data['related'] 	= [];
+						$data['related'][0] = (int)Utils::getIntFromString($related);
 					}
 
 				} else {
-					$data['related'] = array();
+					$data['related'] = [];
 				}
 
 
@@ -439,19 +442,19 @@ if($xml) {
 					if (isset($data['tags']['tag']['id'])) {
 						// TAG STRING
 						$tag 				= $data['tags']['tag'];
-						$data['tags'] 		= array();
-						$data['tags'][0]	= PhocacartUtils::getIntFromString($tag);
+						$data['tags'] 		= [];
+						$data['tags'][0]	= Utils::getIntFromString($tag);
 					} else if (is_array($data['tags']['tag'])) {
 						// TAGS ARRAY
 						$tags = $data['tags']['tag'];
-						$data['tags'] 	= array();
+						$data['tags'] 	= [];
 						foreach($tags as $kT => $vT) {
-							$vT = (int)PhocacartUtils::getIntFromString($vT);
+							$vT = (int)Utils::getIntFromString($vT);
 							$data['tags'][] 				= $vT;
 						}
 					}
 				} else {
-					$data['tags'] = array();
+					$data['tags'] = [];
 				}
 
 				// LABELS
@@ -460,19 +463,19 @@ if($xml) {
 					if (isset($data['taglabels']['label']['id'])) {
 						// TAG STRING
 						$tag 				    = $data['taglabels']['label'];
-						$data['taglabels'] 		= array();
-						$data['taglabels'][0]	= PhocacartUtils::getIntFromString($tag);
+						$data['taglabels'] 		= [];
+						$data['taglabels'][0]	= Utils::getIntFromString($tag);
 					} else if (is_array($data['taglabels']['label'])) {
 						// TAGS ARRAY
 						$tags = $data['taglabels']['label'];
-						$data['taglabels'] 	= array();
+						$data['taglabels'] 	= [];
 						foreach($tags as $kT => $vT) {
-							$vT = (int)PhocacartUtils::getIntFromString($vT);
+							$vT = (int)Utils::getIntFromString($vT);
 							$data['taglabels'][] 				= $vT;
 						}
 					}
 				} else {
-					$data['taglabels'] = array();
+					$data['taglabels'] = [];
 				}
 
 				// ADDITIONAL DOWNLOAD FILES
@@ -481,17 +484,17 @@ if($xml) {
 					if (isset($data['additional_download_files']['additional_download_file']['id'])) {
 						// ADDITIONAL DOWNLOAD FILES STRING
 						$files 				= $data['additional_download_files']['additional_download_file'];
-						$data['additional_download_files'] 	= array();
+						$data['additional_download_files'] 	= [];
 						$data['additional_download_files'][0]	= $files;
 					} else if (is_array($data['additional_download_files']['additional_download_file'])) {
 						// ADDITIONAL DOWNLOAD FILES ARRAY
 						$files 			= $data['additional_download_files']['additional_download_file'];
-						$data['additional_download_files'] 	= array();
+						$data['additional_download_files'] 	= [];
 						$data['additional_download_files']		= $files;
 
 					}
 				} else {
-					$data['additional_download_files'] = array();
+					$data['additional_download_files'] = [];
 				}
 
 				// PARAMETERS
@@ -500,14 +503,14 @@ if($xml) {
                     // PARAMETER STRING
                     $parameters = $data['items_parameter']['parameter'];
 
-                    $data['items_parameter'] = array();
+                    $data['items_parameter'] = [];
                     $data['items_parameter']['parameter'][0] = $parameters;
                 }
 
                 if (!empty($data['items_parameter']['parameter'])) {
 
                     $parameters = $data['items_parameter']['parameter'];
-                    $data['items_parameter'] = array();
+                    $data['items_parameter'] = [];
                     foreach($parameters as $kP => $vP) {
 
                         if (isset($vP['id']) && (int)$vP['id'] > 0) {
@@ -516,12 +519,12 @@ if($xml) {
 
                                 if (isset($vP['values']['value']['id'])) {
                                     // VALUES STRING
-                                    $data['items_parameter'][$vPId][] = (int)PhocacartUtils::getIntFromString($vP['values']['value']['id']);
+                                    $data['items_parameter'][$vPId][] = (int)Utils::getIntFromString($vP['values']['value']['id']);
                                 } else if (is_array($vP['values']['value'])) {
                                     // ADDITIONAL DOWNLOAD FILES ARRAY
                                     foreach ($vP['values']['value'] as $kPV => $vPV) {
                                         if (isset($vPV['id']) && (int)$vPV['id'] > 0) {
-                                            $data['items_parameter'][$vPId][] = (int)PhocacartUtils::getIntFromString($vPV['id']);
+                                            $data['items_parameter'][$vPId][] = (int)Utils::getIntFromString($vPV['id']);
                                         }
                                     }
                                 }
@@ -529,7 +532,7 @@ if($xml) {
                         }
                     }
 				} else {
-					$data['items_parameter'] = array();
+					$data['items_parameter'] = [];
 				}
 
 
@@ -543,14 +546,14 @@ if($xml) {
 					}
 				}
 				$a[] = $data;
-				$newId = PhocacartProduct::storeProduct($data, $import_column);
+				$newId = Product::storeProduct($data, $import_column);
 				if ($newId > 0) {
 					$productIdChange[$newId] = $data['id'];
 				}
 			}
 		}
 
-		PhocacartRelated::correctProductId($productIdChange);// needed for related when new IDs are created by auto increment
+		Related::correctProductId($productIdChange);// needed for related when new IDs are created by auto increment
 	}
 } else {
 
@@ -579,10 +582,10 @@ if($xml) {
 
 						$data = array_combine($pcAH, $pcAP);
 
-						$data['tax_id'] 				= array();
-						$data['manufacturer_id'] 		= array();
-						$data['catid_multiple']			= array();
-						$data['catid_multiple_ordering']= array();
+						$data['tax_id'] 				= [];
+						$data['manufacturer_id'] 		= [];
+						$data['catid_multiple']			= [];
+						$data['catid_multiple_ordering']= [];
 
 
 
@@ -593,12 +596,12 @@ if($xml) {
 
 						// Specific rules
 						if (isset($data['tax'])) {
-							$data['tax_id'] = PhocacartUtils::getIntFromString($data['tax']);
+							$data['tax_id'] = Utils::getIntFromString($data['tax']);
 							unset($data['tax']);
 						}
 
 						if (isset($data['manufacturer'])) {
-							$data['manufacturer_id'] = PhocacartUtils::getIntFromString($data['manufacturer']);
+							$data['manufacturer_id'] = Utils::getIntFromString($data['manufacturer']);
 							unset($data['manufacturer']);
 						}
 
@@ -610,7 +613,7 @@ if($xml) {
 							if (!empty($categories)) {
 
 								foreach($categories as $kC => $vC) {
-									$idC = (int)PhocacartUtils::getIntFromString($vC['id']);
+									$idC = (int)Utils::getIntFromString($vC['id']);
 									$data['catid_multiple'][] 				= $idC;
 									$data['catid_multiple_ordering'][$idC]	= $vC['ordering'];
 								}
@@ -623,12 +626,12 @@ if($xml) {
 						}
 
 						if (isset($data['images'])) {
-							$images = array();
+							$images = [];
 							if ($data['images'] != '') {
 								$images = explode("|", $data['images']);
 							}
 
-							$data['images'] = array();
+							$data['images'] = [];
 							if (!empty($images)) {
 								foreach($images as $kI => $vI) {
 									$data['images'][]['image'] = $vI;
@@ -653,14 +656,14 @@ if($xml) {
 							$data['discounts'] = json_decode($data['discounts'], true);
 
 
-							$groupsD = array();
+							$groupsD = [];
 							if (!empty($data['discounts'])) {
 								foreach($data['discounts'] as $kDG => $vDG) {
 									$groupsD = $vDG['groups'];
 
 									if (!empty($groupsD)) {
 										foreach($groupsD as $kR => $vR) {
-											$groupsD[$kR] = PhocacartUtils::getIntFromString($vR['id']);
+											$groupsD[$kR] = Utils::getIntFromString($vR['id']);
 										}
 									}
 									$data['discounts'][$kDG]['groups'] = $groupsD;
@@ -673,12 +676,12 @@ if($xml) {
 
 						if (isset($data['groups'])) {
 							$data['groups'] = json_decode($data['groups'], true);
-							$groups = array();
+							$groups = [];
 							$groups = $data['groups'];
 
 							if (!empty($groups)) {
 								foreach($groups as $kR => $vR) {
-									$groups[$kR] = PhocacartUtils::getIntFromString($vR['id']);
+									$groups[$kR] = Utils::getIntFromString($vR['id']);
 								}
 							}
 							$data['groups'] = $groups;
@@ -687,62 +690,62 @@ if($xml) {
 						// Price Groups
 						if (isset($data['price_groups'])) {
 							$data['price_groups'] = json_decode($data['price_groups'], true);
-							/*$groups = array();
+							/*$groups = [];
 							$groups = $data['price_groups'];
 
 							if (!empty($groups)) {
 								foreach($groups as $kR => $vR) {
-									$groups[$kR] = PhocacartUtils::getIntFromString($vR['id']);
+									$groups[$kR] = Utils::getIntFromString($vR['id']);
 								}
 							}
 							$data['price_groups'] = $groups;*/
 
 						} else {
-							$data['price_groups'] = array();
+							$data['price_groups'] = [];
 						}
 
 						// Point Groups
 						if (isset($data['point_groups'])) {
 							$data['point_groups'] = json_decode($data['point_groups'], true);
-							/*$groups = array();
+							/*$groups = [];
 							$groups = $data['point_groups'];
 
 							if (!empty($groups)) {
 								foreach($groups as $kR => $vR) {
-									$groups[$kR] = PhocacartUtils::getIntFromString($vR['id']);
+									$groups[$kR] = Utils::getIntFromString($vR['id']);
 								}
 							}
 							$data['point_groups'] = $groups;*/
 						} else {
-							$data['point_groups'] = array();
+							$data['point_groups'] = [];
 						}
 
 						// Price Groups
 						if (isset($data['price_histories'])) {
 							$data['price_histories'] = json_decode($data['price_histories'], true);
-							/*$groups = array();
+							/*$groups = [];
 							$groups = $data['price_groups'];
 
 							if (!empty($groups)) {
 								foreach($groups as $kR => $vR) {
-									$groups[$kR] = PhocacartUtils::getIntFromString($vR['id']);
+									$groups[$kR] = Utils::getIntFromString($vR['id']);
 								}
 							}
 							$data['price_groups'] = $groups;*/
 
 						} else {
-							$data['price_histories'] = array();
+							$data['price_histories'] = [];
 						}
 
 
 						if (isset($data['related'])) {
-							$related = array();
+							$related = [];
 							if ($data['related'] != '') {
 								$related = explode("|", $data['related']);
 							}
 							if (!empty($related)) {
 								foreach($related as $kR => $vR) {
-									$related[$kR] = PhocacartUtils::getIntFromString($vR);
+									$related[$kR] = Utils::getIntFromString($vR);
 								}
 							}
 							// 5.0.0 change
@@ -760,13 +763,13 @@ if($xml) {
 
 						if (isset($data['tags'])) {
 
-							$tags = array();
+							$tags = [];
 							if ($data['tags'] != '') {
 								$tags = explode("|", $data['tags']);
 							}
 							if (!empty($tags)) {
 								foreach($tags as $kT => $vT) {
-									$tags[$kT] = PhocacartUtils::getIntFromString($vT);
+									$tags[$kT] = Utils::getIntFromString($vT);
 								}
 							}
 							$data['tags'] = $tags;
@@ -775,13 +778,13 @@ if($xml) {
 
 						if (isset($data['taglabels'])) {
 
-							$tags = array();
+							$tags = [];
 							if ($data['taglabels'] != '') {
 								$tags = explode("|", $data['taglabels']);
 							}
 							if (!empty($tags)) {
 								foreach($tags as $kT => $vT) {
-									$tags[$kT] = PhocacartUtils::getIntFromString($vT);
+									$tags[$kT] = Utils::getIntFromString($vT);
 								}
 							}
 							$data['taglabels'] = $tags;
@@ -792,7 +795,7 @@ if($xml) {
 
 						    $data['items_parameter'] = json_decode($data['items_parameter'], true);
 
-                            $itemParameters = array();
+                            $itemParameters = [];
                             if (!empty($data['items_parameter'])) {
                                 foreach($data['items_parameter'] as $kT => $vT) {
                                     if (!empty($vT)) {
@@ -811,7 +814,7 @@ if($xml) {
 							$data['additional_download_files'] = json_decode($data['additional_download_files'], true);
 						}
 
-						$newId = PhocacartProduct::storeProduct($data, $import_column);
+						$newId = Product::storeProduct($data, $import_column);
 						if ($newId > 0) {
 							$productIdChange[$newId] = $data['id'];
 						}
@@ -819,7 +822,7 @@ if($xml) {
 				}
 			}
 
-			PhocacartRelated::correctProductId($productIdChange);// needed for related when new IDs are created by auto increment
+			Related::correctProductId($productIdChange);// needed for related when new IDs are created by auto increment
 		}
 	}
 }

@@ -9,44 +9,42 @@
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Component\Router\RouterFactoryInterface;
 use Joomla\CMS\Dispatcher\ComponentDispatcherFactoryInterface;
 use Joomla\CMS\Extension\ComponentInterface;
 use Joomla\CMS\Extension\Service\Provider\ComponentDispatcherFactory;
 use Joomla\CMS\Extension\Service\Provider\MVCFactory;
+use Joomla\CMS\Extension\Service\Provider\RouterFactory;
 use Joomla\CMS\HTML\Registry;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
-use Joomla\Component\PhocaCart\Administrator\Extension\PhocaCartComponent;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
+use Phoca\Component\Phocacart\Administrator\Extension\PhocacartComponent;
 
-/**
- * com_phocacart service provider.
- *
- * @since  4.1.0
- */
-return new class implements ServiceProviderInterface {
-  /**
-   * @inheritdoc
-   * @since   4.1.0
-   */
-  public function register(Container $container)
-  {
-    require_once __DIR__ . '/../libraries/bootstrap.php';
-    JLoader::registerNamespace('Joomla\\Component\\PhocaCart\\Administrator',  __DIR__ . '/../src');
-    JLoader::registerNamespace('Joomla\\Component\\PhocaCart\\Api',  JPATH_API . '/components/com_phocacart/src');
+return new class implements ServiceProviderInterface
+{
+    public function register(Container $container)
+    {
+        // Third-party vendor libraries & API namespace
+        \JLoader::registerNamespace('\\Mike42\\Escpos', __DIR__ . '/../src/Vendor/Escpos');
+        \JLoader::register('Parsedown', __DIR__ . '/../src/Vendor/Parsedown/Parsedown.php');
+        \JLoader::registerNamespace('Joomla\\Component\\Phocacart\\Api', JPATH_API . '/components/com_phocacart/src');
 
-    $container->registerServiceProvider(new ComponentDispatcherFactory('\\Joomla\\Component\\PhocaCart'));
-    $container->registerServiceProvider(new MVCFactory('\\Joomla\\Component\\PhocaCart'));
+        $container->registerServiceProvider(new MVCFactory('\\Phoca\\Component\\Phocacart'));
+        $container->registerServiceProvider(new ComponentDispatcherFactory('\\Phoca\\Component\\Phocacart'));
+        $container->registerServiceProvider(new RouterFactory('\\Phoca\\Component\\Phocacart'));
 
-    $container->set(
-      ComponentInterface::class,
-      function (Container $container) {
-        $component = new PhocaCartComponent($container->get(ComponentDispatcherFactoryInterface::class));
-        //$component->setRegistry($container->get(Registry::class));
-        $component->setMVCFactory($container->get(MVCFactoryInterface::class));
+        $container->set(
+            ComponentInterface::class,
+            function (Container $container) {
+                $component = new Phocacartcomponent($container->get(ComponentDispatcherFactoryInterface::class));
 
-        return $component;
-      }
-    );
-  }
+                $component->setRegistry($container->get(Registry::class));
+                $component->setMVCFactory($container->get(MVCFactoryInterface::class));
+                $component->setRouterFactory($container->get(RouterFactoryInterface::class));
+
+                return $component;
+            }
+        );
+    }
 };

@@ -5,11 +5,6 @@
  * @copyright Copyright (C) Jan Pavelka www.phoca.cz
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
-let phFilterNewUrlSet = "";
-let phFilterNewUrlRemove = "";
-let phFilterNewUrlSetPreviousParamWaiting = 0;
-let phFilterNewUrlRemovePreviousParamWaiting = 0;
-
 // ------
 // Utils
 // ------
@@ -28,570 +23,136 @@ function phReplaceAll(find, replace, string) {
     return string.replace(new RegExp(phEscapeRegExp(find), "g"), replace);
 }
 
-function phEncode(string) {
-    let s;
-    s = encodeURIComponent(string);
-    s = phReplaceAll("%5B", "[", s);
-    s = phReplaceAll("%5D", "]", s);
-    s = phReplaceAll("%2C", ",", s);
-    s = phReplaceAll("%3A", ":", s);
-    return s;
-}
-
-function phArrayToString(a) {
-    let s;
-    s = phReplaceAll("[", "(", a);
-    s = phReplaceAll("]", ")", s);
-    //s = phReplaceAll('%5B', '(', s);
-    //s = phReplaceAll('%5D', ')', s);
-    return s;
-}
-
-function phStringToArray(a) {
-    let s;
-    s = phReplaceAll("(", "[", a);
-    s = phReplaceAll(")", "]", s);
-    return s;
-}
-
-function phCleanArray(actual) {
-    //let newArray = new Array();
-    let newArray = [];
-    for (let i = 0; i < actual.length; i++) {
-        if (actual[i]) {
-            newArray.push(actual[i]);
-        }
-    }
-    return newArray;
-}
-
-function phCleanEmptyParams(url) {
-    return url.replace(/&?[^&?]+=(?=(?:&|$))/g, "");
-}
-
-function phCleanAloneQuestionMark(url) {
-    if (url == "?&") {url = "?";}
-    if (url == "?") {url = "";}
-    return url;
-}
-
 function phFilterValue(value) {
-    let v;
-    v = phReplaceAll("<", "", value);
-    v = phReplaceAll(">", "", v);
-    return v;
+    return String(value == null ? "" : value).replace(/[<>]/g, "");
 }
 
-/*
-function phSetUrl(url) {
-	const urlItemsView= url;
-	let urlPathName	= location.pathname;
-	let urlSearch	= location.search;
-	let urlPage		= urlPathName + urlSearch;
-}
-*/
-
-function phResetNewUrl(waiting) {
-    phFilterNewUrlRemove = "";
-    phFilterNewUrlSet = "";
-    if (waiting == 1) {
-        phFilterNewUrlRemovePreviousParamWaiting = 0;
-        phFilterNewUrlSetPreviousParamWaiting = 0;
-    }
-}
-
-function phIsString(arg) {
-    return typeof arg === "string";
-}
-
-// Get location.search (or what you'd expect location.search to be) sans any leading #
-function phGetQueryString(url) {
-    return url.replace(/(?:^[^?#]*\?([^#]*).*$)?.*/, "$1");
-}
-
-
-// jQuery Param alternative
-function phUrlParam(data) {
-
-	if (data == null) { return "";}
-
-    const urlParams = [];
-    const rbracket = /\[\]$/;
-
-    const add = (name, valueOrFunction) => {
-        let value = typeof valueOrFunction === "function" ? valueOrFunction() : valueOrFunction;
-        if (value == null) { value = "";}
-        urlParams.push(`${encodeURIComponent(name)}=${encodeURIComponent(value)}`);
-    };
-
-    const buildParams = (prefix, obj) => {
-        if (Array.isArray(obj)) {
-            obj.forEach((value, index) => {
-                if (rbracket.test(prefix)) {
-                    add(prefix, value);
-                } else {
-                    const i = typeof value === "object" && value != null ? index : "";
-                    buildParams(`${prefix}[${i}]`, value);
-                }
-            });
-        } else if (typeof obj === "object" && obj != null) {
-            for (const [name, value] of Object.entries(obj)) {
-                buildParams(`${prefix}[${name}]`, value);
-            }
-        } else {
-            add(prefix, obj);
-        }
-    };
-
-    if (Array.isArray(data)) {
-        // If an array was passed in, assume that it is a collection of form elements:
-        data.forEach((el) => add(el.name, el.value));
-    } else {
-        for (const [name, value] of Object.entries(data)) {
-            buildParams(name, value);
-        }
-    }
-
-    return urlParams.join("&");
-}
-
-// Opposite to jQuery Param
+// Compatibility parser used by phocaattribute.js for bracketed query keys.
 function phUrlDeParam(params, coerce) {
-    let obj = {};
-    let coerce_types = { true: !0, false: !1, null: null };
-
-    // Iterate over all name=value pairs.
-    let paramsA = params.replace(/\+/g, " ").split("&");
-    paramsA.forEach(function (v) {
-
-        let param = v.split("=");
-        let key = decodeURIComponent(param[0]);
-        let val = '';
-        let cur = obj;
-        // If key is more complex than 'foo', like 'a[]' or 'a[b][c]', split it into its component parts.
-        let keys = key.split("][");
-        let keys_last = keys.length - 1;
-
-        // If the first keys part contains [ and the last ends with ], then [] are correctly balanced.
-        if (/\[/.test(keys[0]) && /\]$/.test(keys[keys_last])) {
-            // Remove the trailing ] from the last keys part.
-            keys[keys_last] = keys[keys_last].replace(/\]$/, "");
-            // Split first keys part into two parts on the [ and add them back onto the beginning of the keys array.
-            keys = keys.shift().split("[").concat(keys);
-            keys_last = keys.length - 1;
-        } else {
-            // Basic 'foo' style key.
-            keys_last = 0;
-        }
-
-        // Are we dealing with a name=value pair, or just a name?
-        if (param.length === 2) {
-            val = decodeURIComponent(param[1]);
-            // Coerce values.
-            if (coerce) {
-                val = val && !isNaN(val)
-					// number
-                    ? +val : val === "undefined"
-					// undefined
-                    ? undefined : coerce_types[val] !== undefined
-                    // true, false, null
-					? coerce_types[val] : val; // string
-            }
-
-            if (keys_last) {
-
-				// Complex key, build deep object structure based on a few rules:
-                // * The 'cur' pointer starts at the object top-level.
-                // * [] = array push (n is set to array length), [n] = array if n is
-                //   numeric, otherwise object.
-                // * If at the last keys part, set the value.
-                // * For each keys part, if the current level is undefined create an
-                //   object or array based on the type of the next keys part.
-                // * Move the 'cur' pointer to the next level.
-                // * Rinse & repeat.
-                for (let i = 0; i <= keys_last; i++) {
-                    key = keys[i] === "" ? cur.length : keys[i];
-                    cur = cur[key] = i < keys_last ? cur[key] || (keys[i + 1] && isNaN(keys[i + 1]) ? {} : []) : val;
-                }
+    const output = {};
+    const query = String(params || "").replace(/^.*\?/, "").replace(/^#/, "").replace(/#.*$/, "");
+    const parseValue = (value) => {
+        if (!coerce) return value;
+        if (value === "true") return true;
+        if (value === "false") return false;
+        if (value === "null") return null;
+        return value !== "" && !Number.isNaN(Number(value)) ? Number(value) : value;
+    };
+    new URLSearchParams(query.replace(/\(/g, "[").replace(/\)/g, "]")).forEach((value, rawKey) => {
+        const parts = rawKey.match(/^[^[]+|\[[^\]]*\]/g) || [rawKey];
+        let target = output;
+        parts.forEach((part, index) => {
+            const key = part.startsWith("[") ? part.slice(1, -1) : part;
+            if (index === parts.length - 1) {
+                const parsed = parseValue(value);
+                target[key] = target[key] === undefined ? parsed : (Array.isArray(target[key]) ? [...target[key], parsed] : [target[key], parsed]);
             } else {
-
-                // Simple key, even simpler rules, since only scalars and shallow arrays are allowed.
-
-                if (Array.isArray(obj[key])) {
-                    // val is already an array, so push on the next value.
-                    obj[key].push(val);
-                } else if (obj[key] !== undefined) {
-                    // val isn't an array, but since a second value has been specified, convert val into an array.
-                    obj[key] = [obj[key], val];
-                } else {
-                    // val is a scalar.
-                    obj[key] = val;
-                }
+                target[key] = target[key] || {};
+                target = target[key];
             }
-        } else if (key) {
-            // No value was defined, so set something meaningful.
-            obj[key] = coerce ? undefined : "";
-        }
+        });
     });
-
-    return obj;
+    return output;
 }
 
-// jQuery Param.querystring alternative
-function phUrlParamQueryString(url, params, merge_mode) {
+const PhocaFilterUrl = (() => {
+    let pending = null;
 
-	let result 		= '';
-	let qs 			= '';
-	let matches 	= '';
-	let url_params 	= '';
-	let hash 		= '';
+    function parse(url) {
+        const parsed = new URL(url || window.location.href, window.location.href);
+        const state = new Map();
+        parsed.searchParams.forEach((value, key) => {
+            if (!state.has(key)) state.set(key, []);
+            state.get(key).push(value.replace(/[()]/g, (char) => char === "(" ? "[" : "]"));
+        });
+        return { parsed, state };
+    }
 
-    if (params !== undefined) {
+    function serialize(parsed, state) {
+        const params = new URLSearchParams();
+        state.forEach((values, key) => values.forEach((value) => params.append(key, value)));
+        const query = params.toString().replace(/%5B/gi, "[").replace(/%5D/gi, "]").replace(/%2C/gi, ",").replace(/%3A/gi, ":");
+        return parsed.pathname + (query ? "?" + query : "") + parsed.hash;
+    }
 
-        // Build URL by merging params into url string.
-        // matches[1] = url part that precedes params, not including trailing ?/#
-        // matches[2] = params, not including leading ?/#
-        // matches[3] = if in 'querystring' mode, hash including leading #, otherwise ''
-        matches = url.match(/^([^#?]*)\??([^#]*)(#?.*)/);
-
-        // Get the hash if in 'querystring' mode, and it exists
-        hash = matches[3] || "";
-
-        if (merge_mode === 2 && phIsString(params)) {
-            // If merge_mode is 2 and params is a string, merge the fragment / query string into the URL wholesale, without converting it into an object
-            qs = params.replace(/^.*\?|#.*$/g, "");
-        } else {
-            // Convert relevant params in url to object
-            url_params = phUrlDeParam(matches[2]);
-
-			// Convert passed params string into object
-            params = phIsString(params)
-				? phUrlDeParamQueryString(params) : params; // Passed params object
-            qs = merge_mode === 2
-				? params
-				: merge_mode === 1
-					// Url params override passed params
-					? { ...params, ...url_params } : { ...url_params, ...params }; // Passed params override url params
-
-            // Convert params object to a string.
-            qs = phUrlParam(qs);
+    function apply(url, changes, options) {
+        const { parsed, state } = parse(url);
+        if (options.forceCategory) {
+            const current = (state.get("c") || []).flatMap((value) => value.split(","));
+            const forced = String(options.forceCategory).split(",").filter(Boolean);
+            state.set("c", [[...new Set([...current, ...forced])].join(",")]);
         }
-
-        // Build URL from the base url, querystring and hash. In 'querystring' mode, ? is only added if a query string exists.
-        result = matches[1] + (qs || !matches[1] ? "?" : "") + qs + hash;
-    } else {
-        // If URL was passed in, parse params from URL string, otherwise parse params from window.location.
-        result = phGetQueryString(url !== undefined ? url : window.location.href);
+        changes.forEach((change) => {
+            const key = change.param;
+            if (!key) return;
+            if (change.operation === "clear") {
+                state.delete(key);
+                return;
+            }
+            const value = phFilterValue(change.value);
+            if (change.unique) {
+                if (value === "") state.delete(key);
+                else state.set(key, [value]);
+                return;
+            }
+            if (value === "") return;
+            const values = state.get(key) || [];
+            if (change.operation === "remove") {
+                const next = values.flatMap((entry) => entry.split(",")).filter((entry) => entry !== value);
+                if (next.length) state.set(key, [next.join(",")]);
+                else state.delete(key);
+            } else {
+                const next = values.flatMap((entry) => entry.split(","));
+                if (!next.includes(value)) next.push(value);
+                state.set(key, [next.join(",")]);
+            }
+        });
+        if (options.resetPagination !== false) {
+            state.delete("start");
+            state.delete("limitstart");
+        }
+        return serialize(parsed, state);
     }
 
-    return result;
-}
-
-// jQuery DeParam.querystring
-function phUrlDeParamQueryString(url_or_params, coerce) {
-
-	if (url_or_params === undefined || typeof url_or_params === "boolean") {
-        // url_or_params not specified.
-        coerce = url_or_params;
-        url_or_params = phUrlParamQueryString();
-    } else {
-        url_or_params = phIsString(url_or_params) ? url_or_params.replace(/^.*\?|#.*$/g, "") : url_or_params;
+    function submit(changes, options) {
+        const phParams = Joomla.getOptions("phParamsPC") || {};
+        const baseUrl = options.baseUrl || ((options.isItemsView == 1 && options.filteredProductsOnly != 1) || options.isItemsView != 1
+            ? (options.urlItemsView || window.location.pathname)
+            : window.location.href);
+        const url = apply(baseUrl, changes, options);
+        if (options.isItemsView == 1 && phParams.ajaxSearchingFilteringItems == 1) {
+            phUpdatePageAndParts(url, options.source);
+            return 2;
+        }
+        window.location.assign(url);
+        return 1;
     }
 
-    return phUrlDeParam(url_or_params, coerce);
-}
+    function legacy(change, options, wait) {
+        if (!pending) pending = { changes: [], options };
+        pending.changes.push(change);
+        pending.options = options;
+        if (wait == 1) return options.isItemsView == 1 && (Joomla.getOptions("phParamsPC") || {}).ajaxSearchingFilteringItems == 1 ? 2 : 1;
+        const transaction = pending;
+        pending = null;
+        return submit(transaction.changes, transaction.options);
+    }
 
+    return { apply, legacy, submit };
+})();
 
 // ------
 // Main
 // ------
 
 function phRemoveFilter(paramV, value, isItemsView, urlItemsView, filteredProductsOnly, uniqueValue, wait, source) {
-
-    const phParams = Joomla.getOptions("phParamsPC");
-
-    /* Set back phFilterNewUrlSet - it can happen that we set more parameter at once
-     * typically parameter plus category id because of forcing category when setting some parameter
-     * So be sure, phFilterNewUrlSet is cleaned (except id of category which is set in urlItemsView)
-     */
-    if (phParams["ajaxSearchingFilteringItems"] != 1) {
-        phFilterNewUrlSet = urlItemsView;
-    }
-
-    /*
-     * If there is empty phFilterNewUrlRemove, this means:
-     * a) there were no previous parameter which is waiting or
-     * b) there were previous parameter which is waiting but previous parameter deleted the url
-     *    so it looks like the previous parameter does not exists (but it exists)
-     */
-
-    /* Array -> String */
-    paramV 			= phArrayToString(paramV);
-    let queryString = phUrlParamQueryString();
-    queryString 	= phArrayToString(queryString);
-
-    let paramsAll;
-    if (phFilterNewUrlRemove !== "" || phFilterNewUrlRemovePreviousParamWaiting == 1) {
-        paramsAll = phUrlDeParamQueryString(phFilterNewUrlRemove);
-    } else {
-        paramsAll = phUrlDeParamQueryString(queryString);
-    }
-
-    let paramsTypeStringNew = {};
-    let mergeMode = 0;
-
-    /* Handle pagination - when changing filter, set pagination to zero - to start */
-    if (typeof paramsAll["start"] !== "undefined") {
-        paramsTypeStringNew["start"] = '';// 0;
-    }
-    if (typeof paramsAll["limitstart"] !== "undefined") {
-        paramsTypeStringNew["limitstart"] = '';// 0;
-    }
-
-    if (uniqueValue == 1) {
-        delete paramsAll[paramV];
-        paramsTypeStringNew = paramsAll;
-        mergeMode = 2;
-    } else if (typeof paramsAll[paramV] !== "undefined") {
-        let paramsTypeString = paramsAll[paramV];
-        let paramsTypeArray = paramsTypeString.split(",");
-        paramsTypeArray = phCleanArray(paramsTypeArray);
-        let findVal = paramsTypeArray.indexOf(value);
-
-        if (findVal === -1) {
-            // Value to remove is not there
-        } else {
-            // Value to remove is there
-            let index = paramsTypeArray.indexOf(value);
-
-            if (index > -1) {
-                paramsTypeArray.splice(index, 1);
-            }
-
-            paramsTypeString = paramsTypeArray.join();
-
-            if (paramsTypeString) {
-                paramsTypeStringNew[paramV] = paramsTypeString;
-            } else {
-                delete paramsAll[paramV];
-                paramsTypeStringNew = paramsAll;
-                mergeMode = 2;
-            }
-        }
-    } else {
-        delete paramsAll[paramV];
-        paramsTypeStringNew = paramsAll;
-        mergeMode = 2;
-    }
-
-    /*let url;
-
-	if (filteredProductsOnly == 1) {
-		url = location.search;
-	} else {
-
-		url = urlItemsView;// It is possible to deselect category in category/item view
-		document.location = url;
-		return 1;
-		//return 2; // Not possible to deselect in other than items view
-		//return false;
-	}*/
-    /*
-	if ((isItemsView == 1 && filteredProductsOnly != 1) || isItemsView != 1) {
-		url = urlItemsView;// skip all parameters (a) search all products in items view or b) no items view
-	} else {
-		url = location.search;// complete url with selected parameters
-	}*/
-
-    let url;
-
-    if ((isItemsView == 1 && filteredProductsOnly != 1) || isItemsView != 1) {
-        url = urlItemsView; // skip all parameters (a) search all products in items view or b) no items view
-
-        if (url == "") {
-            url = document.location.pathname;
-        }
-
-        document.location = url;
-        return 1;
-    } else {
-        url = location.search; // complete url with selected parameters
-    }
-
-    // Set new url or take the one from previous parameter
-    if (phFilterNewUrlRemove !== "" || phFilterNewUrlRemovePreviousParamWaiting == 1) {
-        url = phFilterNewUrlRemove;
-    }
-
-    /* Array -> String */
-    url = phArrayToString(url);
-
-    phFilterNewUrlRemove = phUrlParamQueryString(url, paramsTypeStringNew, mergeMode); // one parameter only
-
-    phFilterNewUrlRemove = phReplaceAll("%2C", ",", phFilterNewUrlRemove);
-    phFilterNewUrlRemove = phReplaceAll("%5B", "[", phFilterNewUrlRemove);
-    phFilterNewUrlRemove = phReplaceAll("%5D", "]", phFilterNewUrlRemove);
-    phFilterNewUrlRemove = phReplaceAll("%3A", ":", phFilterNewUrlRemove);
-
-    /* String -> Array */
-    phFilterNewUrlRemove = phStringToArray(phFilterNewUrlRemove);
-    phFilterNewUrlRemove = phCleanAloneQuestionMark(phFilterNewUrlRemove);
-
-    // Wait for next parameter
-    if (wait == 1) {
-        // Don't reload, wait for other parameter
-        phFilterNewUrlRemovePreviousParamWaiting = 1;
-
-        if (isItemsView == 1 && phParams["ajaxSearchingFilteringItems"] == 1) {
-            // and ajax
-            return 2; // don't run overlay
-        }
-    } else {
-        if (isItemsView == 1 && phParams["ajaxSearchingFilteringItems"] == 1) {
-            phUpdatePageAndParts(phFilterNewUrlRemove, source); // Update Main, Search, Filter
-            phResetNewUrl(1);
-            return 2;
-        } else {
-            //document.location = phFilterNewUrlSet;
-            if (phFilterNewUrlRemove == "") {
-                phFilterNewUrlRemove = document.location.pathname;
-            }
-            document.location = phFilterNewUrlRemove;
-        }
-        phResetNewUrl();
-    }
-    return 1;
+    return PhocaFilterUrl.legacy({ param: paramV, value, unique: uniqueValue == 1, operation: uniqueValue == 1 ? "clear" : "remove" },
+        { isItemsView, urlItemsView, filteredProductsOnly, source }, wait);
 }
 
-/*
- * param: parameter name
- * value: parameter value
- * isItemsView: comes the request from itemsView (Ajax possible) or not
- * urlItemsView: urlItemsView differently set by different parameters
- * filteredProductsOnly: when searching - a) all products can be searched or - b) only filtered products can be searched
-						 a) c=1-category&search=search - c=1-category will be removed from url to search all parameters
-						 b) c=1-category&search=search - nothing will be removed from url to search filtered parameters
- * uniqueValue: c=1-category,c=2category is not unique value, price_from=100 is unique value
- * wait: wait for next parameter before reload and end the action (e.g. price with two values)
- * source: where the request comes, values: 1 filter, 2 search, 3 itemview (specific case)
- */
-
 function phSetFilter(paramV, value, isItemsView, urlItemsView, filteredProductsOnly, uniqueValue, wait, source) {
-
-	/* When Force Category, then urlItemsview get the ID of category included by e.g. module filter - loaded by php
-		force_category ... yes
-		skip_category_view ... no
-	*/
-
-	const phParams = Joomla.getOptions("phParamsPC");
-
-    /*
-     * We need to differentiate:
-     * a) there is no parameter in the URL
-     * b) there is no parameter in the URL but it was here but we have removed it previously
-     *    as there is a wait function which handles e.g. two parameters at once and if
-     *    the first parameter will be removed we need to differentiate between:
-     * a) url which was empty (no parameters) at the beginning
-     * b) url which had parameters but they were removed while working with this function and waiting
-     */
-
-    value = phFilterValue(value);
-
-    /* Array -> String */
-    paramV 			= phArrayToString(paramV);
-    let queryString = phUrlParamQueryString();
-    queryString 	= phArrayToString(queryString);
-
-    let paramsAll;
-    if (/*phFilterNewUrlSet !== '' || */ phFilterNewUrlSetPreviousParamWaiting == 1) {
-        phFilterNewUrlSet = phArrayToString(phFilterNewUrlSet); // wait back from () to [] so it can be read by querystring
-        paramsAll = phUrlDeParamQueryString(phFilterNewUrlSet);
-    } else {
-        paramsAll = phUrlDeParamQueryString(queryString);
-    }
-
-    let paramsTypeStringNew = {};
-    let mergeMode = 0;
-
-    /* Handle pagination - when changing filter, set pagination to zero - to start */
-    if (typeof paramsAll["start"] !== "undefined") {
-        paramsTypeStringNew["start"] = '';// 0
-    }
-    if (typeof paramsAll["limitstart"] !== "undefined") {
-        paramsTypeStringNew["limitstart"] = '';// 0;
-    }
-
-    if (uniqueValue == 1) {
-        paramsTypeStringNew[paramV] = value; // { param:value};// unique value - always overwrite old value
-    } else if (value === "") {
-    } else if (typeof paramsAll[paramV] !== "undefined") {
-        let paramsTypeString = paramsAll[paramV];
-
-        let paramsTypeArray = paramsTypeString.split(",");
-        paramsTypeArray = phCleanArray(paramsTypeArray);
-
-        let findVal = paramsTypeArray.indexOf(value);
-
-        if (findVal === -1) {
-            // New value is not there - add it
-            paramsTypeArray.push(value);
-            paramsTypeString = paramsTypeArray.join();
-            paramsTypeStringNew[paramV] = paramsTypeString; //{ param:paramsTypeString};// Changed
-        } else {
-            // New value is there - don't change it
-            paramsTypeStringNew[paramV] = paramsTypeString; //{ param:paramsTypeString};// Unchanged
-        }
-    } else {
-        paramsTypeStringNew[paramV] = value; //{ param:value};
-    }
-
-    let url;
-    if ((isItemsView == 1 && filteredProductsOnly != 1) || isItemsView != 1) {
-        url = urlItemsView; // skip all parameters (a) search all products in items view or b) no items view
-    } else {
-        url = location.search; // complete url with selected parameters
-    }
-
-    // Set new url or take the one from previous parameter
-    if (/*phFilterNewUrlSet !== '' ||*/ phFilterNewUrlSetPreviousParamWaiting == 1) {
-        url = phFilterNewUrlSet;
-    }
-
-    /* Array -> String */
-    url = phArrayToString(url);
-
-    phFilterNewUrlSet = phUrlParamQueryString(url, paramsTypeStringNew, mergeMode); // one parameter only
-
-    phFilterNewUrlSet = phReplaceAll("%2C", ",", phFilterNewUrlSet);
-    phFilterNewUrlSet = phReplaceAll("%5B", "[", phFilterNewUrlSet);
-    phFilterNewUrlSet = phReplaceAll("%5D", "]", phFilterNewUrlSet);
-    phFilterNewUrlSet = phReplaceAll("%3A", ":", phFilterNewUrlSet);
-    /* String -> Array */
-
-    phFilterNewUrlSet = phStringToArray(phFilterNewUrlSet);
-    phFilterNewUrlSet = phCleanEmptyParams(phFilterNewUrlSet);
-    phFilterNewUrlSet = phCleanAloneQuestionMark(phFilterNewUrlSet);
-
-    // Wait for next parameter
-    if (wait == 1) {
-        // Don't reload, wait for other parameter
-        phFilterNewUrlSetPreviousParamWaiting = 1;
-
-        if (isItemsView == 1 && phParams["ajaxSearchingFilteringItems"] == 1) {
-            return 2; // don't run overlay
-        }
-    } else {
-        if (isItemsView == 1 && phParams["ajaxSearchingFilteringItems"] == 1) {
-            phUpdatePageAndParts(phFilterNewUrlSet, source); // Update Main, Search, Filter
-            phResetNewUrl(1);
-            return 2;
-        } else {
-            document.location = phFilterNewUrlSet;
-        }
-        phResetNewUrl();
-    }
-
-    return 1;
+    return PhocaFilterUrl.legacy({ param: paramV, value, unique: uniqueValue == 1, operation: "set" },
+        { isItemsView, urlItemsView, filteredProductsOnly, source }, wait);
 }
 
 /* Function phChangeFilter */
@@ -600,7 +161,6 @@ function phChangeFilter(paramV, value, formAction, formType, uniqueValue, wait, 
 	const phVars = Joomla.getOptions("phVarsModPhocacartFilter");
     const phParams = Joomla.getOptions("phParamsModPhocacartFilter");
     const isItemsView = phVars["isItemsView"];
-    let isSef = phVars["isSef"];
     let urlItemsView = phVars["urlItemsView"];
     const urlItemsViewWithoutParams = phVars["urlItemsViewWithoutParams"];
     let phA = 1;
@@ -621,30 +181,29 @@ function phChangeFilter(paramV, value, formAction, formType, uniqueValue, wait, 
             phA = phRemoveFilter(paramV, value, isItemsView, urlItemsView, 1, uniqueValue, wait, source);
         }
     } else if (formType == "category") {
-        urlItemsView = urlItemsViewWithoutParams;
-
         if (phParams["removeParametersCat"] == 1) {
-            document.location = urlItemsView;
+            document.location = urlItemsViewWithoutParams;
         } else {
-            let currentUrlParams = phUrlParamQueryString();
             if (isItemsView == 1) {
-                if (isSef == 1) {
-                    document.location = phUrlParamQueryString(urlItemsView, currentUrlParams, 2);
-                } else {
-                    phRemoveFilter(paramV, value, isItemsView, urlItemsView, 1, uniqueValue, wait, source);
-                }
+                phA = PhocaFilterUrl.submit([{ param: paramV, value, unique: uniqueValue == 1, operation: "remove" }], {
+                    baseUrl: window.location.href,
+                    isItemsView,
+                    urlItemsView: urlItemsViewWithoutParams,
+                    filteredProductsOnly: 1,
+                    source
+                });
             } else {
-                document.location = urlItemsView;
+                document.location = urlItemsViewWithoutParams;
             }
         }
     } else if (formType == "color" || formType == "image") {
-        let isActive = jQuery(formAction).hasClass("on");
+        let isActive = formAction.classList.contains("on");
         if (isActive) {
             phA = phRemoveFilter(paramV, value, isItemsView, urlItemsView, 1, uniqueValue, wait, source);
-            jQuery(formAction).removeClass("on");
+            formAction.classList.remove("on");
         } else {
             phA = phSetFilter(paramV, value, isItemsView, urlItemsView, 1, uniqueValue, wait, source);
-            jQuery(formAction).addClass("on");
+            formAction.classList.add("on");
         }
     } else {
         if (formAction.checked) {
@@ -680,11 +239,11 @@ function phChangeSearch(paramV, value, formAction) {
 
     if (formAction == 1) {
         if (phParams["searchOptions"] == 1) {
-            //jQuery("#phSearchBoxSearchAllProducts:checked").val();
-            //jQuery("#phSearchBoxSearchAllProducts").attr("checked");
-            //if (jQuery("#phSearchBoxSearchAllProducts:checked").length > 0) {
+            //j Query("#phSearchBoxSearchAllProducts:checked").val();
+            //j Query("#phSearchBoxSearchAllProducts").attr("checked");
+            //if (j Query("#phSearchBoxSearchAllProducts:checked").length > 0) {
             // Class instead of ID because of more possible instances (desktop/mobile/...)
-            if (jQuery(".phSearchBoxSearchAllProducts:checked").length > 0) {
+            if (document.querySelector(".phSearchBoxSearchAllProducts:checked")) {
                 urlItemsView = urlItemsViewWithoutParams;
                 filteredProductsOnly = 0; // When options are enabled and searching is set to all - we search without filtering
             }
@@ -710,104 +269,373 @@ function phPriceFilterRange() {
 
 	const phVars = Joomla.getOptions("phParamsPC");
     const phLang = Joomla.getOptions("phLangPC");
+	const sliderElement = document.getElementById("phPriceFilterRange");
+	const fromInput = document.getElementById("phPriceFromTopricefrom");
+	const toInput = document.getElementById("phPriceFromTopriceto");
+	const priceText = document.getElementById("phPriceFilterPrice");
+	if (!sliderElement || !fromInput || !toInput || !priceText) {
+		return;
+	}
+	if (sliderElement.getAttribute("data-phoca-slider-bound") === "true") {
+		return;
+	}
 
-    // Filter Range
-    if (typeof jQuery("#phPriceFilterRange").slider === "function") {
-        jQuery("#phPriceFilterRange").slider({
-            range: true,
-            min: phVars["filterPriceMin"],
-            max: phVars["filterPriceMax"],
-            values: [phVars["filterPriceFrom"], phVars["filterPriceTo"]],
-            slide: function (event, ui) {
-                jQuery("#phPriceFromTopricefrom").val(ui.values[0]);
-                jQuery("#phPriceFromTopriceto").val(ui.values[1]);
-                jQuery("#phPriceFilterPrice").html("" + phLang["COM_PHOCACART_PRICE"] + ": " + phGetPriceFormat(ui.values[0]) + " - " + phGetPriceFormat(ui.values[1]));
-            },
-        });
-    }
+	const min = Number(phVars["filterPriceMin"]);
+	const max = Number(phVars["filterPriceMax"]);
 
-    jQuery("#phPriceFilterPrice").html("" + phLang["COM_PHOCACART_PRICE"] + ": " + phGetPriceFormat(phVars["filterPriceFrom"]) + " - " + phGetPriceFormat(phVars["filterPriceTo"]));
+	const renderValues = (range) => {
+		const from = Number(range[0]);
+		const to = Number(range[1]);
+		fromInput.value = from;
+		toInput.value = to;
+		priceText.textContent = phLang["COM_PHOCACART_PRICE"] + ": " + phGetPriceFormat(from) + " - " + phGetPriceFormat(to);
+	};
 
-    jQuery("#phPriceFromTopricefrom").on("change", function (e) {
+	const slider = PhocaSlider.create(sliderElement, {
+		min: min,
+		max: max,
+		values: [
+			Number(fromInput.value === "" ? phVars["filterPriceFrom"] : fromInput.value),
+			Number(toInput.value === "" ? phVars["filterPriceTo"] : toInput.value)
+		],
+		labels: {
+			min: phLang["COM_PHOCACART_PRICE_FROM"],
+			max: phLang["COM_PHOCACART_PRICE_TO"]
+		},
+		onInput: renderValues
+	});
+	sliderElement._phocaSlider = slider;
+	sliderElement.setAttribute("data-phoca-slider-bound", "true");
+	renderValues(slider.getValues());
 
-		let from = jQuery("#phPriceFromTopricefrom").val();
-        let to = jQuery("#phPriceFromTopriceto").val();
-        if (to == "") {
-            to = phVars["filterPriceMax"];
-        }
-        if (from == "") {
-            from = phVars["filterPriceMin"];
-        }
-        if (Number(to) < Number(from)) {
-            to = from;
-            jQuery("#phPriceFromTopriceto").val(to);
-        }
-        if (typeof jQuery("#phPriceFilterRange").slider === "function") {
-            jQuery("#phPriceFilterRange").slider({ values: [from, to] });
-        }
-        jQuery("#phPriceFilterPrice").html("" + phLang["COM_PHOCACART_PRICE"] + ": " + phGetPriceFormat(from) + " - " + phGetPriceFormat(to));
-    });
+	const syncFromInputs = (changedInput) => {
+		let from = Number(fromInput.value === "" ? min : fromInput.value);
+		let to = Number(toInput.value === "" ? max : toInput.value);
+		if (to < from) {
+			if (changedInput === fromInput) {
+				to = from;
+			} else {
+				from = to;
+			}
+		}
+		slider.setValues([from, to]);
+		renderValues([from, to]);
+	};
 
-    jQuery("#phPriceFromTopriceto").on("change", function (e) {
-        let from = jQuery("#phPriceFromTopricefrom").val();
-        let to = jQuery("#phPriceFromTopriceto").val();
-        if (to == "") {
-            to = phVars["filterPriceMax"];
-        }
-        if (from == "") {
-            from = phVars["filterPriceMin"];
-        }
-        if (Number(to) < Number(from)) {
-            to = from;
-            jQuery("#phPriceFromTopriceto").val(to);
-        }
-        if (typeof jQuery("#phPriceFilterRange").slider === "function") {
-            jQuery("#phPriceFilterRange").slider({ values: [from, to] });
-        }
-        jQuery("#phPriceFilterPrice").html("" + phLang["COM_PHOCACART_PRICE"] + ": " + phGetPriceFormat(from) + " - " + phGetPriceFormat(to));
-    });
+	if (fromInput.getAttribute("data-phoca-slider-bound") !== "true") {
+		fromInput.addEventListener("change", () => syncFromInputs(fromInput));
+		toInput.addEventListener("change", () => syncFromInputs(toInput));
+		fromInput.setAttribute("data-phoca-slider-bound", "true");
+	}
 }
 
 function phClearField(field) {
-    jQuery(field).val("");
+    const fieldElement = typeof field === 'string' ? document.querySelector(field) : field;
+    if (fieldElement) {
+        fieldElement.value = "";
+    }
     if (field == "#phPriceFromTopricefrom" || field == "#phPriceFromTopriceto") {
         phPriceFilterRange();
     }
 }
 
+function phSyncFilterControlsFromUrl(url) {
+    const currentUrl = new URL(url || window.location.href, window.location.href);
+    const params = currentUrl.searchParams;
+    const getValues = (name) => params.getAll(name).flatMap((value) => value.split(","));
+
+    document.querySelectorAll(".ph-js-filter-checkbox").forEach((input) => {
+        const values = getValues(input.getAttribute("data-param"));
+        input.checked = values.includes(input.getAttribute("data-value"));
+    });
+
+    document.querySelectorAll(".ph-js-filter-swatch").forEach((swatch) => {
+        const values = getValues(swatch.getAttribute("data-param"));
+        swatch.classList.toggle("on", values.includes(swatch.getAttribute("data-value")));
+    });
+
+    document.querySelectorAll(".ph-js-search-input").forEach((input) => {
+        input.value = params.get(input.name) || "";
+    });
+
+    const priceFrom = document.getElementById("phPriceFromTopricefrom");
+    const priceTo = document.getElementById("phPriceFromTopriceto");
+    const phParams = Joomla.getOptions("phParamsPC") || {};
+    if (priceFrom) priceFrom.value = params.has("price_from") ? params.get("price_from") : (phParams.filterPriceMin ?? priceFrom.value);
+    if (priceTo) priceTo.value = params.has("price_to") ? params.get("price_to") : (phParams.filterPriceMax ?? priceTo.value);
+
+    const sliderElement = document.getElementById("phPriceFilterRange");
+    if (sliderElement && sliderElement._phocaSlider && priceFrom && priceTo) {
+        sliderElement._phocaSlider.setValues([Number(priceFrom.value), Number(priceTo.value)]);
+    }
+}
+
+function phGetFilterInput(containerId, paramName) {
+    return document.querySelector('#' + containerId + ' input[name="' + paramName + '"]');
+}
+
+function phHandleFilterTextSet(button) {
+    const containerId = button.getAttribute("data-container-id");
+    const param = button.getAttribute("data-param");
+    const paramName = button.getAttribute("data-param-name");
+    const param2 = button.getAttribute("data-param2");
+    const param2Name = button.getAttribute("data-param2-name");
+    const forceCategory = button.getAttribute("data-force-category");
+    const input = phGetFilterInput(containerId, paramName);
+
+    if (!input || !param) {
+        return;
+    }
+
+    const changes = [];
+    if (forceCategory) changes.push({ param: "c", value: forceCategory, unique: false, operation: "set" });
+    changes.push({ param, value: input.value, unique: true, operation: "set" });
+    if (param2) {
+        const input2 = phGetFilterInput(containerId, param2Name);
+        changes.push({ param: param2, value: input2 ? input2.value : "", unique: true, operation: "set" });
+    }
+    const vars = Joomla.getOptions("phVarsModPhocacartFilter") || {};
+    startFullOverlay(PhocaFilterUrl.submit(changes, { isItemsView: vars.isItemsView, urlItemsView: vars.urlItemsView, filteredProductsOnly: 1, source: 1 }));
+}
+
+function phHandleFilterTextClear(button) {
+    const param = button.getAttribute("data-param");
+    const param2 = button.getAttribute("data-param2");
+    const clearTarget = button.getAttribute("data-clear-target");
+    const clearTarget2 = button.getAttribute("data-clear-target2");
+
+    if (clearTarget) {
+        phClearField("#" + clearTarget);
+    }
+    if (clearTarget2) {
+        phClearField("#" + clearTarget2);
+    }
+
+    const changes = [];
+    if (param) changes.push({ param, operation: "clear", unique: true });
+    if (param2) changes.push({ param: param2, operation: "clear", unique: true });
+    if (changes.length) {
+        const vars = Joomla.getOptions("phVarsModPhocacartFilter") || {};
+        startFullOverlay(PhocaFilterUrl.submit(changes, { isItemsView: vars.isItemsView, urlItemsView: vars.urlItemsView, filteredProductsOnly: 1, source: 1 }));
+    }
+}
+
+function phInitializeFilterInteractionEvents() {
+    // Filter and search fragments are replaced by AJAX, so keep these listeners delegated.
+    document.addEventListener("change", function (event) {
+        const target = event.target;
+        if (!target || typeof target.closest !== "function") {
+            return;
+        }
+
+        const checkbox = target.closest(".ph-js-filter-checkbox");
+        if (!checkbox) {
+            return;
+        }
+
+        const forceCategory = checkbox.getAttribute("data-force-category");
+        const active = checkbox.checked;
+        const changes = [];
+        if (forceCategory) changes.push({ param: "c", value: forceCategory, operation: "set", unique: false });
+        changes.push({
+            param: checkbox.getAttribute("data-param"),
+            value: checkbox.getAttribute("data-value"),
+            operation: active ? "set" : "remove",
+            unique: checkbox.getAttribute("data-unique-value") == 1
+        });
+        const vars = Joomla.getOptions("phVarsModPhocacartFilter") || {};
+        startFullOverlay(PhocaFilterUrl.submit(changes, { isItemsView: vars.isItemsView, urlItemsView: vars.urlItemsView, filteredProductsOnly: 1, source: 1 }));
+    });
+
+    document.addEventListener("click", function (event) {
+        const target = event.target;
+        if (!target || typeof target.closest !== "function") {
+            return;
+        }
+
+        const textSet = target.closest(".ph-js-filter-text-set");
+        if (textSet) {
+            event.preventDefault();
+            phHandleFilterTextSet(textSet);
+            return;
+        }
+
+        const textClear = target.closest(".ph-js-filter-text-clear");
+        if (textClear) {
+            event.preventDefault();
+            phHandleFilterTextClear(textClear);
+            return;
+        }
+
+        const swatch = target.closest(".ph-js-filter-swatch");
+        if (swatch) {
+            event.preventDefault();
+            const active = swatch.classList.contains("on");
+            const changes = [];
+            const forceCategory = swatch.getAttribute("data-force-category");
+            if (forceCategory) changes.push({ param: "c", value: forceCategory, operation: "set", unique: false });
+            changes.push({ param: swatch.getAttribute("data-param"), value: swatch.getAttribute("data-value"), operation: active ? "remove" : "set", unique: swatch.getAttribute("data-unique-value") == 1 });
+            swatch.classList.toggle("on", !active);
+            const vars = Joomla.getOptions("phVarsModPhocacartFilter") || {};
+            startFullOverlay(PhocaFilterUrl.submit(changes, { isItemsView: vars.isItemsView, urlItemsView: vars.urlItemsView, filteredProductsOnly: 1, source: 1 }));
+            return;
+        }
+
+        const priceBadge = target.closest(".ph-js-filter-remove-price");
+        if (priceBadge) {
+            event.preventDefault();
+            const clearTarget = priceBadge.getAttribute("data-clear-target");
+            const clearTarget2 = priceBadge.getAttribute("data-clear-target2");
+            if (clearTarget) {
+                phClearField("#" + clearTarget);
+            }
+            if (clearTarget2) {
+                phClearField("#" + clearTarget2);
+            }
+            const vars = Joomla.getOptions("phVarsModPhocacartFilter") || {};
+            startFullOverlay(PhocaFilterUrl.submit([
+                { param: priceBadge.getAttribute("data-param"), operation: "clear", unique: true },
+                { param: priceBadge.getAttribute("data-param2"), operation: "clear", unique: true }
+            ], { isItemsView: vars.isItemsView, urlItemsView: vars.urlItemsView, filteredProductsOnly: 1, source: 1 }));
+            return;
+        }
+
+        const parameterBadge = target.closest(".ph-js-filter-remove-param");
+        if (parameterBadge) {
+            event.preventDefault();
+            phChangeFilter(
+                parameterBadge.getAttribute("data-param"),
+                parameterBadge.getAttribute("data-value"),
+                0,
+                "checked",
+                0,
+                0,
+                2
+            );
+            return;
+        }
+
+        if (target.closest(".ph-js-filter-clear-all")) {
+            const clearAll = target.closest(".ph-js-filter-clear-all");
+            const phParams = Joomla.getOptions("phParamsPC") || {};
+            const filterVars = Joomla.getOptions("phVarsModPhocacartFilter") || {};
+            const searchVars = Joomla.getOptions("phVarsModPhocacartSearch") || {};
+            const isItemsView = filterVars.isItemsView ?? searchVars.isItemsView;
+            const clearUrl = filterVars.urlItemsViewWithoutParams || searchVars.urlItemsViewWithoutParams || clearAll.href;
+            if (isItemsView == 1 && phParams.ajaxSearchingFilteringItems == 1 && typeof phUpdatePageAndParts === "function") {
+                event.preventDefault();
+                phUpdatePageAndParts(clearUrl, 1);
+            } else {
+                startFullOverlay(1);
+            }
+            return;
+        }
+
+        const searchSubmit = target.closest(".ph-js-search-submit");
+        if (searchSubmit) {
+            event.preventDefault();
+            const input = phGetFilterInput(
+                searchSubmit.getAttribute("data-container-id"),
+                searchSubmit.getAttribute("data-param-name")
+            );
+            if (input) {
+                phChangeSearch(searchSubmit.getAttribute("data-param"), input.value, 1);
+            }
+            return;
+        }
+
+        const searchClear = target.closest(".ph-js-search-clear");
+        if (searchClear) {
+            event.preventDefault();
+            const inputId = searchClear.getAttribute("data-input-id");
+            if (inputId) {
+                phClearField("#" + inputId);
+            }
+            phChangeSearch(searchClear.getAttribute("data-param"), "", 0);
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        const target = event.target;
+        if (!target || typeof target.closest !== "function" || !target.closest(".ph-js-search-input") || event.key !== "Enter") {
+            return;
+        }
+
+        event.preventDefault();
+        const submitButtonId = target.getAttribute("data-submit-btn-id");
+        const submitButton = submitButtonId ? document.getElementById(submitButtonId) : null;
+        if (submitButton) {
+            submitButton.click();
+        }
+    });
+}
+
 // ------
 // Events
 // ------
-jQuery(document).ready(function () {
-    jQuery(".collapse")
-        .on("shown.bs.collapse", function () {
-            jQuery(this).parent().find(".glyphicon-triangle-right").removeClass("glyphicon-triangle-right").addClass("glyphicon-triangle-bottom");
-            jQuery(this).parent().find(".fa-caret-right").removeClass("fa-caret-right").addClass("fa-caret-down");
-            /* SVG */
-            let useT = jQuery(this).parent().find("svg use").first();
-            if (useT.length > 0) {
-                let link = useT.attr("xlink:href");
-                link = link.replace(
-                    "#pc-si-triangle-right",
-                    "#pc-si-triangle-bottom"
-                );
-                useT.attr("xlink:href", link);
+function phInitializeFilterEvents() {
+    document.querySelectorAll(".collapse").forEach(function(collapseElement) {
+        collapseElement.addEventListener("shown.bs.collapse", function () {
+            const parent = this.parentElement;
+            if (!parent) {
+                return;
             }
-        })
-        .on("hidden.bs.collapse", function () {
-            jQuery(this).parent().find(".glyphicon-triangle-bottom").removeClass("glyphicon-triangle-bottom").addClass("glyphicon-triangle-right");
-            jQuery(this).parent().find(".fa-caret-down").removeClass("fa-caret-down").addClass("fa-caret-right");
+            parent.querySelectorAll(".glyphicon-triangle-right").forEach(function(element) {
+                element.classList.remove("glyphicon-triangle-right");
+                element.classList.add("glyphicon-triangle-bottom");
+            });
+            parent.querySelectorAll(".fa-caret-right").forEach(function(element) {
+                element.classList.remove("fa-caret-right");
+                element.classList.add("fa-caret-down");
+            });
             /* SVG */
-            let useT = jQuery(this).parent().find("svg use").first();
-            if (useT.length > 0) {
-                let link = useT.attr("xlink:href");
-                link = link.replace("#pc-si-triangle-bottom", "#pc-si-triangle-right");
-                useT.attr("xlink:href", link);
+            let useT = parent.querySelector("svg use");
+            if (useT) {
+                let link = useT.getAttribute("xlink:href");
+                if (link) {
+                    link = link.replace(
+                        "#pc-si-triangle-right",
+                        "#pc-si-triangle-bottom"
+                    );
+                    useT.setAttribute("xlink:href", link);
+                }
             }
         });
 
+        collapseElement.addEventListener("hidden.bs.collapse", function () {
+            const parent = this.parentElement;
+            if (!parent) {
+                return;
+            }
+            parent.querySelectorAll(".glyphicon-triangle-bottom").forEach(function(element) {
+                element.classList.remove("glyphicon-triangle-bottom");
+                element.classList.add("glyphicon-triangle-right");
+            });
+            parent.querySelectorAll(".fa-caret-down").forEach(function(element) {
+                element.classList.remove("fa-caret-down");
+                element.classList.add("fa-caret-right");
+            });
+            /* SVG */
+            let useT = parent.querySelector("svg use");
+            if (useT) {
+                let link = useT.getAttribute("xlink:href");
+                if (link) {
+                    link = link.replace("#pc-si-triangle-bottom", "#pc-si-triangle-right");
+                    useT.setAttribute("xlink:href", link);
+                }
+            }
+        });
+    });
+
     phPriceFilterRange();
-});
+    phInitializeFilterInteractionEvents();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', phInitializeFilterEvents);
+} else {
+    phInitializeFilterEvents();
+}
 
 // ------
 // JS Phoca Cart Events

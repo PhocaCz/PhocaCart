@@ -1,0 +1,114 @@
+:root {
+    --phoca-quantity-spinner-bg: #ffffff;
+    --phoca-quantity-spinner-border: #b8c0c8;
+    --phoca-quantity-spinner-text: #263238;
+    --phoca-quantity-spinner-button-bg: #f1f3f5;
+    --phoca-quantity-spinner-button-hover: #e2e7eb;
+    --phoca-quantity-spinner-focus: #2672ce;
+    --phoca-quantity-spinner-disabled: #9aa3aa;
+}
+
+[data-bs-theme="dark"] {
+    --phoca-quantity-spinner-bg: #20262b;
+    --phoca-quantity-spinner-border: #59636b;
+    --phoca-quantity-spinner-text: #f1f3f5;
+    --phoca-quantity-spinner-button-bg: #30383f;
+    --phoca-quantity-spinner-button-hover: #414c55;
+    --phoca-quantity-spinner-focus: #83b9ff;
+    --phoca-quantity-spinner-disabled: #727d85;
+}
+
+.phoca-quantity-spinner {
+    display: inline-flex;
+    align-items: stretch;
+    min-height: 2.5rem;
+    margin-left: 0.25em;
+    margin-right: 0.25em;
+    overflow: hidden;
+    vertical-align: middle;
+    color: var(--phoca-quantity-spinner-text);
+    background: var(--phoca-quantity-spinner-bg);
+    /*border: 1px solid var(--phoca-quantity-spinner-border);*/
+    border-radius: 0.5rem;
+}
+
+.input-group.phoca-quantity-input-group {
+    display: block;
+}
+
+.phoca-quantity-spinner__input {
+    width: 3.5rem;
+    min-width: 2.75rem;
+    padding: 0.35rem 0.25rem;
+    color: var(--phoca-quantity-spinner-text);
+    text-align: center;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    appearance: textfield;
+}
+
+.phoca-quantity-spinner__input::-webkit-inner-spin-button,
+.phoca-quantity-spinner__input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+}
+
+.phoca-quantity-spinner__input:focus {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--phoca-quantity-spinner-focus);
+    outline-offset: -2px;
+}
+
+.phoca-quantity-spinner__button {
+    display: inline-flex;
+    width: 2.5rem;
+    min-width: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: inherit;
+    background: var(--phoca-quantity-spinner-button-bg);
+    border: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.phoca-quantity-spinner__button:hover:not(:disabled) {
+    background: var(--phoca-quantity-spinner-button-hover);
+}
+
+.phoca-quantity-spinner__button:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--phoca-quantity-spinner-focus);
+    outline-offset: -3px;
+}
+
+.phoca-quantity-spinner__button:disabled {
+    color: var(--phoca-quantity-spinner-disabled);
+    cursor: not-allowed;
+}
+
+.phoca-quantity-spinner__button svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+@media (max-width: 480px) {
+    .phoca-quantity-spinner {
+        min-height: 2.75rem;
+    }
+
+    .phoca-quantity-spinner__button {
+        width: 2.75rem;
+        min-width: 2.75rem;
+    }
+}

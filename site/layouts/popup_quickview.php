@@ -7,6 +7,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Factory;
@@ -19,7 +20,7 @@ $d['close'] = '<button type="button" class="'.$d['s']['c']['modal-btn-close'].'"
     <div class="<?php echo $s['c']['modal-dialog'] ?> <?php echo $s['c']['modal-lg'] ?>">
       <div class="<?php echo $s['c']['modal-content'] ?>">
         <div class="<?php echo $s['c']['modal-header'] ?>">
-           <h5 class="<?php echo $d['s']['c']['modal-title'] ?>"><?php echo PhocacartRenderIcon::icon($d['s']['i']['quick-view'], '', ' ') . Text::_('COM_PHOCACART_QUICK_VIEW');  ?></h5>
+           <h5 class="<?php echo $d['s']['c']['modal-title'] ?>"><?php echo RenderIcon::icon($d['s']['i']['quick-view'], '', ' ') . Text::_('COM_PHOCACART_QUICK_VIEW');  ?></h5>
             <?php echo $d['close'] ?>
         </div>
         <div class="<?php echo $d['s']['c']['modal-body'] ?>">

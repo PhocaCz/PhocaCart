@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension type="component" method="upgrade" version="6.0">
+<extension type="component" method="upgrade" version="7.0">
 	<name>com_phocacart</name>
 	<author>Jan Pavelka (www.phoca.cz)</author>
-	<creationDate>12/11/2026</creationDate>
+	<creationDate>11/12/2026</creationDate>
 	<authorEmail></authorEmail>
 	<authorUrl>https://www.phoca.cz</authorUrl>
 	<copyright>Jan Pavelka</copyright>
 	<license>GNU/GPL</license>
-	<version>6.2.0Beta</version>
+	<version>7.0.0Alpha</version>
 	<description>COM_PHOCACART_XML_DESCRIPTION</description>
-	<namespace path="src">Phoca\Component\PhocaCart</namespace>
+	<namespace path="src">Phoca\Component\Phocacart</namespace>
 	<scriptfile>script.php</scriptfile>
 	<projectName>PhocaCart</projectName>
 
@@ -32,15 +32,10 @@
 	</update>
 
 	<files folder="site">
-		<folder>controllers</folder>
-		<folder>helpers</folder>
-		<folder>views</folder>
+		<folder>tmpl</folder>
+		<folder>src</folder>
 		<folder>layouts</folder>
-		<folder>models</folder>
 		<filename>index.html</filename>
-		<filename>phocacart.php</filename>
-		<filename>router.php</filename>
-		<filename>controller.php</filename>
 	</files>
 
 	<media destination="com_phocacart" folder="media">
@@ -61,78 +56,72 @@
 		<menu img="class:cp" alt="COM_PHOCACART" link="option=com_phocacart">COM_PHOCACART</menu>
 
 			<submenu>
-				<menu img="class:cp" alt="COM_PHOCACART_CONTROLPANEL" view="phocacartcp" link="option=com_phocacart&amp;view=phocacartcp">COM_PHOCACART_CONTROLPANEL</menu>
-				<menu img="class:items" alt="COM_PHOCACART_PRODUCTS" view="phocacartitems" link="option=com_phocacart&amp;view=phocacartitems">COM_PHOCACART_PRODUCTS</menu>
-				<menu img="class:categories" alt="COM_PHOCACART_CATEGORIES" view="phocacartcategories" link="option=com_phocacart&amp;view=phocacartcategories">COM_PHOCACART_CATEGORIES</menu>
-				<menu img="class:specifications" alt="COM_PHOCACART_SPECIFICATIONS" view="phocacartspecifications" link="option=com_phocacart&amp;view=phocacartspecifications">COM_PHOCACART_SPECIFICATIONS</menu>
-				<menu img="class:manufacturers" alt="COM_PHOCACART_MANUFACTURERS" view="phocacartmanufacturers" link="option=com_phocacart&amp;view=phocacartmanufacturers">COM_PHOCACART_MANUFACTURERS</menu>
-				<menu img="class:orders" alt="COM_PHOCACART_ORDERS" view="phocacartorders" link="option=com_phocacart&amp;view=phocacartorders">COM_PHOCACART_ORDERS</menu>
-				<menu img="class:orderstatuses" alt="COM_PHOCACART_ORDER_STATUSES" view="phocacartstatuses" link="option=com_phocacart&amp;view=phocacartstatuses">COM_PHOCACART_ORDER_STATUSES</menu>
-				<menu img="class:stockstatuses" alt="COM_PHOCACART_STOCK_STATUSES" view="phocacartstockstatuses" link="option=com_phocacart&amp;view=phocacartstockstatuses">COM_PHOCACART_STOCK_STATUSES</menu>
-				<menu img="class:shippings" alt="COM_PHOCACART_SHIPPING" view="phocacartshippings" link="option=com_phocacart&amp;view=phocacartshippings">COM_PHOCACART_SHIPPING</menu>
-				<menu img="class:countries" alt="COM_PHOCACART_COUNTRIES" view="phocacartcountries" link="option=com_phocacart&amp;view=phocacartcountries">COM_PHOCACART_COUNTRIES</menu>
-				<menu img="class:regions" alt="COM_PHOCACART_REGIONS" view="phocacartregions" link="option=com_phocacart&amp;view=phocacartregions">COM_PHOCACART_REGIONS</menu>
-				<menu img="class:zones" alt="COM_PHOCACART_ZONES" view="phocacartzones" link="option=com_phocacart&amp;view=phocacartzones">COM_PHOCACART_ZONES</menu>
-				<menu img="class:payments" alt="COM_PHOCACART_PAYMENT" view="phocacartpayments" link="option=com_phocacart&amp;view=phocacartpayments">COM_PHOCACART_PAYMENT</menu>
-				<menu img="class:currencies" alt="COM_PHOCACART_CURRENCIES" view="phocacartcurrencies" link="option=com_phocacart&amp;view=phocacartcurrencies">COM_PHOCACART_CURRENCIES</menu>
-				<menu img="class:taxes" alt="COM_PHOCACART_TAXES" view="phocacarttaxes" link="option=com_phocacart&amp;view=phocacarttaxes">COM_PHOCACART_TAXES</menu>
-				<menu img="class:users" alt="COM_PHOCACART_CUSTOMERS" view="phocacartusers" link="option=com_phocacart&amp;view=phocacartusers">COM_PHOCACART_CUSTOMERS</menu>
-				<menu img="class:groups" alt="COM_PHOCACART_CUSTOMER_GROUPS" view="phocacartgroups" link="option=com_phocacart&amp;view=phocacartgroups">COM_PHOCACART_CUSTOMER_GROUPS</menu>
-				<menu img="class:rewards" alt="COM_PHOCACART_REWARD_POINTS" view="phocacartrewards" link="option=com_phocacart&amp;view=phocacartrewards">COM_PHOCACART_REWARD_POINTS</menu>
-				<menu img="class:formfields" alt="COM_PHOCACART_FORM_FIELDS" view="phocacartformfields" link="option=com_phocacart&amp;view=phocacartformfields">COM_PHOCACART_FORM_FIELDS</menu>
-				<menu img="class:reviews" alt="COM_PHOCACART_REVIEWS" view="phocacartreviews" link="option=com_phocacart&amp;view=phocacartreviews">COM_PHOCACART_REVIEWS</menu>
-				<menu img="class:coupons" alt="COM_PHOCACART_COUPONS" view="phocacartcoupons" link="option=com_phocacart&amp;view=phocacartcoupons">COM_PHOCACART_COUPONS</menu>
-				<menu img="class:discounts" alt="COM_PHOCACART_DISCOUNTS" view="phocacartdiscounts" link="option=com_phocacart&amp;view=phocacartdiscounts">COM_PHOCACART_DISCOUNTS</menu>
-				<menu img="class:downloads" alt="COM_PHOCACART_DOWNLOADS" view="phocacartdownloads" link="option=com_phocacart&amp;view=phocacartdownloads">COM_PHOCACART_DOWNLOADS</menu>
-				<menu img="class:tags" alt="COM_PHOCACART_TAGS" view="phocacarttags" link="option=com_phocacart&amp;view=phocacarttags">COM_PHOCACART_TAGS</menu>
-				<menu img="class:parameters" alt="COM_PHOCACART_PARAMETERS" view="phocacartparameters" link="option=com_phocacart&amp;view=phocacartparameters">COM_PHOCACART_PARAMETERS</menu>
-				<menu img="class:parametervalues" alt="COM_PHOCACART_PARAMETER_VALUES" view="phocacartparametervalues" link="option=com_phocacart&amp;view=phocacartparametervalues">COM_PHOCACART_PARAMETER_VALUES</menu>
-				<menu img="class:fieldgroups" alt="JGLOBAL_FIELD_GROUPS" view="phocacartfieldgroups" link="option=com_fields&amp;view=groups&amp;context=com_phocacart.phocacartitem">JGLOBAL_FIELD_GROUPS</menu>
-				<menu img="class:fields" alt="JGLOBAL_FIELDS" view="phocacartfields" link="option=com_fields&amp;context=com_phocacart.phocacartitem">JGLOBAL_FIELDS</menu>
-				<menu img="class:feeds" alt="COM_PHOCACART_XML_FEEDS" view="phocacartfeeds" link="option=com_phocacart&amp;view=phocacartfeeds">COM_PHOCACART_XML_FEEDS</menu>
-				<menu img="class:wishlists" alt="COM_PHOCACART_WISH_LISTS" view="phocacartwishlists" link="option=com_phocacart&amp;view=phocacartwishlists">COM_PHOCACART_WISH_LISTS</menu>
-				<menu img="class:contenttypes" alt="COM_PHOCACART_CONTENT_TYPES" view="phocacartcontenttypes" link="option=com_phocacart&amp;view=phocacartcontenttypes">COM_PHOCACART_CONTENT_TYPES</menu>
-				<menu img="class:questions" alt="COM_PHOCACART_QUESTIONS" view="phocacartquestions" link="option=com_phocacart&amp;view=phocacartquestions">COM_PHOCACART_QUESTIONS</menu>
-				<menu img="class:times" alt="COM_PHOCACART_OPENING_TIMES" view="phocacarttimes" link="option=com_phocacart&amp;view=phocacarttimes">COM_PHOCACART_OPENING_TIMES</menu>
-				<menu img="class:submititems" alt="COM_PHOCACART_SUBMITTED_ITEMS" view="phocacartsubmititems" link="option=com_phocacart&amp;view=phocacartsubmititems">COM_PHOCACART_SUBMITTED_ITEMS</menu>
-				<menu img="class:statistics" alt="COM_PHOCACART_STATISTICS" view="phocacartstatistics" link="option=com_phocacart&amp;view=phocacartstatistics">COM_PHOCACART_STATISTICS</menu>
-				<menu img="class:reports" alt="COM_PHOCACART_REPORTS" view="phocacartreports" link="option=com_phocacart&amp;view=phocacartreports">COM_PHOCACART_REPORTS</menu>
-				<menu img="class:hits" alt="COM_PHOCACART_HITS" view="phocacarthits" link="option=com_phocacart&amp;view=phocacarthits">COM_PHOCACART_HITS</menu>
-				<menu img="class:imports" alt="COM_PHOCACART_IMPORT" view="phocacartimports" link="option=com_phocacart&amp;view=phocacartimports">COM_PHOCACART_IMPORT</menu>
-				<menu img="class:exports" alt="COM_PHOCACART_EXPORT" view="phocacartexports" link="option=com_phocacart&amp;view=phocacartexports">COM_PHOCACART_EXPORT</menu>
-				<menu img="class:logs" alt="COM_PHOCACART_SYSTEM_LOG" view="phocacartlogs" link="option=com_phocacart&amp;view=phocacartlogs">COM_PHOCACART_SYSTEM_LOG</menu>
-				<menu img="class:extensions" alt="COM_PHOCACART_EXTENSIONS" view="phocacartextensions" link="option=com_phocacart&amp;view=phocacartextensions">COM_PHOCACART_EXTENSIONS</menu>
-				<menu img="class:vendors" alt="COM_PHOCACART_VENDORS" view="phocacartvendors" link="option=com_phocacart&amp;view=phocacartvendors">COM_PHOCACART_VENDORS</menu>
-				<menu img="class:sections" alt="COM_PHOCACART_SECTIONS" view="phocacartsections" link="option=com_phocacart&amp;view=phocacartsections">COM_PHOCACART_SECTIONS</menu>
-				<menu img="class:units" alt="COM_PHOCACART_UNITS" view="phocacartunits" link="option=com_phocacart&amp;view=phocacartunits">COM_PHOCACART_UNITS</menu>
-				<menu img="class:bulkprices" alt="COM_PHOCACART_BULK_PRICE_EDITOR" view="phocacartbulkprices" link="option=com_phocacart&amp;view=phocacartbulkprices">COM_PHOCACART_BULK_PRICE_EDITOR</menu>
-				<menu img="class:calendar" alt="COM_PHOCACART_SUBSCRIPTIONS" view="phocacartsubscriptions" link="option=com_phocacart&amp;view=phocacartsubscriptions">COM_PHOCACART_SUBSCRIPTIONS</menu>
-				<menu img="class:calendar" alt="COM_PHOCACART_BOOKINGS" view="phocacartbookings" link="option=com_phocacart&amp;view=phocacartbookings">COM_PHOCACART_BOOKINGS</menu>
-				<menu img="class:calendar" alt="COM_PHOCACART_BOOKING_SLOTS" view="phocacartbookingslots" link="option=com_phocacart&amp;view=phocacartbookingslots">COM_PHOCACART_BOOKING_SLOTS</menu>
-				<menu img="class:info" alt="COM_PHOCACART_INFO" view="phocacartinfo" link="option=com_phocacart&amp;view=phocacartinfo">COM_PHOCACART_INFO</menu>
+				<menu img="class:cp" alt="COM_PHOCACART_CONTROLPANEL" view="cp" link="option=com_phocacart&amp;view=cp">COM_PHOCACART_CONTROLPANEL</menu>
+				<menu img="class:items" alt="COM_PHOCACART_PRODUCTS" view="items" link="option=com_phocacart&amp;view=items">COM_PHOCACART_PRODUCTS</menu>
+				<menu img="class:categories" alt="COM_PHOCACART_CATEGORIES" view="categories" link="option=com_phocacart&amp;view=categories">COM_PHOCACART_CATEGORIES</menu>
+				<menu img="class:specifications" alt="COM_PHOCACART_SPECIFICATIONS" view="specifications" link="option=com_phocacart&amp;view=specifications">COM_PHOCACART_SPECIFICATIONS</menu>
+				<menu img="class:manufacturers" alt="COM_PHOCACART_MANUFACTURERS" view="manufacturers" link="option=com_phocacart&amp;view=manufacturers">COM_PHOCACART_MANUFACTURERS</menu>
+				<menu img="class:orders" alt="COM_PHOCACART_ORDERS" view="orders" link="option=com_phocacart&amp;view=orders">COM_PHOCACART_ORDERS</menu>
+				<menu img="class:orderstatuses" alt="COM_PHOCACART_ORDER_STATUSES" view="statuses" link="option=com_phocacart&amp;view=statuses">COM_PHOCACART_ORDER_STATUSES</menu>
+				<menu img="class:stockstatuses" alt="COM_PHOCACART_STOCK_STATUSES" view="stockstatuses" link="option=com_phocacart&amp;view=stockstatuses">COM_PHOCACART_STOCK_STATUSES</menu>
+				<menu img="class:shippings" alt="COM_PHOCACART_SHIPPING" view="shippings" link="option=com_phocacart&amp;view=shippings">COM_PHOCACART_SHIPPING</menu>
+				<menu img="class:countries" alt="COM_PHOCACART_COUNTRIES" view="countries" link="option=com_phocacart&amp;view=countries">COM_PHOCACART_COUNTRIES</menu>
+				<menu img="class:regions" alt="COM_PHOCACART_REGIONS" view="regions" link="option=com_phocacart&amp;view=regions">COM_PHOCACART_REGIONS</menu>
+				<menu img="class:zones" alt="COM_PHOCACART_ZONES" view="zones" link="option=com_phocacart&amp;view=zones">COM_PHOCACART_ZONES</menu>
+				<menu img="class:payments" alt="COM_PHOCACART_PAYMENT" view="payments" link="option=com_phocacart&amp;view=payments">COM_PHOCACART_PAYMENT</menu>
+				<menu img="class:currencies" alt="COM_PHOCACART_CURRENCIES" view="currencies" link="option=com_phocacart&amp;view=currencies">COM_PHOCACART_CURRENCIES</menu>
+				<menu img="class:taxes" alt="COM_PHOCACART_TAXES" view="taxes" link="option=com_phocacart&amp;view=taxes">COM_PHOCACART_TAXES</menu>
+				<menu img="class:users" alt="COM_PHOCACART_CUSTOMERS" view="users" link="option=com_phocacart&amp;view=users">COM_PHOCACART_CUSTOMERS</menu>
+				<menu img="class:groups" alt="COM_PHOCACART_CUSTOMER_GROUPS" view="groups" link="option=com_phocacart&amp;view=groups">COM_PHOCACART_CUSTOMER_GROUPS</menu>
+				<menu img="class:rewards" alt="COM_PHOCACART_REWARD_POINTS" view="rewards" link="option=com_phocacart&amp;view=rewards">COM_PHOCACART_REWARD_POINTS</menu>
+				<menu img="class:formfields" alt="COM_PHOCACART_FORM_FIELDS" view="formfields" link="option=com_phocacart&amp;view=formfields">COM_PHOCACART_FORM_FIELDS</menu>
+				<menu img="class:reviews" alt="COM_PHOCACART_REVIEWS" view="reviews" link="option=com_phocacart&amp;view=reviews">COM_PHOCACART_REVIEWS</menu>
+				<menu img="class:coupons" alt="COM_PHOCACART_COUPONS" view="coupons" link="option=com_phocacart&amp;view=coupons">COM_PHOCACART_COUPONS</menu>
+				<menu img="class:discounts" alt="COM_PHOCACART_DISCOUNTS" view="discounts" link="option=com_phocacart&amp;view=discounts">COM_PHOCACART_DISCOUNTS</menu>
+				<menu img="class:downloads" alt="COM_PHOCACART_DOWNLOADS" view="downloads" link="option=com_phocacart&amp;view=downloads">COM_PHOCACART_DOWNLOADS</menu>
+				<menu img="class:tags" alt="COM_PHOCACART_TAGS" view="tags" link="option=com_phocacart&amp;view=tags">COM_PHOCACART_TAGS</menu>
+				<menu img="class:parameters" alt="COM_PHOCACART_PARAMETERS" view="parameters" link="option=com_phocacart&amp;view=parameters">COM_PHOCACART_PARAMETERS</menu>
+				<menu img="class:parametervalues" alt="COM_PHOCACART_PARAMETER_VALUES" view="parametervalues" link="option=com_phocacart&amp;view=parametervalues">COM_PHOCACART_PARAMETER_VALUES</menu>
+				<menu img="class:fieldgroups" alt="JGLOBAL_FIELD_GROUPS" view="fieldgroups" link="option=com_fields&amp;view=groups&amp;context=com_phocacart.item">JGLOBAL_FIELD_GROUPS</menu>
+				<menu img="class:fields" alt="JGLOBAL_FIELDS" view="fields" link="option=com_fields&amp;context=com_phocacart.item">JGLOBAL_FIELDS</menu>
+				<menu img="class:feeds" alt="COM_PHOCACART_XML_FEEDS" view="feeds" link="option=com_phocacart&amp;view=feeds">COM_PHOCACART_XML_FEEDS</menu>
+				<menu img="class:wishlists" alt="COM_PHOCACART_WISH_LISTS" view="wishlists" link="option=com_phocacart&amp;view=wishlists">COM_PHOCACART_WISH_LISTS</menu>
+				<menu img="class:contenttypes" alt="COM_PHOCACART_CONTENT_TYPES" view="contenttypes" link="option=com_phocacart&amp;view=contenttypes">COM_PHOCACART_CONTENT_TYPES</menu>
+				<menu img="class:questions" alt="COM_PHOCACART_QUESTIONS" view="questions" link="option=com_phocacart&amp;view=questions">COM_PHOCACART_QUESTIONS</menu>
+				<menu img="class:times" alt="COM_PHOCACART_OPENING_TIMES" view="times" link="option=com_phocacart&amp;view=times">COM_PHOCACART_OPENING_TIMES</menu>
+				<menu img="class:submititems" alt="COM_PHOCACART_SUBMITTED_ITEMS" view="submititems" link="option=com_phocacart&amp;view=submititems">COM_PHOCACART_SUBMITTED_ITEMS</menu>
+				<menu img="class:statistics" alt="COM_PHOCACART_STATISTICS" view="statistics" link="option=com_phocacart&amp;view=statistics">COM_PHOCACART_STATISTICS</menu>
+				<menu img="class:reports" alt="COM_PHOCACART_REPORTS" view="reports" link="option=com_phocacart&amp;view=reports">COM_PHOCACART_REPORTS</menu>
+				<menu img="class:hits" alt="COM_PHOCACART_HITS" view="hits" link="option=com_phocacart&amp;view=hits">COM_PHOCACART_HITS</menu>
+				<menu img="class:imports" alt="COM_PHOCACART_IMPORT" view="imports" link="option=com_phocacart&amp;view=imports">COM_PHOCACART_IMPORT</menu>
+				<menu img="class:exports" alt="COM_PHOCACART_EXPORT" view="exports" link="option=com_phocacart&amp;view=exports">COM_PHOCACART_EXPORT</menu>
+				<menu img="class:logs" alt="COM_PHOCACART_SYSTEM_LOG" view="logs" link="option=com_phocacart&amp;view=logs">COM_PHOCACART_SYSTEM_LOG</menu>
+				<menu img="class:extensions" alt="COM_PHOCACART_EXTENSIONS" view="extensions" link="option=com_phocacart&amp;view=extensions">COM_PHOCACART_EXTENSIONS</menu>
+				<menu img="class:vendors" alt="COM_PHOCACART_VENDORS" view="vendors" link="option=com_phocacart&amp;view=vendors">COM_PHOCACART_VENDORS</menu>
+				<menu img="class:sections" alt="COM_PHOCACART_SECTIONS" view="sections" link="option=com_phocacart&amp;view=sections">COM_PHOCACART_SECTIONS</menu>
+				<menu img="class:units" alt="COM_PHOCACART_UNITS" view="units" link="option=com_phocacart&amp;view=units">COM_PHOCACART_UNITS</menu>
+				<menu img="class:bulkprices" alt="COM_PHOCACART_BULK_PRICE_EDITOR" view="bulkprices" link="option=com_phocacart&amp;view=bulkprices">COM_PHOCACART_BULK_PRICE_EDITOR</menu>
+				<menu img="class:calendar" alt="COM_PHOCACART_SUBSCRIPTIONS" view="subscriptions" link="option=com_phocacart&amp;view=subscriptions">COM_PHOCACART_SUBSCRIPTIONS</menu>
+				<menu img="class:calendar" alt="COM_PHOCACART_BOOKINGS" view="bookings" link="option=com_phocacart&amp;view=bookings">COM_PHOCACART_BOOKINGS</menu>
+				<menu img="class:calendar" alt="COM_PHOCACART_BOOKING_SLOTS" view="bookingslots" link="option=com_phocacart&amp;view=bookingslots">COM_PHOCACART_BOOKING_SLOTS</menu>
+				<menu img="class:info" alt="COM_PHOCACART_INFO" view="info" link="option=com_phocacart&amp;view=info">COM_PHOCACART_INFO</menu>
 			</submenu>
 
 		<files folder="admin">
-			<folder>libraries</folder>
-			<folder>controllers</folder>
 			<folder>install</folder>
 			<folder>update</folder>
+			<folder>forms</folder>
+			<folder>tmpl</folder>
 			<folder>presets</folder>
-			<folder>tables</folder>
-			<folder>helpers</folder>
 			<folder>src</folder>
-			<folder>views</folder>
 			<folder>help</folder>
 			<folder>layouts</folder>
 			<folder>services</folder>
-			<folder>models</folder>
 			<filename>FOSS.md</filename>
 			<filename>index.html</filename>
 			<filename>LICENSE</filename>
 			<filename>config.xml</filename>
-			<filename>phocacart.php</filename>
 			<filename>access.xml</filename>
-			<filename>controller.php</filename>
 		</files>
 
 		<languages folder="admin/language">
@@ -147,6 +136,7 @@
 		</api>
 	
 	
+	<changelogurl>https://raw.githubusercontent.com/PhocaCz/PhocaCart/master/changelog7.xml</changelogurl>
 
 	<updateservers>
 		<server type="extension" name="COM_PHOCACART" priority="1"><![CDATA[https://raw.githubusercontent.com/PhocaCz/PhocaCart/master/manifest.xml]]></server>

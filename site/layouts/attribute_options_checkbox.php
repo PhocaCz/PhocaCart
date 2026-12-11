@@ -7,26 +7,21 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 
-/* COLOR OR IMAGE CHECKBOXES
- * BE AWARE BOOTSTRAP DATA TOGGLE BUTTONS ARE USED
- * IF YOU LOAD OBSOLETE BOOTSTRAP Javascript (bootstrap.min.js)
- * IT CAN BE IN CONFLICT AND THIS FEATURE WILL NOT WORK
- * Use Phoca Upgrade System plugin and remove obsolete bootstrap.min.js with help of this plugin
- */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Image\Image;
+use Phoca\Component\Phocacart\Administrator\Price\Price;
 use Joomla\CMS\Uri\Uri;
-use Phoca\PhocaCart\Filesystem\File;
+use Phoca\Component\Phocacart\Administrator\Filesystem\File;
 
 $d 					= $displayData;
 $displayData 		= null;
 $v 					= $d['attribute'];
 $attributeIdName	= 'V'.$d['typeview'].'P'.(int)$d['product_id'].'A'.(int)$v->id;
 $productIdName		= 'V'.$d['typeview'].'P'.(int)$d['product_id'];
-$iconType			= $d['s']['i']['icon-type'];
-$price				= new PhocacartPrice();
+$price				= new Price();
 
 
-$attr				= array();
+$attr				= [];
 $attr[]				= 'id="phItemAttribute'.$attributeIdName.'"';// ID
 $attr[]				= 'class="ph-checkbox-attribute ph-item-input-set-attributes phj'. $d['typeview'].' phjProductAttribute '.$d['required']['class'].'"';// CLASS
 $attr[]				= 'data-product-id="'. $d['product_id'].'"';// Product ID
@@ -34,7 +29,6 @@ $attr[]				= 'data-product-id-name="'. $productIdName.'"';// Product ID - Unique
 $attr[]				= 'data-attribute-type="'. $v->type.'"';// Type of attribute (select, checkbox, color, image)
 $attr[]				= 'data-attribute-id-name="'. $attributeIdName.'"';// Attribute ID - Unique name between different views and products
 $attr[]				= 'data-type-view="'. $d['typeview'].'"';// In which view are attributes displayed: Category, Items, Item, Quick Item
-$attr[]				= 'data-type-icon="'. $iconType.'"';// Which icons are used on the site (Bootstrap Glyphicons | Font Awesome | ...)
 $attr[]				= 'data-required="'.$d['required']['required'].'"';
 $attr[]				= 'data-alias="'.htmlspecialchars($v->alias).'"';
 
@@ -45,7 +39,7 @@ echo '<div '.implode(' ', $attr).'>';
 
 // CHECKBOX COLOR CHECKBOX IMAGE
 if ($v->type == 5 || $v->type == 6) {
-	echo '<div class="ph-item-input-checkbox-color btn-group-toggle" data-bs-toggle="buttons">';
+	echo '<div class="ph-attribute-visual-checkboxes">';
 }
 
 foreach ($v->options as $k2 => $v2) {
@@ -62,7 +56,7 @@ foreach ($v->options as $k2 => $v2) {
 	$attrO		= '';
 	if ($d['dynamic_change_image'] == 1) {
 		if (isset($v2->image) && $v2->image != '') {
-			$imageO 	= PhocacartImage::getThumbnailName($d['pathitem'], $v2->image, $d['image_size']);
+			$imageO 	= Image::getThumbnailName($d['pathitem'], $v2->image, $d['image_size']);
 			$linkO 		= Uri::base(true).'/'.$imageO->rel;
 			if (File::exists($imageO->abs)) {
 				$attrO		.= 'data-image-option="'.htmlspecialchars($linkO).'"';
@@ -71,10 +65,10 @@ foreach ($v->options as $k2 => $v2) {
 	}
 
 	// SET SOME VALUE?
-	$active = '';
+	$selectedClass = '';
 	if ($v2->default_value == 1) {
-		$attrO		.= ' checked="checked"';// color and image checkboxes based on opacity
-		$active	= ' active';
+		$attrO		.= ' checked="checked"';
+		$selectedClass	= ' on';
 	}
 
 	$suffix =  ' ('.$operator.' '.$amount.')';
@@ -91,17 +85,12 @@ foreach ($v->options as $k2 => $v2) {
 	} else if ($v->type == 5 && isset($v2->color) && $v2->color != '') { // CHECKBOX COLOR
 
 		$attrO	.= ' data-color="'.strip_tags($v2->color).'"';
-		echo '<label class="btn phCheckBoxButton phCheckBoxColor '.$active.'" style="background-color: '.strip_tags($v2->color).'"><input class="'.$d['s']['c']['inputbox.checkbox'].'" type="checkbox" '.$attrO.' name="attribute['.$v->id.']['.$v2->id.']" value="'.$v2->id.'" '.$d['required']['attribute'].' autocomplete="off" data-value-alias="'.htmlspecialchars($v2->alias).'" />';
-		//echo '<span class="'.$d['s']['i']['ok'].'" title="'.htmlspecialchars($v2->title). $suffix .'"></span>';
-		echo PhocacartRenderIcon::icon($d['s']['i']['ok-strong'], 'title="'.htmlspecialchars($v2->title). $suffix .'"');
-		echo '</label> ';
+		echo '<label class="phCheckBoxButton phCheckBoxColor'.$selectedClass.'" style="background-color: '.strip_tags($v2->color).'" title="'.htmlspecialchars($v2->title).$suffix.'"><input type="checkbox" '.$attrO.' name="attribute['.$v->id.']['.$v2->id.']" value="'.$v2->id.'" '.$d['required']['attribute'].' autocomplete="off" data-value-alias="'.htmlspecialchars($v2->alias).'" /></label> ';
 
 	} else if ($v->type == 6 && isset($v2->image_small) && $v2->image_small != '') {// CHECKBOX IMAGE
 
 		$linkI 		= Uri::base(true).'/'.$d['pathitem']['orig_rel'].'/'.$v2->image_small;
-		echo '<label class="'.$d['s']['c']['btn'].' phCheckBoxButton phCheckBoxImage '.$active.'"><input class="'.$d['s']['c']['inputbox.checkbox'].'" type="checkbox" '.$attrO.' name="attribute['.$v->id.']['.$v2->id.']" value="'.$v2->id.'" '.$d['required']['attribute'].'  autocomplete="off" data-value-alias="'.htmlspecialchars($v2->alias).'" />';
-		//echo '<span class="'.$d['s']['i']['ok'].'"></span>';
-		echo PhocacartRenderIcon::icon($d['s']['i']['ok-strong']);
+		echo '<label class="phCheckBoxButton phCheckBoxImage'.$selectedClass.'"><input type="checkbox" '.$attrO.' name="attribute['.$v->id.']['.$v2->id.']" value="'.$v2->id.'" '.$d['required']['attribute'].' autocomplete="off" data-value-alias="'.htmlspecialchars($v2->alias).'" />';
 		echo '<img src="'.strip_tags($linkI).'" title="'.htmlspecialchars($v2->title). $suffix.'" alt="'.htmlspecialchars($v2->title).'" /></label>';
 
 	}
@@ -109,7 +98,7 @@ foreach ($v->options as $k2 => $v2) {
 
 // CHECKBOX COLOR
 if ($v->type == 5 || $v->type == 6) {
-	echo '</div>';// end button group toggle buttons ph-item-input-checkbox-color
+	echo '</div>';// end visual attribute checkboxes
 }
 
 echo '</div>';// end attribute box

@@ -8,6 +8,7 @@
  */
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Price\Price;
 use Joomla\CMS\Layout\FileLayout;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -19,12 +20,12 @@ use Joomla\Registry\Registry;
 /** @var Registry $params */
 $params = $displayData['params'];
 
-$price	= new PhocacartPrice();
+$price	= new Price();
 $app 	= Factory::getApplication();
 
 // Component parameters params
 // Module parameters paramsmodule
-$p = array();
+$p = [];
 $p['tax_calculation']					= $params->get('tax_calculation', 0);
 $p['display_zero_tax']					= $params->get('display_zero_tax', 0);
 $p['stock_checkout']					= $params->get('stock_checkout', 0);
@@ -115,7 +116,7 @@ if (!empty($displayData['fullitems'])) {
         <?php if ($displayData['total'][0]['tax']) { ?>
             <?php foreach($displayData['total'][0]['tax'] as $v3) { ?>
                 <?php $v3['taxcalc'] = (int)$p['tax_calculation']; ?>
-                <?php $displayPriceItems = PhocaCartPrice::displayPriceItems($v3, 'cart'); ?>
+                <?php $displayPriceItems = Price::displayPriceItems($v3, 'cart'); ?>
                 <?php if ($displayPriceItems['tax'] == 1) { ?>
                     <tr>
                         <td colspan="2"><?= $v3['title'] ?></td>
@@ -145,7 +146,7 @@ if (!empty($displayData['fullitems'])) {
                 </tr>
             <?php } else { ?>
                 <?php if ($sC['title'] != '') {$sC['title'] = $sC['title']. ' - ';} ?>
-                <?php $displayPriceItems = PhocaCartPrice::displayPriceItems($sC, 'checkoutshipping'); ?>
+                <?php $displayPriceItems = Price::displayPriceItems($sC, 'checkoutshipping'); ?>
 
                 <?php if (isset($sC['nettoformat']) && $sC['nettoformat'] != '' && isset($sC['nettotxt']) && $sC['nettotxt'] != '' && $displayPriceItems['netto'] == 1) { ?>
                     <tr>
@@ -190,7 +191,7 @@ if (!empty($displayData['fullitems'])) {
                 </tr>
             <?php } else { ?>
                 <?php if ($pC['title'] != '') {$pC['title'] = $pC['title']. ' - ';} ?>
-                <?php $displayPriceItems = PhocaCartPrice::displayPriceItems($pC, 'checkoutpayment'); ?>
+                <?php $displayPriceItems = Price::displayPriceItems($pC, 'checkoutpayment'); ?>
 
                 <?php if (isset($pC['nettoformat']) && $pC['nettoformat'] != '' && isset($pC['nettotxt']) && $pC['nettotxt'] != '' && $displayPriceItems['netto'] == 1) { ?>
                     <tr>

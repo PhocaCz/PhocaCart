@@ -1,0 +1,165 @@
+/* Phoca Cart administration preset: minimal */
+
+/*#item joomla-tab-element#image,
+#item joomla-tab button[aria-controls="image"],*/
+#item joomla-tab-element#attributes,
+#item joomla-tab button[aria-controls="attributes"],
+#item joomla-tab-element#specifications,
+#item joomla-tab button[aria-controls="specifications"],
+#item joomla-tab-element#related,
+#item joomla-tab button[aria-controls="related"],
+#item joomla-tab-element#stock,
+#item joomla-tab button[aria-controls="stock"],
+#item joomla-tab-element#discount,
+#item joomla-tab button[aria-controls="discount"],
+#item joomla-tab-element#download,
+#item joomla-tab button[aria-controls="download"],
+#item joomla-tab-element#size,
+#item joomla-tab button[aria-controls="size"],
+#item joomla-tab-element#reward,
+#item joomla-tab button[aria-controls="reward"],
+#item joomla-tab-element#feed,
+#item joomla-tab button[aria-controls="feed"],
+#item joomla-tab-element#metadata,
+#item joomla-tab button[aria-controls="metadata"],
+#item joomla-tab-element#subscription,
+#item joomla-tab button[aria-controls="subscription"],
+#item joomla-tab-element#booking,
+#item joomla-tab button[aria-controls="booking"],
+#item joomla-tab-element#aidata,
+#item joomla-tab button[aria-controls="aidata"],
+#item joomla-tab-element#attrib-scheme,
+#item joomla-tab button[aria-controls="attrib-schema"]
+{
+	display: none;
+}
+
+#item .ph-par-alias,
+#item .ph-par-title_long,
+#item .ph-par-sku,
+#item .ph-par-upc,
+#item .ph-par-jan,
+#item .ph-par-isbn,
+#item .ph-par-mpn,
+#item .ph-par-serial_number,
+#item .ph-par-registration_key,
+#item .ph-par-external_id,
+#item .ph-par-external_key,
+#item .ph-par-external_link,
+#item .ph-par-external_text,
+#item .ph-par-external_link2,
+#item .ph-par-external_text2,
+#item .ph-par-manufacturer_id,
+#item .ph-par-price_original,
+#item .ph-par-tax_id,
+#item .ph-par-access,
+#item .ph-par-group,
+#item .ph-par-featured,
+#item .ph-par-featured_background_image,
+#item .ph-par-video,
+#item .ph-par-public_download_file,
+#item .ph-par-public_download_text,
+#item .ph-par-public_play_file,
+#item .ph-par-public_play_text,
+#item .ph-par-condition,
+#item .ph-par-type_feed,
+#item .ph-par-type_category_feed,
+#item .ph-par-special_parameter,
+#item .ph-par-special_image,
+#item .ph-par-description,
+#item .ph-par-description_long,
+#item .ph-par-features,
+#item .ph-par-catid,
+#item .ph-par-owner_id,
+#item .ph-par-internal_comment,
+#item .ph-par-redirect_product_id,
+#item .ph-par-redirect_url,
+#item .ph-par-created_by,
+#item .ph-par-modified,
+#item .ph-par-modified_by,
+#item .ph-par-hits,
+#item .ph-par-sales,
+#item .ph-par-gift_types {
+	display: none;
+}
+
+.PhocaCartUserGroup .bookings-item-box,
+.PhocaCartUserGroup .bookingslots-item-box,
+.PhocaCartUserGroup .bulkprices-item-box,
+.PhocaCartUserGroup .contenttypes-item-box,
+.PhocaCartUserGroup .countries-item-box,
+.PhocaCartUserGroup .coupons-item-box,
+.PhocaCartUserGroup .currencies-item-box,
+.PhocaCartUserGroup .discounts-item-box,
+.PhocaCartUserGroup .downloads-item-box,
+.PhocaCartUserGroup .exports-item-box,
+.PhocaCartUserGroup .extensions-item-box,
+.PhocaCartUserGroup .feeds-item-box,
+.PhocaCartUserGroup .fieldgroups-item-box,
+.PhocaCartUserGroup .fields-item-box,
+.PhocaCartUserGroup .formfields-item-box,
+.PhocaCartUserGroup .groups-item-box,
+.PhocaCartUserGroup .hits-item-box,
+.PhocaCartUserGroup .imports-item-box,
+.PhocaCartUserGroup .info-item-box,
+.PhocaCartUserGroup .logs-item-box,
+.PhocaCartUserGroup .manufacturers-item-box,
+.PhocaCartUserGroup .parameters-item-box,
+.PhocaCartUserGroup .parametervalues-item-box,
+.PhocaCartUserGroup .payments-item-box,
+.PhocaCartUserGroup .questions-item-box,
+.PhocaCartUserGroup .regions-item-box,
+.PhocaCartUserGroup .reports-item-box,
+.PhocaCartUserGroup .reviews-item-box,
+.PhocaCartUserGroup .rewards-item-box,
+.PhocaCartUserGroup .sections-item-box,
+.PhocaCartUserGroup .shippings-item-box,
+.PhocaCartUserGroup .specifications-item-box,
+.PhocaCartUserGroup .statistics-item-box,
+.PhocaCartUserGroup .statuses-item-box,
+.PhocaCartUserGroup .stockstatuses-item-box,
+.PhocaCartUserGroup .submititems-item-box,
+.PhocaCartUserGroup .subscriptions-item-box,
+.PhocaCartUserGroup .tags-item-box,
+.PhocaCartUserGroup .taxes-item-box,
+.PhocaCartUserGroup .times-item-box,
+.PhocaCartUserGroup .units-item-box,
+.PhocaCartUserGroup .users-item-box,
+.PhocaCartUserGroup .vendors-item-box,
+.PhocaCartUserGroup .wishlists-item-box,
+.PhocaCartUserGroup .zones-item-box {
+	display: none;
+}
+
+/* Phoca Cart sidebar and Phoca Top Menu entries: keep control panel, products, categories and orders. */
+body.ph-preset-minimal li:has(> a[href*="option=com_phocacart"][href*="view="]) {
+	display: none;
+}
+
+body.ph-preset-minimal li:has(> a[href*="option=com_phocacart"][href*="view=cp"]),
+body.ph-preset-minimal li:has(> a[href*="option=com_phocacart"][href*="view=items"]),
+body.ph-preset-minimal li:has(> a[href*="option=com_phocacart"][href*="view=categories"]),
+body.ph-preset-minimal li:has(> a[href*="option=com_phocacart"][href*="view=orders"]) {
+	display: block;
+}
+
+/* Phoca Cart's Fields and Field Groups menu entries. */
+body.ph-preset-minimal li:has(> a[href*="option=com_fields"][href*="context=com_phocacart.item"]) {
+	display: none;
+}
+
+/* Phoca Top Menu module uses its own #phtopmenu dropdown structure. */
+body.ph-preset-minimal #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view="]) {
+	display: none;
+}
+
+body.ph-preset-minimal #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=cp"]),
+body.ph-preset-minimal #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=items"]),
+body.ph-preset-minimal #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=categories"]),
+body.ph-preset-minimal #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=orders"]) {
+	display: flex;
+}
+
+body.ph-preset-minimal #phtopmenu li:has(> a[href*="option=com_fields"][href*="context=com_phocacart.item"]) {
+	display: none;
+}

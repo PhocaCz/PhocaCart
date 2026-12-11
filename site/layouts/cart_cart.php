@@ -7,6 +7,10 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Image\Image;
+use Phoca\Component\Phocacart\Administrator\Price\Price;
+use Phoca\Component\Phocacart\Administrator\Render\RenderFront;
+use Phoca\Component\Phocacart\Administrator\Route\Route as PhocaRoute;
 use Joomla\CMS\Layout\FileLayout;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -17,12 +21,12 @@ $layoutI	= new FileLayout('image', null, array('component' => 'com_phocacart'));
 $layoutSC	= new FileLayout('subscription_cart', null, array('component' => 'com_phocacart'));
 
 $d 		= $displayData;
-$price	= new PhocacartPrice();
+$price	= new Price();
 $app 	= Factory::getApplication();
 
 // Component parameters params
 // Module parameters paramsmodule
-$p = array();
+$p = [];
 $p['tax_calculation']					= $d['params']->get( 'tax_calculation', 0 );
 $p['display_zero_tax']					= $d['params']->get( 'display_zero_tax', 0 );
 $p['stock_checkout']					= $d['params']->get( 'stock_checkout', 0 );
@@ -121,7 +125,7 @@ if (!empty($d['fullitems'])) {
 	echo '</div>';// end row
 
 	foreach($d['fullitems'][1] as $k => $v) {
-		$link = PhocacartRoute::getItemRoute((int)$v['id'], (int)$v['catid'], $v['alias']);
+		$link = PhocaRoute::getItemRoute((int)$v['id'], (int)$v['catid'], $v['alias']);
 		if ($v['netto']) {
 			$priceItem = (int)$v['quantity'] * $v['netto'];
 		} else {
@@ -137,20 +141,20 @@ if (!empty($d['fullitems'])) {
 			if (isset($v['image']) && $v['image'] != '') {
 
 
-				if (empty($v['attributes'])){ $v['attributes'] = array();}
-				$image = PhocacartImage::getImageDisplay($v['image'], '', $d['pathitem'], '', '', '', 'small', '', $v['attributes'], 2);
+				if (empty($v['attributes'])){ $v['attributes'] = [];}
+				$image = Image::getImageDisplay($v['image'], '', $d['pathitem'], '', '', '', 'small', '', $v['attributes'], 2);
 
 
 				if (isset($image['image']->rel)) {
 					echo '<div class="'.$cI.' ph-small ph-mod-cart-image">';
 
-                    $d2								= array();
+                    $d2								= [];
                     $d2['s']                        = $d['s'];
                     $d2['t']['display_webp_images']	= $p['display_webp_images'];
                     $d2['src']						= Uri::base(true).'/'.$image['image']->rel;
                     $d2['srcset-webp']				= Uri::base(true).'/'.$image['image']->rel_webp;
-                    $d2['alt-value']				= PhocaCartImage::getAltTitle($v['title'], $image['image']->rel);
-                    $d2['class']					= PhocacartRenderFront::completeClass(array($d['s']['c']['img-responsive'], 'ph-img-cart-cart'));
+                    $d2['alt-value']				= Image::getAltTitle($v['title'], $image['image']->rel);
+                    $d2['class']					= RenderFront::completeClass(array($d['s']['c']['img-responsive'], 'ph-img-cart-cart'));
 
                     echo $layoutI->render($d2);
 
@@ -325,7 +329,7 @@ if (!empty($d['fullitems'])) {
 		foreach($d['total'][0]['tax'] as $k3 => $v3) {
 			//if($v3['tax'] !== 0 && ($v3['tax'] != 0 xor (int)$p['display_zero_tax'] == 1) && (int)$p['tax_calculation'] != 0) {
 			$v3['taxcalc']     = (int)$p['tax_calculation'];
-			$displayPriceItems = PhocaCartPrice::displayPriceItems($v3, 'cart');
+			$displayPriceItems = Price::displayPriceItems($v3, 'cart');
 			if ($displayPriceItems['tax'] == 1) {
 				echo '<div class="' . $r . ' ph-cart-cart-row-tax">';
 				echo '<div class="' . $cT . ' ph-small ph-cart-tax-txt">' . $v3['title'] . '</div>';
@@ -363,7 +367,7 @@ if (!empty($d['fullitems'])) {
 			if ($sC['title'] != '') {
 				$sC['title'] = $sC['title']. ' - ';
 			}
-			$displayPriceItems = PhocaCartPrice::displayPriceItems($sC, 'checkoutshipping');
+			$displayPriceItems = Price::displayPriceItems($sC, 'checkoutshipping');
 
 			if (isset($sC['nettoformat']) && $sC['nettoformat'] != '' && isset($sC['nettotxt']) && $sC['nettotxt'] != '') {
 				if ($displayPriceItems['netto'] == 1) {
@@ -418,7 +422,7 @@ if (!empty($d['fullitems'])) {
 				$pC['title'] = $pC['title']. ' - ';
 			}
 
-			$displayPriceItems = PhocaCartPrice::displayPriceItems($pC, 'checkoutpayment');
+			$displayPriceItems = Price::displayPriceItems($pC, 'checkoutpayment');
 
 			if (isset($pC['nettoformat']) && $pC['nettoformat'] != '' && isset($pC['nettotxt']) && $pC['nettotxt'] != '') {
 				if ($displayPriceItems['netto'] == 1) {
@@ -527,7 +531,7 @@ if (!empty($d['fullitems'])) {
 if ($app->getName() != 'administrator') {
 
 
-	$linkCheckout		= Route::_(PhocacartRoute::getCheckoutRoute());
+	$linkCheckout		= Route::_(PhocaRoute::getCheckoutRoute());
 	$linkCheckoutHtml	= '<div class="ph-small ph-right ph-u ph-cart-link-checkout"><a href="'.$linkCheckout.'">'.Text::_('COM_PHOCACART_VIEW_CART_CHECKOUT').'</a></div>';
 
 	if (isset($d['paramsmodule']['display_checkout_link']) && $d['paramsmodule']['display_checkout_link'] == 1) {

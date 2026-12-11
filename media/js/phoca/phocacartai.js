@@ -8,235 +8,253 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU/GPL, see LICENSE.php
  */
 
-
-function phEscapeRegExp(string) {
-    return string.replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1");
+/* Escape literal search text for the local replace-all helper. */
+function phAiEscapeRegExp(string) {
+	return string.replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1");
 }
 
-function phReplaceAll(find, replace, string) {
-    return string.replace(new RegExp(phEscapeRegExp(find), "g"), replace);
+/* Replace literal text globally; this replaces the generic helper previously used by this script. */
+function phAiReplaceAll(find, replace, string) {
+	return string.replace(new RegExp(phAiEscapeRegExp(find), "g"), replace);
 }
 
-function startFullOverlay() {
+/* Show the loading overlay used while generating AI content. */
+function phAiStartOverlay() {
+	var overlay = document.getElementById("phOverlay");
 
-    const phOverlay = jQuery('<div id="phOverlay"><div id="phLoaderFull"> </div></div>');
-    phOverlay.appendTo(document.body);
-    
-    //document.getElementById("phOverlay").style.display = 'block';
-    jQuery("#phOverlay").fadeIn().css("display","block");
+	if (!overlay) {
+		overlay = document.createElement("div");
+		overlay.id = "phOverlay";
+		overlay.innerHTML = '<div id="phLoaderFull"> </div>';
+		document.body.appendChild(overlay);
+	}
+
+	overlay.style.display = "block";
 }
 
-function stopOverlay() {
-	//document.getElementById("phOverlay").style.display = 'none';
-    jQuery("#phOverlay").fadeIn().css("display","none");
+/* Hide the loading overlay used while generating AI content. */
+function phAiStopOverlay() {
+	var overlay = document.getElementById("phOverlay");
+	if (overlay) {
+		overlay.style.display = "none";
+	}
+}
+
+/* Show a localized AI message without inserting API or language text as HTML. */
+function phAiShowMessage(messageElement, message, messageType) {
+	if (!messageElement) {
+		return;
+	}
+
+	var messageBox = document.createElement("div");
+	messageBox.className = messageType === "success" ? "ph-msg-success-box" : "ph-msg-error-box";
+	messageBox.textContent = message;
+	messageElement.replaceChildren(messageBox);
 }
 
 function phAiCreateQuestion() {
+	var phParams = Joomla.getOptions("phParamsPC");
+	var fields = ["description", "description_long", "features", "metadesc"];
+	var aiKeywords = document.getElementById("jform_aidata_ai_keywords");
 
-    const phParams 	= Joomla.getOptions('phParamsPC');
+	if (!aiKeywords) {
+		return;
+	}
 
-    let fields      = ['description', 'description_long', 'features', 'metadesc'];
-    let aiKeywords  = document.getElementById('jform_aidata_ai_keywords');
+	fields.forEach(function (field) {
+		var keyQuestion = "ai_premade_question_" + field;
+		//let keyQuestionSuffix = 'aiPremadeQuestionSuffix' + pHapitalizeFirstLetter(field);
 
-    fields.forEach((field) => {
-        
-        let keyQuestion = 'ai_premade_question_' + field; 
-        //let keyQuestionSuffix = 'aiPremadeQuestionSuffix' + pHapitalizeFirstLetter(field); 
+		var question = "";
+		//let questionSuffix = '';
 
-        let question = '';
-        //let questionSuffix = '';
+		if (phParams[keyQuestion]) {
+			question = phParams[keyQuestion];
+		}
 
-        if (phParams[keyQuestion]) {
-            question            = phParams[keyQuestion];
-        }
+		/*if (phParams[keyQuestionSuffix]){
+			questionSuffix = phParams[keyQuestionSuffix];
+		}*/
 
-        /*if (phParams[keyQuestionSuffix]){
-            questionSuffix      = phParams[keyQuestionSuffix];
-        }*/
+		if (question && aiKeywords.value.trim() !== "") {
+			question = question + ": " + aiKeywords.value.trim();
+		}
 
+		/*if (question && questionSuffix && questionSuffix.trim() !== '') {
+			question = question + '. ' + questionSuffix + '.';
+		} else */ if (question) {
+			question = question + ".";
+		}
 
-        if (question && aiKeywords.value.trim() !== '') {
-            question = question + ': ' + aiKeywords.value.trim();
-        }
+		var questionInput = document.getElementById("ai_question_" + field);
+		if (questionInput) {
+			questionInput.value = question;
+		}
+	});
 
-        /*if (question && questionSuffix && questionSuffix.trim() !== '') {
-            question = question + '. ' + questionSuffix + '.';
-        } else */ if (question) {
-            question = question + '.';
-        }
+	/*let question = phParams['aiPremadeQuestionDescription'];
+	let questionSuffix = phParams['aiPremadeQuestionSuffixDescription'];
 
-        document.getElementById('ai_question_' + field).value = question;
+	let aiKeywords = document.getElementById('jform_aidata_ai_keywords');
 
+	if (aiKeywords.value.trim() !== '') {
+		question = question + ': ' + aiKeywords.value.trim();
+	}
 
-    });
+	if (questionSuffix.trim() !== '') {
+		question = question + '. ' + questionSuffix + '.';
+	} else {
+		question = question + '.';
+	}
 
-
-
-    /*let question    = phParams['aiPremadeQuestionDescription'];
-    let questionSuffix    = phParams['aiPremadeQuestionSuffixDescription'];
-
-    let aiKeywords =  document.getElementById ('jform_aidata_ai_keywords');
-
-
-    if (aiKeywords.value.trim() !== '') {
-       question = question + ': ' + aiKeywords.value.trim();
-    }
-
-    if (questionSuffix.trim() !== '') {
-        question = question + '. ' + questionSuffix + '.';
-     } else {
-        question = question + '.';
-     }
-
-     document.getElementById('ai_question_description').value = question;*/
-
+	document.getElementById('ai_question_description').value = question;*/
 }
 
-function phAiGenerateAnswer(typeId) {
+async function phAiGenerateAnswer(typeId) {
+	var questionId = "ai_question_" + typeId;
+	var targetId = "ai_content_" + typeId;
+	var messageId = "ai_message_" + typeId;
+	var apiUrl = "index.php?option=com_phocacart&task=item.ai";
+	var questionInput = document.getElementById(questionId);
+	var targetInput = document.getElementById(targetId);
+	var messageElement = document.getElementById(messageId);
 
-    
+	if (!questionInput || !targetInput || !messageElement) {
+		return false;
+	}
 
-    const paramName = 'ai_parameters_' + typeId;
-    const questionId = 'ai_question_' + typeId;
-    const targetId = 'ai_content_' + typeId;
-    const messageId = 'ai_message_' + typeId;
+	var prompt = questionInput.value;
+	var bodyParams = new URLSearchParams();
+	bodyParams.append("typeId", typeId);
+	bodyParams.append("prompt", prompt);
 
-    const phParams 	    = Joomla.getOptions('phParamsPC');
-    const phLang 	    = Joomla.getOptions('phLangPC');
-    const apiKey        = phParams['aiApiKey'];
-    const model         = phParams['aiModel'];
-    const parameters    = phParams[paramName];
-    const apiUrl        = 'https://api.openai.com/v1/completions';
+	var csrfToken = Joomla.getOptions("csrf.token");
+	if (csrfToken) {
+		bodyParams.append(csrfToken, "1");
+	}
 
-    const prompt = document.getElementById(questionId).value;
+	phAiStartOverlay();
 
-    // Default params if not set
-    let dataParams = {max_tokens: 100, temperature: 0.5};
+	try {
+		// Make request through administrator controller so the API key stays on the server
+		var response = await fetch(apiUrl, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+			},
+			body: bodyParams.toString()
+		});
+		var responseData = await response.json();
 
-    if (typeof parameters !== 'undefined' && parameters != '') {
-        dataParams = JSON.parse(parameters);
-    } 
+		if (typeof responseData.error !== "undefined") {
+			if (responseData.error.message) {
+				phAiShowMessage(messageElement, responseData.error.message, "error");
+			} else {
+				console.log(responseData.error);
+			}
+			return false;
+		}
 
-    const data = {
-        prompt: prompt,
-        model: model
-    };
-
-    Object.assign(data, data, dataParams);
-
-    if (apiKey == '') {
-        document.getElementById(messageId).innerHTML = '<div class="ph-msg-error-box">' + phLang['COM_PHOCACART_ERROR_YOU_DID_NOT_PROVIDE_API_KEY'] + '</div>';
-        return false;
-    }
-    startFullOverlay();
-
-    // Make request to OpenAI API
-    fetch(apiUrl, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${apiKey}`
-        },
-        body: JSON.stringify(data)
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (typeof data.error !== 'undefined') {
-            if (typeof data.error.message !== 'undefined' && data.error.message != '') {
-                document.getElementById(messageId).innerHTML = '<div class="ph-msg-error-box">' + data.error.message + '</div>';
-            } else {
-                console.log(data.error);
-            }
-            
-        }
-
-        if (typeof data.choices[0].text !== 'undefined' && data.choices[0].text != '') {
-            let answer = data.choices[0].text;
-            answer = answer.trim();
-            document.getElementById(targetId).value = answer;
-        }
-        stopOverlay();
-            
-    })
-    .catch(error => {
-        console.log(error);
-        //document.getElementById(messageId).innerHTML = '<div class="ph-msg-error-box">' + error + '</div>';
-        stopOverlay();
-    });
-    
-    
-
+		if (responseData.choices && responseData.choices.length > 0 && responseData.choices[0].message && responseData.choices[0].message.content) {
+			targetInput.value = responseData.choices[0].message.content.trim();
+		}
+	} catch (error) {
+		console.log(error);
+		//document.getElementById(messageId).innerHTML = '<div class="ph-msg-error-box">' + error + '</div>';
+		return false;
+	} finally {
+		phAiStopOverlay();
+	}
 }
 
 function phAiPasteAnswer(typeId) {
+	var phLang = Joomla.getOptions("phLangPC");
+	var messageElement = document.getElementById("ai_message_" + typeId);
+	var sourceInput = document.getElementById("ai_content_" + typeId);
+	var targetId = "jform_" + typeId;
 
-    const phLang 	    = Joomla.getOptions('phLangPC');
+	if (!sourceInput || !messageElement) {
+		return;
+	}
 
-    const messageId = 'ai_message_' + typeId;
-    const sourceId = 'ai_content_' + typeId;
-    const targetId = 'jform_' + typeId;
-    let sourceContent = document.getElementById(sourceId).value;
+	var sourceContent = phAiReplaceAll("\n", "<br>", sourceInput.value);
 
-    sourceContent = phReplaceAll("\n", '<br>', sourceContent);
+	// Is input field editor form field?
+	var editorInstance = Joomla.editors && Joomla.editors.instances
+		? Joomla.editors.instances[targetId]
+		: null;
+	var inputFieldEditor = editorInstance ? 1 : 0;
+	var targetInput = document.getElementById(targetId);
+	var currentContent = "";
 
-    // Is input field editor form field?
-    let inputFieldEditor = 0;
-    if (typeof Joomla.editors.instances[targetId] !== 'undefined') {
-        inputFieldEditor = 1;
-    }
+	if (inputFieldEditor === 1) {
+		currentContent = editorInstance.getValue();
+	} else if (targetInput) {
+		currentContent = targetInput.value;
+	} else {
+		return;
+	}
 
-    let currentContent = '';
-    if (inputFieldEditor == 1) {
-        currentContent = Joomla.editors.instances[targetId].getValue();
-    } else {
-        currentContent = document.getElementById(targetId).value;
-    }
-    
-
-    if (currentContent != '' || currentContent == '<p></p>') {
-        if (confirm(phLang['COM_PHOCACART_DESTINATION_FIELD_NOT_EMPTY_PRESS_OK_TO_OVERWRITE_CONTENTS_IN_DESTINATION_FIELD']) == true) {
-
-            if (inputFieldEditor == 1) {
-                Joomla.editors.instances[targetId].setValue(sourceContent);
-            } else {
-                document.getElementById(targetId).value = sourceContent;
-            }
-            document.getElementById(messageId).innerHTML = '<div class="ph-msg-success-box">' + phLang['COM_PHOCACART_SUCCESS_CONTENT_INSERTED'] + '</div>';
-          } 
-    } else {
-        if (inputFieldEditor == 1) {
-            Joomla.editors.instances[targetId].setValue(sourceContent);
-        } else {
-            document.getElementById(targetId).value = sourceContent;
-        }
-        document.getElementById(messageId).innerHTML = '<div class="ph-msg-success-box">' + phLang['COM_PHOCACART_SUCCESS_CONTENT_INSERTED'] + '</div>';
-    }
+	if (currentContent !== "" || currentContent === "<p></p>") {
+		if (confirm(phLang.COM_PHOCACART_DESTINATION_FIELD_NOT_EMPTY_PRESS_OK_TO_OVERWRITE_CONTENTS_IN_DESTINATION_FIELD) === true) {
+			if (inputFieldEditor === 1) {
+				editorInstance.setValue(sourceContent);
+			} else {
+				targetInput.value = sourceContent;
+			}
+			phAiShowMessage(messageElement, phLang.COM_PHOCACART_SUCCESS_CONTENT_INSERTED, "success");
+		}
+	} else {
+		if (inputFieldEditor === 1) {
+			editorInstance.setValue(sourceContent);
+		} else {
+			targetInput.value = sourceContent;
+		}
+		phAiShowMessage(messageElement, phLang.COM_PHOCACART_SUCCESS_CONTENT_INSERTED, "success");
+	}
 }
 
-document.addEventListener('DOMContentLoaded', function () {
-    
-    // Build the question from Ai Keywords parameter at start
-    phAiCreateQuestion();
+/* Initialize the AI form controls; this replaces the former j Query-ready setup block. */
+function phAiInitialize() {
+	// Build the question from Ai Keywords parameter at start
+	phAiCreateQuestion();
 
-    // Change it when typing
-    let aiKeywords =  document.getElementById ('jform_aidata_ai_keywords');
-    aiKeywords.addEventListener("keyup", phAiCreateQuestion, false);
+	// Change it when typing
+	var aiKeywords = document.getElementById("jform_aidata_ai_keywords");
+	if (aiKeywords) {
+		aiKeywords.addEventListener("input", phAiCreateQuestion);
+	}
 
-    let aiQuestionBox = document.getElementById ('phAiQuestionBox');
+	var aiQuestionBox = document.getElementById("phAiQuestionBox");
+	if (!aiQuestionBox) {
+		return;
+	}
 
-    // Add listeners to all buttons - generate action
-    let aiQuestionBoxBtnsGenerate = aiQuestionBox.querySelectorAll('.phBtnGenerate');
-    aiQuestionBoxBtnsGenerate.forEach(btn => {
-        btn.addEventListener('click', event => {
-            phAiGenerateAnswer(event.target.dataset.typeid);
-        });
-     });
+	// Add listeners to all buttons - generate action
+	var generateButtons = aiQuestionBox.querySelectorAll(".phBtnGenerate");
+	generateButtons.forEach(function (button) {
+		button.addEventListener("click", function (event) {
+			var generateButton = event.target.closest(".phBtnGenerate");
+			if (generateButton) {
+				phAiGenerateAnswer(generateButton.getAttribute('data-typeid'));
+			}
+		});
+	});
 
-     // Add listeners to all buttons - paste action
-     let aiQuestionBoxBtnsPaste = aiQuestionBox.querySelectorAll('.phBtnPaste');
-     aiQuestionBoxBtnsPaste.forEach(btn => {
-        btn.addEventListener('click', event => {
-            phAiPasteAnswer( event.target.dataset.typeid);
-        });
-     });
-}, false);
+	// Add listeners to all buttons - paste action
+	var pasteButtons = aiQuestionBox.querySelectorAll(".phBtnPaste");
+	pasteButtons.forEach(function (button) {
+		button.addEventListener("click", function (event) {
+			var pasteButton = event.target.closest(".phBtnPaste");
+			if (pasteButton) {
+				phAiPasteAnswer(pasteButton.getAttribute('data-typeid'));
+			}
+		});
+	});
+}
+
+if (document.readyState === "loading") {
+	document.addEventListener("DOMContentLoaded", phAiInitialize, { once: true });
+} else {
+	phAiInitialize();
+}

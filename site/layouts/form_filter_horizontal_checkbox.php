@@ -10,6 +10,10 @@ defined('_JEXEC') or die();
 
 $d 				= $displayData;
 $dParamAttr		= str_replace(array('[',']'), '', $d['param']);
+$forceCategory = isset($d['forcecategory']['idalias']) ? htmlspecialchars((string)$d['forcecategory']['idalias'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : '';
+$filterParam = htmlspecialchars((string)$d['param'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$filterFormType = htmlspecialchars((string)$d['formtype'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$filterUniqueValue = htmlspecialchars((string)$d['uniquevalue'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
 $output = '';
 foreach ($d['items'] as $k => $v) {
@@ -25,13 +29,6 @@ foreach ($d['items'] as $k => $v) {
     }
 
 
-    $jsSet = '';
-    if (isset($d['forcecategory']['idalias']) && $d['forcecategory']['idalias']  != '') {
-        // Category View - force the category parameter if set in parameters
-        $jsSet .= 'phChangeFilter(\'c\', \''.$d['forcecategory']['idalias'].'\', 1, \'text\', 0, 1, 1);';
-    }
-    $jsSet .= 'phChangeFilter(\''.$d['param'].'\', \''. $value.'\', this, \''.$d['formtype'].'\',\''.$d['uniquevalue'].'\', 0, 1);';
-
     $count = '';
     if (isset($v->count_products) && isset($d['params']['display_count']) && $d['params']['display_count'] == 1 ) {
         $count = ' <span class="ph-filter-count">'.(int)$v->count_products.'</span>';
@@ -39,7 +36,7 @@ foreach ($d['items'] as $k => $v) {
 
 
     $output .= '<li>';
-    $output .= '<label class="'.$d['s']['c']['dropdown-item'].' ph-checkbox-container"><input class="'.$d['s']['c']['inputbox.checkbox'].'" type="checkbox" name="tag" value="'.$value.'" '.$checked.' onchange="'.$jsSet.'" />'.$v->title.$count.'<span class="ph-checkbox-checkmark"></span></label>';
+    $output .= '<label class="'.$d['s']['c']['dropdown-item'].' ph-checkbox-container"><input class="'.$d['s']['c']['inputbox.checkbox'].' ph-js-filter-checkbox" type="checkbox" name="tag" value="'.$value.'" '.$checked.' data-param="'.$filterParam.'" data-value="'.$value.'" data-form-type="'.$filterFormType.'" data-unique-value="'.$filterUniqueValue.'" data-force-category="'.$forceCategory.'" />'.$v->title.$count.'<span class="ph-checkbox-checkmark"></span></label>';
     $output .= '</li>';
 
 }

@@ -1,0 +1,144 @@
+.phoca-lightbox {
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 4rem;
+  background: rgba(0, 0, 0, 0.92);
+  color: #fff;
+  overscroll-behavior: contain;
+  touch-action: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 0s linear 240ms;
+}
+
+.phoca-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 240ms ease, visibility 0s;
+}
+
+.phoca-lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+.phoca-lightbox__stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 8rem);
+  overflow: hidden;
+}
+
+.phoca-lightbox__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  will-change: transform;
+}
+
+.phoca-lightbox__counter {
+  position: absolute;
+  z-index: 1;
+  top: 1.8rem;
+  right: 4.5rem;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.phoca-lightbox__caption {
+  padding-top: 0.75rem;
+  color: #fff;
+  text-align: center;
+}
+
+.phoca-lightbox__close,
+.phoca-lightbox__previous,
+.phoca-lightbox__next {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: rgba(0, 0, 0, 0.55);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 1.25rem 1.25rem;
+  color: #fff;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.phoca-lightbox__close {
+  top: 1rem;
+  right: 1rem;
+  background-size: 1.45rem 1.45rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 6 6 18M6 6l12 12' fill='none' stroke='%23fff' stroke-linecap='round' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.phoca-lightbox__previous {
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background-size: 3rem 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m15 18-6-6 6-6' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.phoca-lightbox__next {
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background-size: 3rem 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m9 18 6-6-6-6' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.phoca-lightbox__close:hover,
+.phoca-lightbox__previous:hover,
+.phoca-lightbox__next:hover,
+.phoca-lightbox__close:focus-visible,
+.phoca-lightbox__previous:focus-visible,
+.phoca-lightbox__next:focus-visible {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .phoca-lightbox {
+    padding: 3.5rem 0.5rem;
+  }
+
+  .phoca-lightbox__stage {
+    height: calc(100vh - 8rem);
+  }
+
+  .phoca-lightbox__previous,
+  .phoca-lightbox__next {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phoca-lightbox,
+  .phoca-lightbox.is-open {
+    transition: none;
+  }
+}

@@ -7,6 +7,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 $d = $displayData;
@@ -19,7 +20,7 @@ $d = $displayData;
 	<input type="hidden" name="return" value="<?php echo $d['return']; ?>" />
 	<div class="ph-pull-right">
 		<div class="ph-category-item-public-download">
-		<button type="submit" class="<?php echo $d['s']['c']['btn.btn-primary'] ?> ph-btn"><?php echo PhocacartRenderIcon::icon($d['s']['i']['download'], '', ' ') ?><?php
+		<button type="submit" class="<?php echo $d['s']['c']['btn.btn-primary'] ?> ph-btn"><?php echo RenderIcon::icon($d['s']['i']['download'], '', ' ') ?><?php
 		if ($d['title'] != '') {
 			echo $d['title'];
 		} else {

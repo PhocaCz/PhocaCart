@@ -6,10 +6,11 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 
-use Phoca\PhocaCart\Constants\EmailDocumentType;
+use Phoca\Component\Phocacart\Administrator\Constants\EmailDocumentType;
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Language\Language as PhocaLanguage;
 /** @var array $displayData */
 /** @var Joomla\Registry\Registry $params */
 /** @var EmailDocumentType $documentType */
@@ -37,7 +38,7 @@ if (!empty($displayData['total']) && $documentType != EmailDocumentType::Deliver
             continue;
 		}
 
-        echo PhocacartLanguage::renderTitle($total->title, $total->title_lang, [0 => [$total->title_lang_suffix, ' '], 1 => [$total->title_lang_suffix2, ' ']]) . ': ';
+        echo PhocaLanguage::renderTitle($total->title, $total->title_lang, [0 => [$total->title_lang_suffix, ' '], 1 => [$total->title_lang_suffix2, ' ']]) . ': ';
 
         if ($total->type == 'netto') {
             echo $displayData['price']->getPriceFormat($recalcNetto ? $netto : $total->amount);

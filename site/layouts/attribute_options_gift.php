@@ -10,6 +10,9 @@
 use Joomla\CMS\HTML\HTMLHelper;
 
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Attribute\Attribute;
+use Phoca\Component\Phocacart\Administrator\Price\Price;
+use Phoca\Component\Phocacart\Administrator\Render\RenderJs;
 use Joomla\CMS\Layout\FileLayout;
 use Joomla\Registry\Registry;
 use Joomla\CMS\Language\Text;
@@ -23,9 +26,9 @@ $v               = $d['attribute'];
 $attributeIdName = 'V' . $d['typeview'] . 'P' . (int)$d['product_id'] . 'A' . (int)$v->id;
 $productIdName   = 'V' . $d['typeview'] . 'P' . (int)$d['product_id'];
 $iconType        = $d['s']['i']['icon-type'];
-$price           = new PhocacartPrice();
+$price           = new Price();
 
-$attr   = array();
+$attr   = [];
 $attr[] = 'id="phItemAttribute' . $attributeIdName . '"';// ID
 $attr[] = 'class="ph-checkbox-attribute ph-item-input-set-attributes phj' . $d['typeview'] . ' phjProductAttribute ' . $d['required']['class'] . '"';// CLASS
 $attr[] = 'data-product-id="' . $d['product_id'] . '"';// Product ID
@@ -52,7 +55,7 @@ $defaultTitle 			= '';
 $defaultDescription 	= '';
 $defaultClassName 		= '';
 $defaultDate 			= '';
-$giftTypes				= array();
+$giftTypes				= [];
 $giftSenderNameActive 	= 0;
 $giftSenderMessageActive = 0;
 $giftRecipientNameActive = 0;
@@ -89,7 +92,7 @@ foreach ($v->options as $k2 => $v2) {
 
 
 	// Extends required part for some specific parameters
-	$req = PhocacartRenderJs::renderRequiredParts((int)$v->id, (int)$v2->required );
+	$req = RenderJs::renderRequiredParts((int)$v->id, (int)$v2->required );
 	$d['required'] = $req;
 
 
@@ -114,7 +117,7 @@ foreach ($v->options as $k2 => $v2) {
         $suffix = '';// hide always
     }
 
-    $maxLength = ' maxlength="' . PhocacartAttribute::getAttributeLength($v->type, $v2->type) . '"';
+    $maxLength = ' maxlength="' . Attribute::getAttributeLength($v->type, $v2->type) . '"';
 
 
 
@@ -251,7 +254,7 @@ foreach ($v->options as $k2 => $v2) {
 }
 
 
-$d2 = array();
+$d2 = [];
 $d2['gift_class_name'] = $defaultClassName;
 $d2['gift_image'] = $defaultImage;
 $d2['gift_title'] = $defaultTitle;

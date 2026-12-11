@@ -8,6 +8,8 @@
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Booking\Booking;
+use Phoca\Component\Phocacart\Administrator\Booking\BookingEmail;
 use Joomla\CMS\Language\Text;
 
 /** @var array $displayData */
@@ -17,9 +19,9 @@ $booking   = $displayData['booking'];
 $product   = $displayData['product'];
 $eventType = $displayData['eventType'];
 
-$statusClass = \PhocacartBookingEmail::getBookingStatusStyle((int)($booking->status ?? 0));
+$statusClass = BookingEmail::getBookingStatusStyle((int)($booking->status ?? 0));
 $statusStyle = $styles[$statusClass] ?? ($styles['status-pending'] ?? '');
-$statusText  = Text::_(\PhocacartBooking::getStatus((int)($booking->status ?? 0)));
+$statusText  = Text::_(Booking::getStatus((int)($booking->status ?? 0)));
 
 ?>
 <div style="<?= $styles['card'] ?>">
@@ -28,7 +30,7 @@ $statusText  = Text::_(\PhocacartBooking::getStatus((int)($booking->status ?? 0)
             <tr>
                 <td style="width: 60%; vertical-align: top;">
                     <div style="<?= $styles['label'] ?>"><?= Text::_('COM_PHOCACART_PRODUCT') ?></div>
-                    <div style="<?= $styles['value'] ?>"><?= htmlspecialchars($product->title) ?></div>
+                    <div style="<?= $styles['value'] ?>"><?= htmlspecialchars((string)$product->title) ?></div>
                 </td>
                 <td style="width: 40%; vertical-align: top; text-align: right;">
                     <div style="<?= $styles['label'] ?>"><?= Text::_('COM_PHOCACART_STATUS') ?></div>

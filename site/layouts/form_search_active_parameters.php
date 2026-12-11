@@ -7,13 +7,16 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Price\Price;
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
+use Phoca\Component\Phocacart\Administrator\Route\Route as PhocaRoute;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
 $d 				    = $displayData;
 $filterItems        = 0;
-$clearFilterLink    = Route::_(PhocacartRoute::getItemsRoute());
+$clearFilterLink    = Route::_(PhocaRoute::getItemsRoute());
 
-$price  = new PhocacartPrice();
+$price  = new Price();
 $price->setPrefix('');
 $price->setSuffix('');
 
@@ -31,12 +34,12 @@ if (!empty($d['f'])) {
                 $title = Text::_('COM_PHOCACART_PRICE') . ': ' . $priceFrom . ' - ' . $priceTo;
                 $title = trim($title);
 
-                $onclick = ' onclick="event.preventDefault(); phClearField(\'#phPriceFromTopricefrom\'); phClearField(\'#phPriceFromTopriceto\'); phChangeFilter(\'price_from\', \'\', 0, \'text\',1, 1, 2); phChangeFilter(\'price_to\', \'\', 0, \'text\',1, 0, 2);"';
+                $priceRemovalData = ' data-param="price_from" data-param2="price_to" data-clear-target="phPriceFromTopricefrom" data-clear-target2="phPriceFromTopriceto"';
 
                 echo '<span class="' . $d['s']['c']['label.label-info'] . ' ph-label-close">';
 
-                echo '<a class="btn ph-label-close-title" href="#"'.$onclick.'>' . $title .'</a>';
-                echo '<a class="btn ph-label-close-icon" href="#"'.$onclick.'>' . PhocacartRenderIcon::icon($d['s']['i']['remove-circle'] . ' ph-label-close-remove', '', '', '') .'</a>';
+                echo '<a class="btn ph-label-close-title ph-js-filter-remove-price" href="#"' . $priceRemovalData . '>' . $title .'</a>';
+                echo '<a class="btn ph-label-close-icon ph-js-filter-remove-price" href="#"' . $priceRemovalData . '>' . RenderIcon::icon($d['s']['i']['remove-circle'] . ' ph-label-close-remove', '', '', '') .'</a>';
 
                 echo '</span>';
 
@@ -83,11 +86,13 @@ if (!empty($d['f'])) {
                             $alias = $v2['alias_value'];
                         }
 
-                        $onclick = ' onclick="event.preventDefault(); phChangeFilter(\'' . $v2['parameteralias'] . '\', \'' . $alias . '\', this, \'checked\',0, 0, 2);"';
+                        $filterParam = htmlspecialchars((string)$v2['parameteralias'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                        $filterValue = htmlspecialchars((string)$alias, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                        $filterRemovalData = ' data-param="' . $filterParam . '" data-value="' . $filterValue . '"';
 
                         echo '<span class="' . $d['s']['c']['label.label-info'] . ' ph-label-close">';
-                        echo '<a class="btn ph-label-close-title" href="#"'.$onclick.'>' . $title .'</a>';
-                        echo '<a class="btn ph-label-close-icon" href="#"'.$onclick.'>' . PhocacartRenderIcon::icon($d['s']['i']['remove-circle'] . ' ph-label-close-remove', '', '', '') .'</a>';
+                        echo '<a class="btn ph-label-close-title ph-js-filter-remove-param" href="#"' . $filterRemovalData . '>' . $title .'</a>';
+                        echo '<a class="btn ph-label-close-icon ph-js-filter-remove-param" href="#"' . $filterRemovalData . '>' . RenderIcon::icon($d['s']['i']['remove-circle'] . ' ph-label-close-remove', '', '', '') .'</a>';
                         echo '</span>';
 
                         $filterItems = 1;
@@ -100,11 +105,9 @@ if (!empty($d['f'])) {
 
 if ($filterItems == 1) {
 
-    $onclick = ' onclick="startFullOverlay(1)"';
-
     echo '<span class="' . $d['s']['c']['label.label-danger'] . ' ph-label-close">';
-    echo '<a class="btn ph-label-close-title" href="' . Route::_($clearFilterLink) . '"'.$onclick.'>' . Text::_('COM_PHOCACART_CLEAR_ALL').'</a>';
-    echo '<a class="btn ph-label-close-icon" href="' . Route::_($clearFilterLink) . '"'.$onclick.'>' . PhocacartRenderIcon::icon($d['s']['i']['remove-circle'] . ' ph-label-close-remove', '', '', '').'</a>';
+    echo '<a class="btn ph-label-close-title ph-js-filter-clear-all" href="' . Route::_($clearFilterLink) . '">' . Text::_('COM_PHOCACART_CLEAR_ALL').'</a>';
+    echo '<a class="btn ph-label-close-icon ph-js-filter-clear-all" href="' . Route::_($clearFilterLink) . '">' . RenderIcon::icon($d['s']['i']['remove-circle'] . ' ph-label-close-remove', '', '', '').'</a>';
     echo '</span>';
 
 }

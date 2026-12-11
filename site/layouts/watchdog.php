@@ -8,23 +8,26 @@
  */
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
+use Phoca\Component\Phocacart\Administrator\Render\RenderStyle;
+use Phoca\Component\Phocacart\Administrator\Utils\Utils;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
-use Phoca\PhocaCart\Tools\WatchDog;
+use Phoca\Component\Phocacart\Administrator\Tools\WatchDog;
 
 /** @var array $displayData */
 /** @var object $product */
 
 extract($displayData);
 
-$params = PhocacartUtils::getComponentParameters();
+$params = Utils::getComponentParameters();
 
 if ($params->get('watchdog_enable', 0)) {
     if (WatchDog::has($product->id)) {
 ?>
-      <div class="ph-watchdog-info <?php echo PhocacartRenderStyle::class('alert-info'); ?>">
+      <div class="ph-watchdog-info <?php echo RenderStyle::class('alert-info'); ?>">
           <?php echo Text::_('COM_PHOCACART_WATCHDOG_IS_SET'); ?>
       </div>
 <?php
@@ -34,11 +37,11 @@ if ($params->get('watchdog_enable', 0)) {
 ?>
       <div class="ph-watchdog">
         <a href="<?php echo $link ?>">
-           <?php echo PhocacartRenderIcon::icon(PhocacartRenderStyle::icon('watchdog')); ?>
+           <?php echo RenderIcon::icon(RenderStyle::icon('watchdog')); ?>
            <?php echo Text::_('COM_PHOCACART_SET_WATCHDOG'); ?>
         </a>
       </div>
-      <div class="ph-watchdog-info <?php echo PhocacartRenderStyle::class('alert-info'); ?>">
+      <div class="ph-watchdog-info <?php echo RenderStyle::class('alert-info'); ?>">
           <?php echo Text::_('COM_PHOCACART_WATCHDOG_SET_DESC'); ?>
       </div>
 <?php

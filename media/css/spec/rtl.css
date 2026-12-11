@@ -220,25 +220,8 @@ ul.ph-filter-module-category-tree {
 	text-align: right;
 }
 
-.phSelectBoxButton.on:after {
-  left: auto;
-  right: -3px;
-}
-
-
-.phSelectBoxImage.on:after {
- 	left: auto;
-  	right: 40%;
-}
-
 .ph-item-image-full-left-box {
 	text-align: right;
-}
-
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxImage.active span.glyphicon,
-#phItemAttributesBox .btn.phCheckBoxButton.phCheckBoxImage.active span.fa {
-	left: auto;
-	right: 40%;
 }
 
 .ph-cart-link-checkout {

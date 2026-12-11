@@ -8,7 +8,7 @@
 
 defined('_JEXEC') or die();
 
-use Phoca\PhocaCart\Mail\MailHelper;
+use Phoca\Component\Phocacart\Administrator\Mail\MailHelper;
 
 /** @var array $displayData */
 /** @var Joomla\Registry\Registry $params */

@@ -2,11 +2,11 @@
 <config>
   <inlinehelp button="show"/>
 
-  <fields addfieldpath="/administrator/components/com_phocacart/models/fields">
+  <fields addfieldprefix="Phoca\Component\Phocacart\Administrator\Field">
     <fieldset name="display" label="COM_PHOCACART_CONFIG_HEAD_DISPLAY_LABEL" addfieldprefix="Joomla\Component\Content\Administrator\Field">
 
 
-      <field name="phocahead1" type="phocahead" default="COM_PHOCACART_CATEGORIES_VIEW_LABEL" label="" description=""/>
+      <field name="phocahead1" type="PhocaHead" default="COM_PHOCACART_CATEGORIES_VIEW_LABEL" label="" description=""/>
 
 
       <field name="columns_cats" type="list" class="form-select" default="3" label="COM_PHOCACART_FIELD_COLUMNS_CATEGORIES_VIEW_LABEL" description="COM_PHOCACART_FIELD_COLUMNS_CATEGORIES_VIEW_DESC">
@@ -78,7 +78,7 @@
 
 
       <!--
-      <field name="phocahead2" type="phocahead" default="COM_PHOCACART_CATEGORY_VIEW_LABEL" label="" description=""/>
+      <field name="phocahead2" type="PhocaHead" default="COM_PHOCACART_CATEGORY_VIEW_LABEL" label="" description=""/>
 
 
       <field name="category_addtocart" type="list" default="1" label="COM_PHOCACART_FIELD_ADD_TO_CART_CATEGORY_VIEW_LABEL" description="COM_PHOCACART_FIELD_ADD_TO_CART_CATEGORY_VIEW_DESC">
@@ -90,7 +90,7 @@
       </field>
 
 
-      <field name="phocahead3" type="phocahead" default="COM_PHOCACART_ITEMS_VIEW_LABEL" label="" description=""/>
+      <field name="phocahead3" type="PhocaHead" default="COM_PHOCACART_ITEMS_VIEW_LABEL" label="" description=""/>
 
 
       <field name="items_addtocart" type="list" default="1" label="COM_PHOCACART_FIELD_ADD_TO_CART_ITEMS_VIEW_LABEL" description="COM_PHOCACART_FIELD_ADD_TO_CART_ITEMS_VIEW_DESC">
@@ -103,7 +103,7 @@
       -->
 
 
-      <field name="phocahead4" type="phocahead" default="COM_PHOCACART_CATEGORY_AND_ITEMS_VIEW_LABEL" label="" description=""/>
+      <field name="phocahead4" type="PhocaHead" default="COM_PHOCACART_CATEGORY_AND_ITEMS_VIEW_LABEL" label="" description=""/>
 
 
       <field name="columns_cat" type="list" class="form-select" default="3" label="COM_PHOCACART_FIELD_COLUMNS_CATEGORY_ITEMS_VIEW_LABEL" description="COM_PHOCACART_FIELD_COLUMNS_CATEGORY_ITEMS_VIEW_DESC">
@@ -358,7 +358,7 @@
 
 
 
-      <field name="phocahead41" type="phocahead" default="COM_PHOCACART_FILTER_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead41" type="PhocaHead" default="COM_PHOCACART_FILTER_OPTIONS_LABEL" label="" description=""/>
 
       <field name="join_tag_label_filter" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_JOIN_TAG_LABEL_FILTER_LABEL"
              description="COM_PHOCACART_FIELD_JOIN_TAG_LABEL_FILTER_DESC">
@@ -396,7 +396,7 @@
         <option value="1">COM_PHOCACART_FIELD_ALL</option>
       </field>
 
-      <field name="phocahead5" type="phocahead" default="COM_PHOCACART_ITEM_VIEW_LABEL" label="" description=""/>
+      <field name="phocahead5" type="PhocaHead" default="COM_PHOCACART_ITEM_VIEW_LABEL" label="" description=""/>
 
 
       <field name="item_addtocart" type="list" default="1" label="COM_PHOCACART_FIELD_ADD_TO_CART_ITEM_VIEW_LABEL" description="COM_PHOCACART_FIELD_ADD_TO_CART_ITEM_VIEW_DESC">
@@ -493,7 +493,7 @@
       </field>
 
 
-      <field name="phocahead6" type="phocahead" default="COM_PHOCACART_CHECKOUT_VIEW_LABEL" label="" description=""/>
+      <field name="phocahead6" type="PhocaHead" default="COM_PHOCACART_CHECKOUT_VIEW_LABEL" label="" description=""/>
 
       <field name="checkout_desc" type="modal_article" select="true" new="true" edit="true" clear="true" class="form-control" label="COM_PHOCACART_FIELD_CHECKOUT_DESCRIPTION_LABEL"
              description="COM_PHOCACART_FIELD_CHECKOUT_DESCRIPTION_DESC" addfieldpath="/administrator/components/com_content/models/fields"/>
@@ -601,7 +601,7 @@
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
-      <field name="phocahead30" type="phocahead" default="COM_PHOCACART_USER_ACCOUNT_VIEW_LABEL" label="" description=""/>
+      <field name="phocahead30" type="PhocaHead" default="COM_PHOCACART_USER_ACCOUNT_VIEW_LABEL" label="" description=""/>
 
       <field name="display_reward_points_total_info" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_DISPLAY_REWARD_POINTS_INFO_USER_ACCOUNT_VIEW_LABEL"
              description="COM_PHOCACART_FIELD_DISPLAY_REWARD_POINTS_INFO_USER_ACCOUNT_VIEW_DESC">
@@ -609,7 +609,7 @@
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
-      <field name="phocahead31" type="phocahead" default="COM_PHOCACART_USER_ORDERS_VIEW_LABEL" label="" description=""/>
+      <field name="phocahead31" type="PhocaHead" default="COM_PHOCACART_USER_ORDERS_VIEW_LABEL" label="" description=""/>
 
       <field name="display_reward_points_user_orders" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_DISPLAY_REWARD_POINTS_INFO_USER_ORDERS_VIEW_LABEL"
              description="COM_PHOCACART_FIELD_DISPLAY_REWARD_POINTS_INFO_USER_ORDERS_VIEW_DESC">
@@ -622,13 +622,13 @@
         <option value="popup">COM_PHOCACART_FIELD_DETAILS_STYLE_POPUP</option>
         <option value="blank">COM_PHOCACART_FIELD_DETAILS_STYLE_BLANK</option>
       </field>
-      <field name="phocahead39" type="phocahead" default="COM_PHOCACART_INFO_VIEW_LABEL" label="" description=""/>
+      <field name="phocahead39" type="PhocaHead" default="COM_PHOCACART_INFO_VIEW_LABEL" label="" description=""/>
 
       <field name="info_view_description" type="modal_article" select="true" new="true" edit="true" clear="true" class="form-control" label="COM_PHOCACART_FIELD_INFO_VIEW_DESCRIPTION_LABEL"
              description="COM_PHOCACART_FIELD_INFO_VIEW_DESCRIPTION_DESC" addfieldpath="/administrator/components/com_content/models/fields"/>
 
 
-      <field name="phocahead7" type="phocahead" default="COM_PHOCACART_GENERAL_DISPLAY_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead7" type="PhocaHead" default="COM_PHOCACART_GENERAL_DISPLAY_OPTIONS_LABEL" label="" description=""/>
 
       <field name="main_description" type="modal_article" select="true" new="true" edit="true" clear="true" class="form-control" label="COM_PHOCACART_FIELD_MAIN_DESCRIPTION_LABEL"
              description="COM_PHOCACART_FIELD_MAIN_DESCRIPTION_DESC" addfieldpath="/administrator/components/com_content/models/fields"/>
@@ -771,8 +771,7 @@
 
       <field name="image_popup_method" type="list" class="btn-group btn-group-yesno" default="1" label="COM_PHOCACART_FIELD_IMAGE_POPUP_METHOD_LABEL" description="COM_PHOCACART_FIELD_IMAGE_POPUP_METHOD_DESC">
         <option value="0">COM_PHOCACART_NONE</option>
-        <option value="1">COM_PHOCACART_PRETTYPHOTO</option>
-        <option value="2">COM_PHOCACART_MAGNIFIC</option>
+        <option value="1">COM_PHOCACART_LIGHTBOX</option>
       </field>
 
       <field name="video_width" default="" size="20" type="text" label="COM_PHOCACART_FIELD_VIDEO_WIDTH_LABEL" description="COM_PHOCACART_FIELD_VIDEO_WIDTH_DESC"/>
@@ -876,7 +875,7 @@
 
       <field name="tag_separator" default=" " size="10" type="text"  filter="safehtml" label="COM_PHOCACART_FIELD_TAG_SEPARATOR_LABEL" description="COM_PHOCACART_FIELD_TAG_SEPARATOR_DESC"/>
 
-      <field name="phocahead8" type="phocahead" default="COM_PHOCACART_AJAX_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead8" type="PhocaHead" default="COM_PHOCACART_AJAX_OPTIONS_LABEL" label="" description=""/>
 
 
       <field name="add_cart_method" type="list" default="2" label="COM_PHOCACART_FIELD_ADD_TO_CART_METHOD_LABEL" description="COM_PHOCACART_FIELD_ADD_TO_CART_METHOD_DESC">
@@ -898,7 +897,7 @@
       </field>
 
 
-      <field name="phocahead35" type="phocahead" default="COM_PHOCACART_CONFIG_THEME_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead35" type="PhocaHead" default="COM_PHOCACART_CONFIG_THEME_OPTIONS_LABEL" label="" description=""/>
 
       <field name="theme" type="list" class="btn-group btn-group-yesno" default="bs5" label="COM_PHOCACART_FIELD_THEME_LABEL" description="COM_PHOCACART_FIELD_THEME_DESC">
         <!--<option value="bs3">Bootstrap 3</option>
@@ -942,14 +941,14 @@
           <option value="0">COM_PHOCACART_NO</option>
       </field>-->
 
-      <field name="load_chosen" type="list" default="0" label="COM_PHOCACART_FIELD_LOAD_CHOSEN_LABEL" description="COM_PHOCACART_FIELD_LOAD_CHOSEN_DESC">
+      <!--<field name="load_chosen" type="list" default="0" label="COM_PHOCACART_FIELD_LOAD_CHOSEN_LABEL" description="COM_PHOCACART_FIELD_LOAD_CHOSEN_DESC">
         <option value="1">COM_PHOCACART_YES_EXCLUDING_BOOTSTRAP_JS</option>
         <option value="2">COM_PHOCACART_YES_INCLUDING_BOOTSTRAP_JS</option>
         <option value="0">COM_PHOCACART_NO</option>
-      </field>
+      </field>-->
 
 
-      <field name="_schemaorg_heading" type="phocahead" default="COM_PHOCACART_CONFIG_SCHEMAORG_OPTIONS_LABEL"/>
+      <field name="_schemaorg_heading" type="PhocaHead" default="COM_PHOCACART_CONFIG_SCHEMAORG_OPTIONS_LABEL"/>
 
       <field name="schema_product" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="COM_PHOCACART_FIELD_SCHEMA_PRODUCT_LABEL" description="COM_PHOCACART_FIELD_SCHEMA_PRODUCT_DESC">
         <option value="0">COM_PHOCACART_NO</option>
@@ -961,7 +960,7 @@
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
-      <field name="_watchdog_heading" type="phocahead" default="COM_PHOCACART_CONFIG_WATCHDOG_OPTIONS_LABEL"/>
+      <field name="_watchdog_heading" type="PhocaHead" default="COM_PHOCACART_CONFIG_WATCHDOG_OPTIONS_LABEL"/>
 
       <field name="watchdog_enable" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_WATCHDOG_ENABLE_LABEL" description="COM_PHOCACART_FIELD_WATCHDOG_ENABLE_DESC">
         <option value="0">COM_PHOCACART_NO</option>
@@ -1133,7 +1132,7 @@
       </field>
 
 
-      <field name="phocahead9" type="phocahead" default="COM_PHOCACART_CONFIG_STOCK_LABEL" label="" description=""/>
+      <field name="phocahead9" type="PhocaHead" default="COM_PHOCACART_CONFIG_STOCK_LABEL" label="" description=""/>
 
 
       <field name="stock_checking" default="0" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PHOCACART_FIELD_STOCK_CHECKING_LABEL" description="COM_PHOCACART_FIELD_STOCK_CHECKING_DESC">
@@ -1171,7 +1170,7 @@
       </field>
 
 
-      <field name="phocahead10" type="phocahead" default="COM_PHOCACART_CONFIG_CHECKOUT_LABEL" label="" description=""/>
+      <field name="phocahead10" type="PhocaHead" default="COM_PHOCACART_CONFIG_CHECKOUT_LABEL" label="" description=""/>
 
 
       <field name="min_order_amount" default="0" size="4" type="text" label="COM_PHOCACART_FIELD_MINIMUM_ORDER_AMOUNT_LABEL" description="COM_PHOCACART_FIELD_MINIMUM_ORDER_AMOUNT_DESC"/>
@@ -1211,12 +1210,12 @@
         <option value="3">COM_PHOCACART_YES_OVERALL_NO_PAYMENT_METHOD_FOUND_DESPITE_CHECKING_RULES</option>
       </field>
 
-      <field name="change_remove_shipping_method" default="1" type="list" label="COM_PHOCACART_FIELD_REMOVE_SHIPPING_METHOD_CHANGE_LABEL" description="COM_PHOCACART_FIELD_REMOVE_SHIPPING_METHOD_CHANGE_DESC">
+      <field name="change_remove_shipping_method" default="0" type="list" label="COM_PHOCACART_FIELD_REMOVE_SHIPPING_METHOD_CHANGE_LABEL" description="COM_PHOCACART_FIELD_REMOVE_SHIPPING_METHOD_CHANGE_DESC">
         <option value="0">COM_PHOCACART_NO</option>
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
-      <field name="change_remove_payment_method" default="1" type="list" label="COM_PHOCACART_FIELD_REMOVE_PAYMENT_METHOD_CHANGE_LABEL" description="COM_PHOCACART_FIELD_REMOVE_PAYMENT_METHOD_CHANGE_DESC">
+      <field name="change_remove_payment_method" default="0" type="list" label="COM_PHOCACART_FIELD_REMOVE_PAYMENT_METHOD_CHANGE_LABEL" description="COM_PHOCACART_FIELD_REMOVE_PAYMENT_METHOD_CHANGE_DESC">
         <option value="0">COM_PHOCACART_NO</option>
         <option value="1">COM_PHOCACART_YES</option>
       </field>
@@ -1226,7 +1225,7 @@
       </field>
 
 
-      <field name="phocahead11" type="phocahead" default="COM_PHOCACART_CONFIG_UNITS" label="" description=""/>
+      <field name="phocahead11" type="PhocaHead" default="COM_PHOCACART_CONFIG_UNITS" label="" description=""/>
 
 
       <field name="unit_size" default="mm" type="list" label="COM_PHOCACART_FIELD_SIZE_UNIT_LABEL" description="COM_PHOCACART_FIELD_SIZE_UNIT_DESC">
@@ -1254,7 +1253,7 @@
       </field>
 
 
-      <field name="phocahead20" type="phocahead" default="COM_PHOCACART_CONFIG_GENERAL_CALCULATION_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead20" type="PhocaHead" default="COM_PHOCACART_CONFIG_GENERAL_CALCULATION_OPTIONS_LABEL" label="" description=""/>
 
       <field name="max_wishlist_items" default="20" size="4" type="text" label="COM_PHOCACART_FIELD_MAX_COUNT_WISH_LIST_ITEMS_LABEL" description="COM_PHOCACART_FIELD_MAX_COUNT_WISH_LIST_ITEMS_DESC"/>
 
@@ -1273,7 +1272,7 @@
         <option value="2">COM_PHOCACART_FIXED_SUBTOTAL</option>
       </field>
 
-      <field name="phocahead21" type="phocahead" default="COM_PHOCACART_CONFIG_PRODUCT_DISCOUNT_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead21" type="PhocaHead" default="COM_PHOCACART_CONFIG_PRODUCT_DISCOUNT_OPTIONS_LABEL" label="" description=""/>
 
       <field name="discount_product_variations_quantity" default="1" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PHOCACART_FIELD_QUANTITY_RULE_PRODUCT_VARIATIONS_LABEL"
              description="COM_PHOCACART_FIELD_QUANTITY_RULE_PRODUCT_VARIATIONS_DESC">
@@ -1281,9 +1280,9 @@
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
-      <!--<field name="phocahead22" type="phocahead" default="COM_PHOCACART_CONFIG_CART_DISCOUNT_OPTIONS_LABEL" label="" description=""/>
+      <!--<field name="phocahead22" type="PhocaHead" default="COM_PHOCACART_CONFIG_CART_DISCOUNT_OPTIONS_LABEL" label="" description=""/>
 
-      <field name="phocahead23" type="phocahead" default="COM_PHOCACART_CONFIG_COUPON_OPTIONS_LABEL" label="" description=""/>-->
+      <field name="phocahead23" type="PhocaHead" default="COM_PHOCACART_CONFIG_COUPON_OPTIONS_LABEL" label="" description=""/>-->
 
     </fieldset>
 
@@ -1336,7 +1335,7 @@
       </field>
 
 
-      <field name="phocahead15" type="phocahead" default="COM_PHOCACART_CATALOG_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead15" type="PhocaHead" default="COM_PHOCACART_CATALOG_OPTIONS_LABEL" label="" description=""/>
 
 
       <field name="display_price" default="1" type="list" label="COM_PHOCACART_FIELD_DISPLAY_PRICE_LABEL" description="COM_PHOCACART_FIELD_DISPLAY_PRICE_DESC">
@@ -1367,7 +1366,7 @@
       <field name="display_attributes_access_levels" type="accesslevel" label="COM_PHOCACART_FIELD_DISPLAY_ATTRIBUTES_ACCESS_LEVELS_LABEL" description="COM_PHOCACART_FIELD_DISPLAY_ATTRIBUTES_ACCESS_LEVELS_DESC" class="form-control" multiple="true" size="1" showon="display_attributes:2" />
 
 
-      <field name="phocahead12" type="phocahead" default="COM_PHOCACART_CONFIG_DOWNLOAD_LABEL" label="" description=""/>
+      <field name="phocahead12" type="PhocaHead" default="COM_PHOCACART_CONFIG_DOWNLOAD_LABEL" label="" description=""/>
 
       <field name="download_days" default="0" size="4" type="text" label="COM_PHOCACART_FIELD_DOWNLOAD_EXPIRATION_DATE_DAYS_LABEL" description="COM_PHOCACART_FIELD_DOWNLOAD_EXPIRATION_DATE_DAYS_DESC"/>
 
@@ -1381,7 +1380,7 @@
       </field>
 
 
-      <field name="phocahead29" type="phocaheadexpert" default="COM_PHOCACART_DOWNLOAD_EXPERTS_ONLY_LABEL" label="" description=""/>
+      <field name="phocahead29" type="PhocaHeadExpert" default="COM_PHOCACART_DOWNLOAD_EXPERTS_ONLY_LABEL" label="" description=""/>
 
 
       <field name="absolute_path" default="" size="40" type="text" label="COM_PHOCACART_FIELD_ABSOLUTE_PATH_LABEL" description="COM_PHOCACART_FIELD_ABSOLUTE_PATH_DESC"/>
@@ -1391,6 +1390,35 @@
 
     <fieldset name="main" label="COM_PHOCACART_CONFIG_HEAD_MAIN_LABEL">
 
+      <field name="phocahead_administration_presets" type="PhocaHead" default="COM_PHOCACART_HEAD_ADMINISTRATION_PRESETS_LABEL" label="" description=""/>
+
+      <field name="admin_preset" type="list" default="complete" class="form-select" label="COM_PHOCACART_FIELD_ADMIN_PRESET_LABEL" description="COM_PHOCACART_FIELD_ADMIN_PRESET_DESC">
+        <option value="complete">COM_PHOCACART_ADMIN_PRESET_COMPLETE</option>
+        <option value="extended">COM_PHOCACART_ADMIN_PRESET_EXTENDED</option>
+        <option value="standard">COM_PHOCACART_ADMIN_PRESET_STANDARD</option>
+        <option value="minimal">COM_PHOCACART_ADMIN_PRESET_MINIMAL</option>
+      </field>
+
+      <field name="admin_preset_group_8" type="list" default="complete" class="form-select" label="COM_PHOCACART_FIELD_ADMIN_PRESET_SUPER_USER_LABEL" description="COM_PHOCACART_FIELD_ADMIN_PRESET_GROUP_DESC">
+        <option value="complete">COM_PHOCACART_ADMIN_PRESET_COMPLETE</option>
+        <option value="extended">COM_PHOCACART_ADMIN_PRESET_EXTENDED</option>
+        <option value="standard">COM_PHOCACART_ADMIN_PRESET_STANDARD</option>
+        <option value="minimal">COM_PHOCACART_ADMIN_PRESET_MINIMAL</option>
+      </field>
+
+      <field name="admin_preset_group_7" type="list" default="complete" class="form-select" label="COM_PHOCACART_FIELD_ADMIN_PRESET_ADMINISTRATOR_LABEL" description="COM_PHOCACART_FIELD_ADMIN_PRESET_GROUP_DESC">
+        <option value="complete">COM_PHOCACART_ADMIN_PRESET_COMPLETE</option>
+        <option value="extended">COM_PHOCACART_ADMIN_PRESET_EXTENDED</option>
+        <option value="standard">COM_PHOCACART_ADMIN_PRESET_STANDARD</option>
+        <option value="minimal">COM_PHOCACART_ADMIN_PRESET_MINIMAL</option>
+      </field>
+
+      <field name="admin_preset_group_6" type="list" default="complete" class="form-select" label="COM_PHOCACART_FIELD_ADMIN_PRESET_MANAGER_LABEL" description="COM_PHOCACART_FIELD_ADMIN_PRESET_GROUP_DESC">
+        <option value="complete">COM_PHOCACART_ADMIN_PRESET_COMPLETE</option>
+        <option value="extended">COM_PHOCACART_ADMIN_PRESET_EXTENDED</option>
+        <option value="standard">COM_PHOCACART_ADMIN_PRESET_STANDARD</option>
+        <option value="minimal">COM_PHOCACART_ADMIN_PRESET_MINIMAL</option>
+      </field>
 
       <field name="enable_logging" default="0" type="list" label="COM_PHOCACART_FIELD_ENABLE_LOGGING_LABEL" description="COM_PHOCACART_FIELD_ENABLE_LOGGING_DESC" class="form-select">
         <option value="0">COM_PHOCACART_NO</option>
@@ -1399,7 +1427,7 @@
       </field>
 
 
-      <field name="phocahead13" type="phocahead" default="COM_PHOCACART_IMAGES_AND_THUMBNAILS_LABEL" label="" description=""/>
+      <field name="phocahead13" type="PhocaHead" default="COM_PHOCACART_IMAGES_AND_THUMBNAILS_LABEL" label="" description=""/>
 
 
       <field name="thumbnail_quality" default="100" size="4" type="text" label="COM_PHOCACART_FIELD_THUMBNAIL_QUALITY_LABEL" description="COM_PHOCACART_FIELD_THUMBNAIL_QUALITY_DESC"/>
@@ -1449,7 +1477,7 @@
       </field>
 
 
-      <field name="phocahead36" type="phocahead" default="COM_PHOCACART_HEAD_COPY_PASTE_IMAGES_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead36" type="PhocaHead" default="COM_PHOCACART_HEAD_COPY_PASTE_IMAGES_OPTIONS_LABEL" label="" description=""/>
 
       <field name="copypaste_enable" default="0" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PHOCACART_FIELD_ENABLE_COPY_PASTE_IMAGES_LABEL" description="COM_PHOCACART_FIELD_ENABLE_COPY_PASTE_IMAGES_DESC">
         <option value="0">COM_PHOCACART_NO</option>
@@ -1473,7 +1501,7 @@
 
       <field name="copypaste_folder" default="" size="4" type="text" label="COM_PHOCACART_FIELD_COPY_PASTE_IMAGE_SPECIFIC_FOLDER_LABEL" description="COM_PHOCACART_FIELD_COPY_PASTE_IMAGE_SPECIFIC_FOLDER_DESC"/>
 
-      <field name="phocahead14" type="phocahead" default="COM_PHOCACART_GENERAL_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead14" type="PhocaHead" default="COM_PHOCACART_GENERAL_OPTIONS_LABEL" label="" description=""/>
 
       <field name="additional_hits" default="" type="list" label="COM_PHOCACART_FIELD_ADDITIONAL_HITS_LABEL" description="COM_PHOCACART_FIELD_ADDITIONAL_HITS_DESC" layout="joomla.form.field.list-fancy-select"  multiple="true">
         <option value="1">COM_PHOCACART_PRODUCT_VIEW</option>
@@ -1505,7 +1533,7 @@
 
 
 
-      <field name="phocahead34" type="phocahead" default="COM_PHOCACART_SEARCH_AND_FILTER_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead34" type="PhocaHead" default="COM_PHOCACART_SEARCH_AND_FILTER_OPTIONS_LABEL" label="" description=""/>
 
       <field name="search_matching_option" type="list" default="any" label="COM_PHOCACART_FIELD_SEARCH_MATCHING_OPTION_LABEL"
              description="COM_PHOCACART_FIELD_SEARCH_MATCHING_OPTION_DESC">
@@ -1535,7 +1563,7 @@
       </field>
 
 
-      <field name="phocahead24" type="phocaheadexpert" default="COM_PHOCACART_ADVANCED_OPTIONS_EXPERTS_ONLY_LABEL" label="" description=""/>
+      <field name="phocahead24" type="PhocaHeadExpert" default="COM_PHOCACART_ADVANCED_OPTIONS_EXPERTS_ONLY_LABEL" label="" description=""/>
 
       <field name="admin_columns_products" default="sku=E, image, title, published, categories, price=E, price_original=E, stock=E, access_level, language, association, hits, id" type="textarea" label="COM_PHOCACART_FIELD_COLUMNS_PRODUCT_LIST_ADMINISTRATION_LABEL" description="COM_PHOCACART_FIELD_COLUMNS_PRODUCT_LIST_ADMINISTRATION_DESC"/>
 
@@ -1661,7 +1689,7 @@
       </field>
 
 
-      <field name="phocahead18" type="phocahead" default="COM_PHOCACART_IMPORT_EXPORT_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead18" type="PhocaHead" default="COM_PHOCACART_IMPORT_EXPORT_OPTIONS_LABEL" label="" description=""/>
 
 
       <field name="import_export_type" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_IMPORT_EXPORT_TYPE_LABEL" description="COM_PHOCACART_FIELD_IMPORT_EXPORT_TYPE_DESC">
@@ -1716,7 +1744,7 @@
           <option value="1">COM_PHOCACART_YES</option>
       </field>-->
 
-      <field name="phocahead19" type="phocaheadexpert" default="COM_PHOCACART_IMPORT_EXPORT_ADVANCED_OPTIONS_EXPERTS_ONLY_LABEL" label="" description=""/>
+      <field name="phocahead19" type="PhocaHeadExpert" default="COM_PHOCACART_IMPORT_EXPORT_ADVANCED_OPTIONS_EXPERTS_ONLY_LABEL" label="" description=""/>
 
       <field name="import_export_pagination" type="text" default="20" label="COM_PHOCACART_FIELD_EXPORT_PAGINATION_LABEL" description="COM_PHOCACART_FIELD_EXPORT_PAGINATION_DESC"/>
 
@@ -1738,7 +1766,7 @@
       </field>
 
 
-      <field name="phocahead25" type="phocahead" default="COM_PHOCACART_STATISTICS_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead25" type="PhocaHead" default="COM_PHOCACART_STATISTICS_OPTIONS_LABEL" label="" description=""/>
 
       <field name="statistics_order_status" type="PhocacartOrderstatus" default="-1" label="COM_PHOCACART_FIELD_STATISTICS_ORDER_STATUS_LABEL" description="COM_PHOCACART_FIELD_STATISTICS_ORDER_STATUS_DESC"
              layout="joomla.form.field.list-fancy-select"  multiple="true"/>
@@ -1753,7 +1781,7 @@
       </field>
 
 
-      <field name="phocahead27" type="phocahead" default="COM_PHOCACART_REPORT_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead27" type="PhocaHead" default="COM_PHOCACART_REPORT_OPTIONS_LABEL" label="" description=""/>
 
       <field name="report_header" type="modal_article" select="true" new="true" edit="true" clear="true" class="form-control" label="COM_PHOCACART_FIELD_REPORT_HEADER_LABEL"
              description="COM_PHOCACART_FIELD_REPORT_HEADER_DESC" addfieldpath="/administrator/components/com_content/models/fields"/>
@@ -1776,14 +1804,14 @@
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
-      <field name="phocahead40" type="phocahead" default="COM_PHOCACART_GIFT_VOUCHER_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead40" type="PhocaHead" default="COM_PHOCACART_GIFT_VOUCHER_OPTIONS_LABEL" label="" description=""/>
 
       <field name="gift_code_length" type="text" default="8" label="COM_PHOCACART_FIELD_GIFT_CODE_LENGTH_LABEL" description="COM_PHOCACART_FIELD_GIFT_CODE_LENGTH_DESC"/>
       <field name="gift_code_characters" type="text" default="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" label="COM_PHOCACART_FIELD_GIFT_CODE_CHARACTERS_LABEL" description="COM_PHOCACART_FIELD_GIFT_CODE_CHARACTERS_DESC"/>
       <field name="gift_sender_message_length" type="text" default="500" label="COM_PHOCACART_FIELD_GIFT_SENDER_MESSAGE_LENGTH_LABEL" description="COM_PHOCACART_FIELD_GIFT_SENDER_MESSAGE_LENGTH_DESC"/>
 
 
-      <field name="phocahead38" type="phocahead" default="COM_PHOCACART_PRINTED_CATALOG_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead38" type="PhocaHead" default="COM_PHOCACART_PRINTED_CATALOG_OPTIONS_LABEL" label="" description=""/>
 
       <field name="printed_catalog_enable" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_ENABLE_CREATING_PRINTED_CATALOG_LABEL"
              description="COM_PHOCACART_FIELD_ENABLE_CREATING_PRINTED_CATALOG_DESC">
@@ -1809,7 +1837,7 @@
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
-      <field name="phocahead32" type="phocahead" default="COM_PHOCACART_ADMINISTRATION_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead32" type="PhocaHead" default="COM_PHOCACART_ADMINISTRATION_OPTIONS_LABEL" label="" description=""/>
 
 
 
@@ -1828,7 +1856,7 @@
         <option value="2">COM_PHOCACART_YES_FIND_REDIRECT_PRODUCT_EDIT</option>
       </field>
 
-      <field name="phocahead33" type="phocahead" default="COM_PHOCACART_MULTILINGUAL_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead33" type="PhocaHead" default="COM_PHOCACART_MULTILINGUAL_OPTIONS_LABEL" label="" description=""/>
 
       <field name="order_language" type="list" class="btn-group btn-group-yesno" default="1" label="COM_PHOCACART_FIELD_ORDER_LANGUAGE_LABEL"
              description="COM_PHOCACART_FIELD_ORDER_LANGUAGE_DESC">
@@ -1855,13 +1883,13 @@
     </fieldset>
 
 
-    <fieldset name="store" label="COM_PHOCACART_CONFIG_HEAD_STORE_LABEL" addruleprefix="Phoca\Component\PhocaCart\Administrator\Rule">
+    <fieldset name="store" label="COM_PHOCACART_CONFIG_HEAD_STORE_LABEL" addruleprefix="Phoca\Component\Phocacart\Administrator\Rule">
 
 
       <field name="store_title" type="text" default="" label="COM_PHOCACART_FIELD_STORE_TITLE_LABEL" description="COM_PHOCACART_FIELD_STORE_TITLE_DESC" filter="string"/>
 
       <!--<field name="store_logo" type="media" default="" directoryimg="1" label="COM_PHOCACART_FIELD_STORE_LOGO_LABEL" description="COM_PHOCACART_FIELD_STORE_LOGO_DESC" /> -->
-      <field name="store_logo" type="media" default="" directoryimg="1" validate="medianospace" addruleprefix="Phocacart\Component\Phocacart\Administrator\Rule" message="COM_PHOCACART_ERROR_STORE_LOGO_NO_SPACES" label="COM_PHOCACART_FIELD_STORE_LOGO_LABEL" description="COM_PHOCACART_FIELD_STORE_LOGO_DESC"/>
+      <field name="store_logo" type="media" default="" directoryimg="1" validate="Medianospace" addruleprefix="Phoca\Component\Phocacart\Administrator\Rule" message="COM_PHOCACART_ERROR_STORE_LOGO_NO_SPACES" label="COM_PHOCACART_FIELD_STORE_LOGO_LABEL" description="COM_PHOCACART_FIELD_STORE_LOGO_DESC"/>
 
 
       <field name="store_info" type="modal_article" select="true" new="true" edit="true" clear="true" class="form-control" label="COM_PHOCACART_FIELD_STORE_INFORMATION_LABEL"
@@ -1876,7 +1904,7 @@
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
-      <field name="phocahead26" type="phocahead" default="COM_PHOCACART_PRIVACY_TERMS_AND_CONDITIONS_SETTINGS_LABEL" label="" description=""/>
+      <field name="phocahead26" type="PhocaHead" default="COM_PHOCACART_PRIVACY_TERMS_AND_CONDITIONS_SETTINGS_LABEL" label="" description=""/>
 
 
       <field name="display_checkout_toc_checkbox" type="list" default="2" label="COM_PHOCACART_FIELD_DISPLAY_CHECKOUT_TERMS_AND_CONDITIONS_CHECKBOX_LABEL"
@@ -1944,7 +1972,7 @@
              addfieldpath="/administrator/components/com_content/models/fields"/>
 
 
-      <field name="phocahead28" type="phocahead" default="COM_PHOCACART_OPENING_TIMES_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead28" type="PhocaHead" default="COM_PHOCACART_OPENING_TIMES_OPTIONS_LABEL" label="" description=""/>
 
       <field name="checking_opening_times" type="list" class="btn-group btn-group-yesno" default="0" label="COM_PHOCACART_FIELD_CHECKING_OPENING_TIMES_LABEL"
              description="COM_PHOCACART_FIELD_CHECKING_OPENING_TIMES_DESC">
@@ -1959,7 +1987,21 @@
 
     </fieldset>
 
-    <fieldset name="checkout" label="COM_PHOCACART_CONFIG_HEAD_CHECKOUT_LABEL" addruleprefix="Phoca\Component\PhocaCart\Administrator\Rule">
+    <fieldset name="checkout" label="COM_PHOCACART_CONFIG_HEAD_CHECKOUT_LABEL" addruleprefix="Phoca\Component\Phocacart\Administrator\Rule">
+
+      <field name="checkout_layout_mode" type="list" default="0" label="COM_PHOCACART_FIELD_CHECKOUT_LAYOUT_MODE_LABEL" description="COM_PHOCACART_FIELD_CHECKOUT_LAYOUT_MODE_DESC">
+        <option value="0">COM_PHOCACART_OPTION_CLASSIC_CHECKOUT</option>
+        <option value="1">COM_PHOCACART_OPTION_ONE_PAGE_CHECKOUT</option>
+      </field>
+      <field name="opc_ajax_login" type="radio" layout="joomla.form.field.radio.switcher" default="0" showon="checkout_layout_mode:1" label="COM_PHOCACART_FIELD_OPC_AJAX_LOGIN_LABEL" description="COM_PHOCACART_FIELD_OPC_AJAX_LOGIN_DESC">
+        <option value="0">COM_PHOCACART_NO</option>
+        <option value="1">COM_PHOCACART_YES</option>
+      </field>
+      <field name="opc_show_cart_sticky" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="COM_PHOCACART_FIELD_OPC_SHOW_CART_STICKY_LABEL" description="COM_PHOCACART_FIELD_OPC_SHOW_CART_STICKY_DESC">
+        <option value="0">COM_PHOCACART_NO</option>
+        <option value="1">COM_PHOCACART_YES</option>
+      </field>
+      <field name="opc_cart_sticky_top" type="number" min="0" default="24" filter="integer" showon="checkout_layout_mode:1[AND]opc_show_cart_sticky:1" label="COM_PHOCACART_FIELD_OPC_CART_STICKY_TOP_LABEL" description="COM_PHOCACART_FIELD_OPC_CART_STICKY_TOP_DESC" />
 
       <field name="checkout_edit_address_desc" type="modal_article" select="true" new="true" edit="true" clear="true" class="form-control" label="COM_PHOCACART_FIELD_CHECKOUT_EDIT_ADDRESS_DESCRIPTION_LABEL"
              description="COM_PHOCACART_FIELD_CHECKOUT_EDIT_ADDRESS_DESCRIPTION_DESC" addfieldpath="/administrator/components/com_content/models/fields"/>
@@ -2136,7 +2178,7 @@
       <field name="pos_shipping_force" type="PhocaCartShippingMethod" typemethod="2" label="COM_PHOCACART_FIELD_FORCE_SHIPPING_METHOD_POS_LABEL" description="COM_PHOCACART_FIELD_FORCE_SHIPPING_METHOD_POS_DESC"
              class="form-control" size="1"/>
 
-      <field name="pos_payment_force" type="PhocaCartPayMentMethod" typemethod="2" label="COM_PHOCACART_FIELD_FORCE_PAYMENT_METHOD_POS_LABEL" description="COM_PHOCACART_FIELD_FORCE_PAYMENT_METHOD_POS_DESC"
+      <field name="pos_payment_force" type="PhocaCartPaymentMethod" typemethod="2" label="COM_PHOCACART_FIELD_FORCE_PAYMENT_METHOD_POS_LABEL" description="COM_PHOCACART_FIELD_FORCE_PAYMENT_METHOD_POS_DESC"
              class="form-control" size="1"/>
 
       <field name="pos_display_apply_benefits" type="list" default="0" label="COM_PHOCACART_FIELD_DISPLAY_APPLY_BENEFITS_BUTTON_POS_LABEL" description="COM_PHOCACART_FIELD_DISPLAY_APPLY_BENEFITS_BUTTON_POS_DESC"
@@ -2174,7 +2216,7 @@
       </field>
 
 
-      <field name="phocahead22" type="phocahead" default="COM_PHOCACART_POS_RECEIPT_SETTINGS_LABEL" label="" description=""/>
+      <field name="phocahead22" type="PhocaHead" default="COM_PHOCACART_POS_RECEIPT_SETTINGS_LABEL" label="" description=""/>
 
 
       <field name="store_logo_pos" type="media" default="" directoryimg="1" label="COM_PHOCACART_FIELD_STORE_LOGO_POS_LABEL" description="COM_PHOCACART_FIELD_STORE_LOGO_POS_DESC"/>
@@ -2196,7 +2238,7 @@
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
-      <field name="phocahead23" type="phocahead" default="COM_PHOCACART_POS_LAYOUT_SETTINGS_LABEL" label="" description=""/>
+      <field name="phocahead23" type="PhocaHead" default="COM_PHOCACART_POS_LAYOUT_SETTINGS_LABEL" label="" description=""/>
 
       <field name="columns_pos" type="list" default="6" label="COM_PHOCACART_FIELD_COLUMNS_POS_VIEW_LABEL" description="COM_PHOCACART_FIELD_COLUMNS_POS_VIEW_DESC">
         <option value="1">1</option>
@@ -2256,7 +2298,7 @@
              description="COM_PHOCACART_FIELD_POS_LAYOUT_MAIN_CART_MAX_HEIGHT_DESC"/>
 
 
-      <field name="phocahead24" type="phocaheadexpert" default="COM_PHOCACART_POS_PRINT_SETTINGS_LABEL" label="" description=""/>
+      <field name="phocahead24" type="PhocaHeadExpert" default="COM_PHOCACART_POS_PRINT_SETTINGS_LABEL" label="" description=""/>
 
 
       <field name="pos_server_print" class="btn-group" type="list" default="0" label="COM_PHOCACART_FIELD_POS_SERVER_PRINT_FIELDS_LABEL" description="COM_PHOCACART_FIELD_POS_SERVER_PRINT_FIELDS_DESC">
@@ -2295,7 +2337,7 @@
 
     <fieldset name="form" label="COM_PHOCACART_CONFIG_HEAD_FORM_LABEL">
 
-      <field name="phocahead16" type="phocahead" default="COM_PHOCACART_ASK_QUESTION_FEEDBACK_REPORT_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead16" type="PhocaHead" default="COM_PHOCACART_ASK_QUESTION_FEEDBACK_REPORT_OPTIONS_LABEL" label="" description=""/>
 
 
       <field name="enable_ask_question" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_ENABLE_ASK_QUESTION_LABEL" description="COM_PHOCACART_FIELD_ENABLE_ASK_QUESTION_DESC">
@@ -2375,7 +2417,7 @@
       <field name="question_privacy_checkbox_label_text" type="modal_article" select="true" new="true" edit="true" clear="true" class="form-control" label="COM_PHOCACART_FIELD_ASK_QUESTION_PRIVACY_CHECKBOX_LABEL" description="COM_PHOCACART_FIELD_ASK_QUESTION_PRIVACY_CHECKBOX_DESC" addfieldpath="/administrator/components/com_content/models/fields"/>
 
 
-      <field name="phocahead37" type="phocahead" default="COM_PHOCACART_SUBMIT_ITEM_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead37" type="PhocaHead" default="COM_PHOCACART_SUBMIT_ITEM_OPTIONS_LABEL" label="" description=""/>
 
       <field name="enable_submit_item" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_ENABLE_SUBMIT_ITEM_LABEL" description="COM_PHOCACART_FIELD_ENABLE_SUBMIT_ITEM_DESC">
         <option value="0">COM_PHOCACART_NO</option>
@@ -2463,7 +2505,7 @@
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
-      <field name="phocahead17" type="phocahead" default="COM_PHOCACART_SECURITY_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead17" type="PhocaHead" default="COM_PHOCACART_SECURITY_OPTIONS_LABEL" label="" description=""/>
 
 
       <field name="session_suffix" default="" type="text" label="COM_PHOCACART_FIELD_SESSION_SUFFIX_LABEL" description="COM_PHOCACART_FIELD_SESSION_SUFFIX_DESC"/>
@@ -2514,7 +2556,7 @@
       </field>
 
 
-      <field name="phocahead38" type="phocahead" default="COM_PHOCACART_NEWSLETTER_OPTIONS_PHOCA_EMAIL_LABEL" label="" description=""/>
+      <field name="phocahead38" type="PhocaHead" default="COM_PHOCACART_NEWSLETTER_OPTIONS_PHOCA_EMAIL_LABEL" label="" description=""/>
 
       <field name="newsletter_enable" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_ENABLE_NEWSLETTER_LABEL" description="COM_PHOCACART_FIELD_ENABLE_NEWSLETTER_DESC">
         <option value="0">COM_PHOCACART_NO</option>
@@ -2534,34 +2576,28 @@
     <fieldset name="ai" label="COM_PHOCACART_CONFIG_HEAD_AI_LABEL">
 
       <field name="ai_apikey" type="text" label="COM_PHOCACART_AI_OPENAI_API_KEY_LABEL" description="COM_PHOCACART_AI_OPENAI_API_KEY_DESC" filter="safehtml" />
-      <field name="ai_model" type="list" label="COM_PHOCACART_AI_OPENAI_CHATGPT_MODEL_LABEL" description="COM_PHOCACART_AI_OPENAI_CHATGPT_MODEL_DESC" default="text-davinci-003">
-        <option value="text-davinci-003">text-davinci-003</option>
-        <option value="text-curie-001">text-curie-001</option>
-        <option value="text-babbage-001">text-babbage-001</option>
-        <option value="text-ada-001">text-ada-001</option>
-        <option value="gpt-3.5-turbo-instruct">gpt-3.5-turbo-instruct</option>
-      </field>
+      <field name="ai_model" type="text" label="COM_PHOCACART_AI_OPENAI_CHATGPT_MODEL_LABEL" description="COM_PHOCACART_AI_OPENAI_CHATGPT_MODEL_DESC" default="gpt-4o-mini" filter="safehtml" />
 
       <field name="ai_premade_question_description" type="text" default="Create a product description based on the following information" label="COM_PHOCACART_AI_PRE_MADE_QUESTION_DESCRIPTION_LABEL" description="COM_PHOCACART_AI_PRE_MADE_QUESTION_DESCRIPTION_DESC" filter="safehtml" />
 
-      <field name="ai_parameters_description" type="textarea" default="{&quot;max_tokens&quot;: 300, &quot;temperature&quot;: 0.5}" label="COM_PHOCACART_AI_PARAMETERS_DESCRIPTION_LABEL" description="COM_PHOCACART_AI_PARAMETERS_DESCRIPTION_DESC" filter="raw" />
+      <field name="ai_parameters_description" type="textarea" default="{&quot;max_completion_tokens&quot;: 300, &quot;temperature&quot;: 0.5}" label="COM_PHOCACART_AI_PARAMETERS_DESCRIPTION_LABEL" description="COM_PHOCACART_AI_PARAMETERS_DESCRIPTION_DESC" filter="raw" />
 
       <field name="ai_premade_question_description_long" type="text" default="Create a very comprehensive description of the product based on the following information" label="COM_PHOCACART_AI_PRE_MADE_QUESTION_DESCRIPTION_LONG_LABEL" description="COM_PHOCACART_AI_PRE_MADE_QUESTION_DESCRIPTION_LONG_DESC" filter="safehtml" />
 
-      <field name="ai_parameters_description_long" type="textarea" default="{&quot;max_tokens&quot;: 2048, &quot;temperature&quot;: 0.5}" label="COM_PHOCACART_AI_PARAMETERS_DESCRIPTION_LONG_LABEL" description="COM_PHOCACART_AI_PARAMETERS_DESCRIPTION_LONG_DESC" filter="raw" />
+      <field name="ai_parameters_description_long" type="textarea" default="{&quot;max_completion_tokens&quot;: 2048, &quot;temperature&quot;: 0.5}" label="COM_PHOCACART_AI_PARAMETERS_DESCRIPTION_LONG_LABEL" description="COM_PHOCACART_AI_PARAMETERS_DESCRIPTION_LONG_DESC" filter="raw" />
 
       <field name="ai_premade_question_features" type="text" default="Create a very comprehensive feature list of the product based on the following information" label="COM_PHOCACART_AI_PRE_MADE_QUESTION_FEATURES_LABEL" description="COM_PHOCACART_AI_PRE_MADE_QUESTION_FEATURES_DESC" filter="safehtml" />
 
-      <field name="ai_parameters_features" type="textarea" default="{&quot;max_tokens&quot;: 2048, &quot;temperature&quot;: 0.5}" label="COM_PHOCACART_AI_PARAMETERS_FEATURES_LABEL" description="COM_PHOCACART_AI_PARAMETERS_FEATURES_DESC" filter="raw" />
+      <field name="ai_parameters_features" type="textarea" default="{&quot;max_completion_tokens&quot;: 2048, &quot;temperature&quot;: 0.5}" label="COM_PHOCACART_AI_PARAMETERS_FEATURES_LABEL" description="COM_PHOCACART_AI_PARAMETERS_FEATURES_DESC" filter="raw" />
 
       <field name="ai_premade_question_metadesc" type="text" default="Create a very short description of the product based on the following information" label="COM_PHOCACART_AI_PRE_MADE_QUESTION_METADESC_LABEL" description="COM_PHOCACART_AI_PRE_MADE_QUESTION_METADESC_DESC" filter="safehtml" />
 
-      <field name="ai_parameters_metadesc" type="textarea" default="{&quot;max_tokens&quot;: 50, &quot;temperature&quot;: 0.5}" label="COM_PHOCACART_AI_PARAMETERS_METADESC_LABEL" description="COM_PHOCACART_AI_PARAMETERS_METADESC_DESC" filter="raw" />
+      <field name="ai_parameters_metadesc" type="textarea" default="{&quot;max_completion_tokens&quot;: 50, &quot;temperature&quot;: 0.5}" label="COM_PHOCACART_AI_PARAMETERS_METADESC_LABEL" description="COM_PHOCACART_AI_PARAMETERS_METADESC_DESC" filter="raw" />
     </fieldset>
 
     <fieldset name="cancellation" label="COM_PHOCACART_CONFIG_HEAD_CANCELLATION_LABEL">
 
-      <field name="phocahead_cancellation" type="phocahead" default="COM_PHOCACART_CONFIG_CANCELLATION_OPTIONS_LABEL" label="" description=""/>
+      <field name="phocahead_cancellation" type="PhocaHead" default="COM_PHOCACART_CONFIG_CANCELLATION_OPTIONS_LABEL" label="" description=""/>
 
       <field name="cancellation_enable" type="radio" layout="joomla.form.field.radio.switcher" default="0"
              label="COM_PHOCACART_FIELD_CANCELLATION_ENABLE_LABEL"

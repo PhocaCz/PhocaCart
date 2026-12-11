@@ -7,9 +7,12 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 
-use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Factory;
 
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Attribute\Attribute;
+use Phoca\Component\Phocacart\Administrator\Price\Price;
+use Phoca\Component\Phocacart\Administrator\Render\RenderJs;
 use Joomla\CMS\Language\Text;
 $d               = $displayData;
 $displayData     = null;
@@ -17,9 +20,9 @@ $v               = $d['attribute'];
 $attributeIdName = 'V' . $d['typeview'] . 'P' . (int)$d['product_id'] . 'A' . (int)$v->id;
 $productIdName   = 'V' . $d['typeview'] . 'P' . (int)$d['product_id'];
 $iconType        = $d['s']['i']['icon-type'];
-$price           = new PhocacartPrice();
+$price           = new Price();
 
-$attr   = array();
+$attr   = [];
 $attr[] = 'id="phItemAttribute' . $attributeIdName . '"';// ID
 $attr[] = 'class="ph-checkbox-attribute ph-item-input-set-attributes phj' . $d['typeview'] . ' phjProductAttribute ' . $d['required']['class'] . '"';// CLASS
 $attr[] = 'data-product-id="' . $d['product_id'] . '"';// Product ID
@@ -41,7 +44,7 @@ echo '<div ' . implode(' ', $attr) . '>';
 
 foreach ($v->options as $k2 => $v2) {
 	// Extends required part for some specific parameters
-	$req = PhocacartRenderJs::renderRequiredParts((int)$v->id, (int)$v2->required );
+	$req = RenderJs::renderRequiredParts((int)$v->id, (int)$v2->required );
 	$d['required'] = $req;
     if ($v2->operator == '=') {
         $operator = '';
@@ -64,7 +67,7 @@ foreach ($v->options as $k2 => $v2) {
         $suffix = '';// hide always
     }
 
-    $maxLength = ' maxlength="' . PhocacartAttribute::getAttributeLength($v->type) . '"';
+    $maxLength = ' maxlength="' . Attribute::getAttributeLength($v->type) . '"';
 
 	echo '<div class="'. $d['s']['c']['row'].' ph-gift-box-form">';
     echo '<div class="'.$d['s']['c']['col.xs12.sm6.md6'].'"><label class="'  . ' phTextAttributeInput ' . $active . '" style="background-color: ' . strip_tags($v2->color) . '">' . htmlspecialchars($v2->title) . $suffix . $d['required']['span'] . '</label></div>';
@@ -79,19 +82,23 @@ foreach ($v->options as $k2 => $v2) {
         break;
 
         case 12:
-
-        	HTMLHelper::_('jquery.framework');
-			HTMLHelper::_('script', 'media/com_phocacart/js/jcp/picker.js', array('version' => 'auto'));
-			HTMLHelper::_('stylesheet', 'media/com_phocacart/js/jcp/picker.css', array('version' => 'auto'));
+	        	$wa = Factory::getApplication()->getDocument()->getWebAssetManager();
+			$wa->useScript('core');
+			$wa->registerAndUseStyle('com_phocacart.colorpicker', 'media/com_phocacart/js/colorpicker/phocacolorpicker.css', ['version' => 'auto']);
+			$wa->registerAndUseScript('com_phocacart.colorpicker', 'media/com_phocacart/js/colorpicker/phocacolorpicker.js', ['version' => 'auto'], ['defer' => true]);
+			Text::script('COM_PHOCACART_FORM_SELECT_COLOR');
+			Text::script('COM_PHOCACART_CLOSE');
+			Text::script('COM_PHOCACART_CLEAR');
 
         	$idA = 'phColorText';
 			$idAC = $idA.'PickerName'. $v->id . 'Id'. $v2->id;
+			$idACAttribute = htmlspecialchars($idAC, ENT_QUOTES, 'UTF-8');
+			$pickerLabel = htmlspecialchars(Text::_('COM_PHOCACART_FORM_SELECT_COLOR'), ENT_QUOTES, 'UTF-8');
 
-        	echo '<span class="input-append input-group">';
-            echo '<input type="text" id="' . $idAC . '" name="attribute[' . $v->id . '][' . $v2->id . ']" value="" ' . $d['required']['attribute'] . $maxLength . ' class="text_area phColorText" />';
-			echo ' <a href="javascript:void(0);" role="button" class="btn btn-primary '.$idA.'PickerButton" onclick="openPicker(\'' . $idAC . '\');">';
-			echo '<span class="icon-list icon-white"></span> ';
-			echo Text::_('COM_PHOCACART_FORM_SELECT_COLOR') . '</a>';
+			echo '<span class="ph-colorpicker-control">';
+	        echo '<input type="text" id="' . $idACAttribute . '" name="attribute[' . $v->id . '][' . $v2->id . ']" value="" ' . $d['required']['attribute'] . $maxLength . ' class="phColorText" aria-label="' . htmlspecialchars($v2->title, ENT_QUOTES, 'UTF-8') . '" />';
+			echo '<button type="button" title="' . $pickerLabel . '" aria-label="' . $pickerLabel . '" aria-haspopup="dialog" aria-expanded="false" data-color-target="' . $idACAttribute . '" class="phColorTextPickerButton">';
+			echo '<span class="ph-colorpicker-trigger-icon" aria-hidden="true"></span></button>';
 			echo '</span>';
         break;
 

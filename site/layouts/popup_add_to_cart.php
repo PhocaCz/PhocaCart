@@ -7,9 +7,10 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\Dispatcher\Dispatcher;
-use Phoca\PhocaCart\Event;
+use Phoca\Component\Phocacart\Administrator\Dispatcher\EventDispatcher;
+use Phoca\Component\Phocacart\Administrator\Event;
 
 $d = $displayData;
 $d['checkout_view_href']    = $d['s']['a']['data-bs-dismiss-modal'];
@@ -23,14 +24,14 @@ if (isset($d['checkout_view']) && $d['checkout_view'] == 1) {
     <div class="<?php echo $d['s']['c']['modal-dialog'] ?>">
       <div class="<?php echo $d['s']['c']['modal-content'] ?>">
         <div class="<?php echo $d['s']['c']['modal-header'] ?>">
-		    <h5 class="<?php echo $d['s']['c']['modal-title'] ?>"><?php echo PhocacartRenderIcon::icon($d['s']['i']['info-sign'], '', ' ') . $d['info_msg'] ?></h5>
+		    <h5 class="<?php echo $d['s']['c']['modal-title'] ?>"><?php echo RenderIcon::icon($d['s']['i']['info-sign'], '', ' ') . $d['info_msg'] ?></h5>
             <?php echo $d['close'] ?>
         </div>
         <div class="<?php echo $d['s']['c']['modal-body'] ?>">
             <div class="<?php echo $d['s']['c']['row'] ?>">
                 <div class="<?php echo $d['s']['c']['col.xs12.sm12.md12'] ?> ph-center">
                     <?php
-                    $results = Dispatcher::dispatch(new Event\View\Layouts\PopupAddToCartAfterHeader('com_phocacart.popupaddtocart', $d['product'], $d['products'], $d['total']));
+                    $results = EventDispatcher::dispatch(new Event\View\Layouts\PopupAddToCartAfterHeader('com_phocacart.popupaddtocart', $d['product'], $d['products'], $d['total']));
                     echo trim(implode("\n", $results));
                     ?>
                 </div>
@@ -38,11 +39,11 @@ if (isset($d['checkout_view']) && $d['checkout_view'] == 1) {
 
 		<div class="<?php echo $d['s']['c']['row'] ?>">
 <div class="<?php echo $d['s']['c']['col.xs12.sm6.md6'] ?> ph-center">
-<a class="<?php echo $d['s']['c']['btn.btn-primary'] .' '.$d['s']['c']['modal-common-close'] ?> ph-btn" role="button" <?php echo $d['checkout_view_href']; ?> ><?php echo PhocacartRenderIcon::icon($d['s']['i']['shopping-cart'], '', ' ') . Text::_('COM_PHOCACART_CONTINUE_SHOPPING'); ?></a>
+<a class="<?php echo $d['s']['c']['btn.btn-primary'] .' '.$d['s']['c']['modal-common-close'] ?> ph-btn" role="button" <?php echo $d['checkout_view_href']; ?> ><?php echo RenderIcon::icon($d['s']['i']['shopping-cart'], '', ' ') . Text::_('COM_PHOCACART_CONTINUE_SHOPPING'); ?></a>
 </div>
 
 <div class="<?php echo $d['s']['c']['col.xs12.sm6.md6'] ?> ph-center">
-<a class="<?php echo $d['s']['c']['btn.btn-success'] ?> ph-btn" role="button" href="<?php echo $d['link_checkout']; ?>" ><?php echo PhocacartRenderIcon::icon($d['s']['i']['int-link'], '', ' ') .Text::_('COM_PHOCACART_PROCEED_TO_CHECKOUT'); ?></a>
+<a class="<?php echo $d['s']['c']['btn.btn-success'] ?> ph-btn" role="button" href="<?php echo $d['link_checkout']; ?>" ><?php echo RenderIcon::icon($d['s']['i']['int-link'], '', ' ') .Text::_('COM_PHOCACART_PROCEED_TO_CHECKOUT'); ?></a>
 </div>
 		</div>
         </div>

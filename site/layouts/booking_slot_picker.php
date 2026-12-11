@@ -8,6 +8,8 @@
  */
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Booking\Booking;
+use Phoca\Component\Phocacart\Administrator\Render\RenderMedia;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
@@ -25,7 +27,7 @@ if (empty($slots)) {
 // Register booking JS from media/com_phocacart/js/phoca/
 //Factory::getApplication()->getDocument()->getWebAssetManager()
 //    ->registerAndUseScript('com_phocacart.booking', 'media/com_phocacart/js/phoca/phocacartbooking.js', ['version' => 'auto'], ['defer' => true]);
-$media = PhocacartRenderMedia::getInstance('main');
+$media = RenderMedia::getInstance('main');
 $media->loadBooking();
 
 // Group slots by date
@@ -41,7 +43,7 @@ foreach ($slots as $slot) {
 
     <?php foreach ($byDate as $date => $daySlots) : ?>
         <?php
-        $dateObj   = new DateTime($date);
+        $dateObj   = new \DateTime($date);
         $dateLabel = $dateObj->format('l, d F Y');
         ?>
         <div class="ph-booking-date-group">

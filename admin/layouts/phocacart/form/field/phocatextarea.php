@@ -12,7 +12,7 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\I18n\I18nHelper;
+use Phoca\Component\Phocacart\Administrator\I18n\I18nHelper;
 
 extract($displayData);
 
@@ -33,7 +33,6 @@ extract($displayData);
  * @var   boolean  $multiple        Does this field support multiple values?
  * @var   string   $name            Name of the input field.
  * @var   string   $onchange        Onchange attribute for the field.
- * @var   string   $onclick         Onclick attribute for the field.
  * @var   string   $pattern         Pattern (Reg Ex) of value of the form field.
  * @var   boolean  $readonly        Is this field read only?
  * @var   boolean  $repeat          Allows extensions to duplicate elements.
@@ -76,7 +75,6 @@ $attributes = [
     $disabled ? 'disabled' : '',
     $readonly ? 'readonly' : '',
     $onchange ? 'onchange="' . $onchange . '"' : '',
-    $onclick ? 'onclick="' . $onclick . '"' : '',
     !empty($autocomplete) ? 'autocomplete="' . $autocomplete . '"' : '',
     $autofocus ? 'autofocus' : '',
     $spellcheck ? '' : 'spellcheck="false"',

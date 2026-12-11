@@ -1,0 +1,184 @@
+:root {
+    --phoca-edit-text: #263238;
+    --phoca-edit-surface: #ffffff;
+    --phoca-edit-soft: #f4f6f7;
+    --phoca-edit-border: #c8d0d5;
+    --phoca-edit-focus: #2672ce;
+    --phoca-edit-shadow: rgb(25 40 50 / 18%);
+    --phoca-edit-submit: #18794e;
+    --phoca-edit-submit-hover: #12643f;
+    --phoca-edit-cancel: #b42335;
+    --phoca-edit-cancel-hover: #941b2a;
+    --phoca-edit-button-text: #ffffff;
+}
+
+[data-bs-theme="dark"],
+[data-color-scheme="dark"] {
+    --phoca-edit-text: #e8edf0;
+    --phoca-edit-surface: #252c31;
+    --phoca-edit-soft: #30383e;
+    --phoca-edit-border: #59656d;
+    --phoca-edit-focus: #83b9ff;
+    --phoca-edit-shadow: rgb(0 0 0 / 40%);
+    --phoca-edit-submit: #23885c;
+    --phoca-edit-submit-hover: #2a9b6b;
+    --phoca-edit-cancel: #bf3d4d;
+    --phoca-edit-cancel-hover: #d34b5b;
+    --phoca-edit-button-text: #ffffff;
+}
+
+.ph-editinplace-text {
+    position: relative;
+    display: block;
+    min-width: 3rem;
+    min-height: 2rem;
+    padding: 0.35rem 0.45rem;
+    color: var(--phoca-edit-text);
+    background: var(--phoca-edit-soft);
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    cursor: text;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.ph-editinplace-text:hover,
+.ph-editinplace-text:focus-visible {
+    background: var(--phoca-edit-surface);
+    border-color: var(--phoca-edit-border);
+}
+
+.ph-editinplace-text:focus-visible {
+    outline: 2px solid var(--phoca-edit-focus);
+    outline-offset: 1px;
+}
+
+.ph-editinplace-text.ph-eip-alias {
+    margin-top: 2px;
+}
+
+.ph-editinplace-text.ph-eip-title,
+.ph-editinplace-text.ph-eip-alias {
+    min-width: 6rem;
+}
+
+.ph-editinplace-text.ph-eip-description {
+    min-width: 7rem;
+}
+
+.ph-edit-in-place-class {
+    position: absolute;
+    z-index: 1200;
+    top: calc(100% + 0.2rem);
+    left: 0;
+    display: flex;
+    width: max-content;
+    max-width: min(42rem, calc(100vw - 2rem));
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 0.55rem;
+    color: var(--phoca-edit-text);
+    background: var(--phoca-edit-surface);
+    border: 1px solid var(--phoca-edit-border);
+    border-radius: 0.4rem;
+    box-shadow: 0 0.4rem 1.25rem var(--phoca-edit-shadow);
+}
+
+.ph-edit-in-place-input {
+    width: 10rem;
+    min-width: 0;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.55rem;
+    color: var(--phoca-edit-text);
+    font: inherit;
+    line-height: 1.35;
+    background: var(--phoca-edit-surface);
+    border: 1px solid var(--phoca-edit-border);
+    border-radius: 0.3rem;
+    box-sizing: border-box;
+}
+
+.ph-edit-in-place-input:focus {
+    border-color: var(--phoca-edit-focus);
+    outline: 2px solid var(--phoca-edit-focus);
+    outline-offset: 1px;
+}
+
+.ph-edit-in-place-textarea {
+    width: min(28rem, calc(100vw - 11rem));
+    min-height: 4.5rem;
+    resize: vertical;
+    overflow: hidden;
+}
+
+.ph-editinplace-text.ph-eip-title .ph-edit-in-place-input {
+    width: min(25rem, calc(100vw - 11rem));
+}
+
+.ph-edit-in-place-date {
+    width: 9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.ph-edit-in-place-actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.3rem;
+}
+
+.ph-edit-in-place-actions button {
+    min-height: 2.25rem;
+    padding: 0.4rem 0.65rem;
+    color: var(--phoca-edit-button-text);
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    border: 0;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.ph-edit-in-place-submit {
+    background: var(--phoca-edit-submit);
+}
+
+.ph-edit-in-place-submit:hover:not(:disabled) {
+    background: var(--phoca-edit-submit-hover);
+}
+
+.ph-edit-in-place-cancel {
+    background: var(--phoca-edit-cancel);
+}
+
+.ph-edit-in-place-cancel:hover:not(:disabled) {
+    background: var(--phoca-edit-cancel-hover);
+}
+
+.ph-edit-in-place-actions button:focus-visible {
+    outline: 2px solid var(--phoca-edit-focus);
+    outline-offset: 2px;
+}
+
+.ph-edit-in-place-actions button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+@media (max-width: 600px) {
+    .ph-edit-in-place-class {
+        flex-wrap: wrap;
+        width: min(100%, calc(100vw - 2rem));
+        box-sizing: border-box;
+    }
+
+    .ph-edit-in-place-input,
+    .ph-edit-in-place-textarea,
+    .ph-editinplace-text.ph-eip-title .ph-edit-in-place-input {
+        width: 100%;
+    }
+
+    .ph-edit-in-place-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

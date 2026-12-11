@@ -1,0 +1,144 @@
+<?php
+/* @package Joomla
+ * @copyright Copyright (C) Open Source Matters. All rights reserved.
+ * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL, see LICENSE.php
+ * @extension Phoca Extension
+ * @copyright Copyright (C) Jan Pavelka www.phoca.cz
+ * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
+ */
+namespace Phoca\Component\Phocacart\Site\Field;
+
+defined('_JEXEC') or die();
+
+use Joomla\CMS\Form\FormField;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Uri\Uri;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+
+class PhocacartFileField extends FormField
+{
+	protected $type 		= 'PhocacartFile';
+
+	protected function getInput()
+	{
+
+		$document = Factory::getDocument();
+
+        $app = Factory::getApplication();
+		$wa  = $app->getDocument()->getWebAssetManager();
+		$wa->registerAndUseScript('com_phocacart.file-input', 'media/com_phocacart/js/phoca/phocacartfile.js', ['version' => 'auto']);
+
+		//$document->addScript(Uri::root(true) . '/media/com_phocacart/js/tower/tower-file-input.min.js');
+		//HTMLHelper::stylesheet('media/com_phocacart/js/tower/tower-file-input.min.css');
+
+		$pC = \PhocacartUtils::getComponentParameters();
+		$s = \PhocacartRenderStyle::getStyles();
+		$submit_item_upload_image_maxsize = $pC->get('submit_item_upload_image_maxsize', 512000);
+		$submit_item_upload_image_count = $pC->get('submit_item_upload_image_count', 1);
+
+		$option = $app->getInput()->get('option');
+		$view 	= $app->getInput()->get('view');
+
+		$admin = 0;
+		if (!$app->isClient('site') && $option == 'com_phocacart' && $view == 'phocacartsubmititem') {
+			$admin = 1;
+		}
+
+		if ($admin == 1) {
+
+			$o = array();
+
+
+			if (!empty($this->value)) {
+
+				foreach($this->value as $k => $v) {
+
+
+
+
+
+
+					if (isset($v['name'])) {
+						$o[] = '<div class="'.$s['c']['control-group'].'">';
+						$o[] = '<div class="'.$s['c']['control-label'].'">'.$this->form->getLabel($this->name).'</div>';
+						$o[] = '<div class="'.$s['c']['controls'].'">';
+						$o[] = '<input type="text" name="jform[image]['.$k.'][name]" id="jform_image" value="'.$v['name'].'" class="form-control" size="40">';
+						$o[] = '</div>';
+						$o[] = '</div>';
+					}
+					if (isset($v['size'])) {
+						$o[] = '<div class="'.$s['c']['control-group'].'">';
+						$o[] = '<div class="'.$s['c']['control-label'].'">'.$this->form->getLabel($this->name).'</div>';
+						$o[] = '<div class="'.$s['c']['controls'].'">';
+						$o[] = '<input type="text" name="jform[image]['.$k.'][size]" id="jform_image" value="'.$v['size'].'" class="form-control" size="40">';
+						$o[] = '</div>';
+						$o[] = '</div>';
+					}
+					if (isset($v['nametoken'])) {
+						$o[] = '<div class="'.$s['c']['control-group'].'">';
+						$o[] = '<div class="'.$s['c']['control-label'].'">'.$this->form->getLabel($this->name).'</div>';
+						$o[] = '<div class="'.$s['c']['controls'].'">';
+						$o[] = '<input type="text" name="jform[image]['.$k.'][nametoken]" id="jform_image" value="'.$v['nametoken'].'" class="form-control" size="40">';
+						$o[] = '</div>';
+						$o[] = '</div>';
+					}
+					if (isset($v['fullpath'])) {
+						$o[] = '<div class="'.$s['c']['control-group'].'">';
+						$o[] = '<div class="'.$s['c']['control-label'].'">'.$this->form->getLabel($this->name).'</div>';
+						$o[] = '<div class="'.$s['c']['controls'].'">';
+						$o[] = '<input type="text" name="jform[image]['.$k.'][fullpath]" id="jform_image" value="'.$v['fullpath'].'" class="form-control" size="40">';
+						$o[] = '</div>';
+						$o[] = '</div>';
+					}
+
+
+
+
+
+				}
+
+			}
+
+
+		} else {
+			$requInput	= $this->required ? ' required aria-required="true"' : '';
+
+
+			$typeMethod = $this->element['typemethod'];
+
+			$accepts = '';
+			if ($typeMethod == 'image'){
+				$accepts = 'accept="image/*"';
+				$accepts = 'accept="image/x-png,image/gif,image/jpeg,image/webp,image/avif"';
+			}
+
+			$s  = \PhocacartRenderStyle::getStyles();
+			$id = \PhocacartUtils::getRandomString(12);
+			$id = 'phFile'. $id;
+
+			$o = array();
+		$messages = htmlspecialchars(json_encode([
+			'tooMany' => Text::_('COM_PHOCACART_ERROR_TOO_MANY_FILES_SELECTED'),
+			'maximum' => Text::_('COM_PHOCACART_MAXIMUM_NUMBER_FILES_SELECTED_IS'),
+			'tooLarge' => Text::_('COM_PHOCACART_WARNFILETOOLARGE'),
+			'filesSelected' => Text::_('COM_PHOCACART_FILES_SELECTED'),
+			'selectFiles' => Text::_('COM_PHOCACART_SELECT_FILES'),
+		], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP), ENT_COMPAT, 'UTF-8');
+			$o[] = '<div class="tower-file" data-max-files="'.(int)$submit_item_upload_image_count.'" data-max-size="'.(int)$submit_item_upload_image_maxsize.'" data-messages="'.$messages.'">';
+			$o[] = '<input type="file" id="'.$id.'" name="'.$this->name.'[]" multiple '.$accepts.' '. $requInput.' />';
+			$o[] = '<label for="'.$id.'" class="'.$s['c']['btn.btn-primary'].'">'.\PhocacartRenderIcon::icon($s['i']['upload'], '', ' ') .'<span class="tower-file-label-text">'.Text::_('COM_PHOCACART_SELECT_FILES').'</span></label>';
+			$o[] = '<button type="button" class="tower-file-clear '.$s['c']['btn.btn-secondary'].' align-top">';
+			//$o[] = '<span class="'.$s['i']['clear'].'"></span> ';
+			$o[] = \PhocacartRenderIcon::icon($s['i']['clear'], '', ' ');
+			$o[] = Text::_('COM_PHOCACART_CLEAR').'</button>';
+			$o[] = '</div>';
+
+		}
+
+
+
+
+        return implode("\n", $o);
+	}
+}

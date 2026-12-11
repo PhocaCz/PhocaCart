@@ -7,13 +7,16 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Price\Price;
+use Phoca\Component\Phocacart\Administrator\Render\RenderFront;
+use Phoca\Component\Phocacart\Administrator\Tax\Tax;
 use Joomla\CMS\Language\Text;
 $d 		= $displayData;
-$price 	= new PhocacartPrice();
-$taxes 	= PhocacartTax::getAllTaxesIncludingCountryRegionPlugin();
+$price 	= new Price();
+$taxes 	= Tax::getAllTaxesIncludingCountryRegionPlugin();
 
 
-$p = array();
+$p = [];
 $p['report_calculation'] 		= $d['params']->get( 'report_calculation', 1);
 $p['report_display_tax'] 		= $d['params']->get( 'report_display_tax', 1);
 $p['report_display_rounding'] 	= $d['params']->get( 'report_display_rounding', 1);
@@ -101,7 +104,7 @@ echo '<div '.$cRDoc.'>';// start doc
 if ($d['format'] == 'raw' || $d['format'] == 'pdf') {
 
 
-	$header = PhocacartRenderFront::renderArticle($p['report_header'], $d['format']);
+	$header = RenderFront::renderArticle($p['report_header'], $d['format']);
 	if ($header != '') {
 		echo '<div '.$cRHead.'>';
 		echo $header;
@@ -155,7 +158,7 @@ foreach($d['items'] as $k => $v) {
 
 	// Date
 	echo '<td '.$cRD.'>';
-	$dateTime = new DateTime($v->date);
+	$dateTime = new \DateTime($v->date);
 	echo $dateTime->format('Y-m-d');
 	echo '</td>';
 
@@ -279,11 +282,11 @@ foreach($d['items'] as $k => $v) {
     if ($d['report_type'] == 1 /*&& (int)$d['order_status'] > 0*/) {
         echo '<td '.$cRD.'>';
         /*if (isset($v->order_history_date)) {
-            $dateTime = new DateTime($v->order_history_date);
+            $dateTime = new \DateTime($v->order_history_date);
             echo $dateTime->format('Y-m-d');
         }*/
         if (isset($v->payment_date)){
-            $dateTime = new DateTime($v->payment_date);
+            $dateTime = new \DateTime($v->payment_date);
             echo $dateTime->format('Y-m-d');
         }
 	    echo '</td>';

@@ -7,10 +7,11 @@
  */
 
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\Constants\EmailDocumentType;
+use Phoca\Component\Phocacart\Administrator\Constants\EmailDocumentType;
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Language\Language as PhocaLanguage;
 /** @var array $displayData */
 /** @var Joomla\Registry\Registry $params */
 /** @var EmailDocumentType $documentType */
@@ -44,7 +45,7 @@ if (!empty($displayData['total']) && $documentType != EmailDocumentType::Deliver
         echo '<tr>';
 
         echo '<td style="text-align: right" align="right" valign="top">' . ($isStrong ? '<strong>' : '');
-        echo PhocacartLanguage::renderTitle($total->title, $total->title_lang, [0 => [$total->title_lang_suffix, ' '], 1 => [$total->title_lang_suffix2, ' ']]);
+        echo PhocaLanguage::renderTitle($total->title, $total->title_lang, [0 => [$total->title_lang_suffix, ' '], 1 => [$total->title_lang_suffix2, ' ']]);
         echo ($isStrong ? '</strong>' : '') . '</td>';
 
         echo '<td style="text-align: right; width: 100px" align="right" valign="top" width="100">' . ($isStrong ? '<strong>' : '');

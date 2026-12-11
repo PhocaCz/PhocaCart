@@ -7,10 +7,15 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
 use Joomla\CMS\Language\Text;
 $d 				= $displayData;
 $displayData 	= null;
 $dParamAttr		= str_replace(array('[',']'), '', $d['param']);
+$forceCategory = isset($d['forcecategory']['idalias']) ? htmlspecialchars((string)$d['forcecategory']['idalias'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : '';
+$filterParam = htmlspecialchars((string)$d['param'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$filterFormType = htmlspecialchars((string)$d['formtype'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$filterUniqueValue = htmlspecialchars((string)$d['uniquevalue'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
 if ($d['params']['open_filter_panel'] == 0) {
     $d['collapse_class'] = $d['s']['c']['panel-collapse.collapse'];
@@ -38,13 +43,6 @@ foreach ($d['items'] as $k => $v) {
     }
 
 
-    $jsSet = '';
-    if (isset($d['forcecategory']['idalias']) && $d['forcecategory']['idalias']  != '') {
-        // Category View - force the category parameter if set in parameters
-        $jsSet .= 'phChangeFilter(\'c\', \''.$d['forcecategory']['idalias'].'\', 1, \'text\', 0, 1, 1);';
-    }
-    $jsSet .= 'phChangeFilter(\''.$d['param'].'\', \''. $value.'\', this, \''.$d['formtype'].'\',\''.$d['uniquevalue'].'\', 0, 1);';
-
     $count = '';
     if (isset($v->count_products) && isset($d['params']['display_count']) && $d['params']['display_count'] == 1 ) {
         $count = ' <span class="ph-filter-count">'.(int)$v->count_products.'</span>';
@@ -52,7 +50,7 @@ foreach ($d['items'] as $k => $v) {
 
 
     $output .= '<div class="'.$d['s']['c']['controls'].'">';
-    $output .= '<label class="ph-checkbox-container"><input class="'.$d['s']['c']['inputbox.checkbox'].'" type="checkbox" name="tag" value="'.$value.'" '.$checked.' onchange="'.$jsSet.'" />'.$v->title.$count.'<span class="ph-checkbox-checkmark"></span></label>';
+    $output .= '<label class="ph-checkbox-container"><input class="'.$d['s']['c']['inputbox.checkbox'].' ph-js-filter-checkbox" type="checkbox" name="tag" value="'.$value.'" '.$checked.' data-param="'.$filterParam.'" data-value="'.$value.'" data-form-type="'.$filterFormType.'" data-unique-value="'.$filterUniqueValue.'" data-force-category="'.$forceCategory.'" />'.$v->title.$count.'<span class="ph-checkbox-checkmark"></span></label>';
     $output .= '</div>';
 
 }
@@ -64,7 +62,7 @@ $title = isset($d['titleheader']) && $d['titleheader'] != '' ? $d['titleheader']
     <?php if ($d['s']['c']['class-type'] != 'uikit') { ?>
         <div class="<?php echo $d['s']['c']['panel-heading'] ?>" id="heading<?php echo $dParamAttr; ?>">
             <h4 class="<?php echo $d['s']['c']['panel-title'] ?>">
-                <a data-bs-toggle="collapse" href="#collapse<?php echo $dParamAttr; ?>" aria-expanded="true" aria-controls="collapse<?php echo $dParamAttr; ?>" class="panel-collapse" aria-label="<?php echo Text::_('COM_PHOCACART_COLLAPSE') . ' ' . $title ?>"><?php echo PhocacartRenderIcon::icon($d['triangle_class']) ?></a>
+                <a data-bs-toggle="collapse" href="#collapse<?php echo $dParamAttr; ?>" aria-expanded="true" aria-controls="collapse<?php echo $dParamAttr; ?>" class="panel-collapse" aria-label="<?php echo Text::_('COM_PHOCACART_COLLAPSE') . ' ' . $title ?>"><?php echo RenderIcon::icon($d['triangle_class']) ?></a>
                 <a data-bs-toggle="collapse" href="#collapse<?php echo $dParamAttr; ?>" aria-expanded="true" aria-controls="collapse<?php echo$dParamAttr; ?>" class="panel-collapse" aria-label="<?php echo $title ?>"><?php echo $title ?></a>
             </h4>
         </div>

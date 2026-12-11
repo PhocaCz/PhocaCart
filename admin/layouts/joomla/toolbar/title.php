@@ -9,7 +9,7 @@
 
 defined('JPATH_BASE') or die;
 
-//$s = PhocacartRenderStyle::getStyles();
+//$s = RenderStyle::getStyles();
 
 $icon = empty($displayData['icon']) ? 'generic' : preg_replace('#\.[^ .]*$#', '', $displayData['icon']);
 ?>

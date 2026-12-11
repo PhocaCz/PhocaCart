@@ -7,10 +7,12 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Image\Image;
+use Phoca\Component\Phocacart\Administrator\Utils\Utils;
 use Joomla\CMS\Uri\Uri;
 $d                      = $displayData;
 $productIdName			= 'V'.$d['typeview'].'P'.(int)$d['product_id'];
-$altValue               = PhocaCartImage::getAltTitle($d['title'], $d['image']['image']->original);
+$altValue               = Image::getAltTitle($d['title'], $d['image']['image']->original);
 
 
 // Native lazy load
@@ -86,8 +88,8 @@ if ($d['t']['display_webp_images'] == 1) {
 
     if(isset($d['image']['image']->original) && strtolower(pathinfo($d['image']['image']->original, PATHINFO_EXTENSION)) == 'svg') {
         // SVG Support
-        $src = PhocacartUtils::getSvgOriginalInsteadThumb($src);
-        $dataImg = PhocacartUtils::getSvgOriginalInsteadThumb($dataImg);
+        $src = Utils::getSvgOriginalInsteadThumb($src);
+        $dataImg = Utils::getSvgOriginalInsteadThumb($dataImg);
 
 
         echo '<img src="'. $src.'" alt="'.$altValue.'" class="'.$class.'" '.$d['image']['style'].' data-image="'. $dataImg.'"'.$attributeLazyLoad.' />';

@@ -1,0 +1,643 @@
+Phoca Cart 7.0.0 alpha - CHANGELOG
+==================================
+
+Legend
+------
+! = Note / Information
++ = Added
+^ = Changed
+- = Removed
+# = Fixed
+$ = Security
+
+Release: 7.0.0 alpha
+Base:    Complete rewrite of Phoca Cart 6.x for Joomla 6 (developed and tested against Joomla 6.2.x)
+Status:  ALPHA - not for production use. A large part of the new code has passed syntax
+         checks (php -l, node --check) and targeted source review, but browser/runtime
+         verification is still pending. See section "Known limitations" at the end.
+
+
+=====================================================================
+1. ARCHITECTURE / MVC
+=====================================================================
+
+Services and helpers
+--------------------
++ Site\Service\CheckoutStateService - central checkout state: final section visibility,
+  scroll target resolution, shipping product-type flags (digital / booking / subscription),
+  zero-total payment bypass rules, guest/registered address state, shipping and payment
+  method discovery, automatic single-method selection and storage.
++ Site\Service\CheckoutActionService - shared server-side actions for classic and OPC checkout:
+  address normalization/validation/persistence, coupon code resolution, reward points
+  validation, revalidation of shipping/payment availability after coupon/reward changes.
++ Site\Helper\CatalogViewHelper - shared configuration for Category and Items views
+  (HTML and Raw): parameter defaults, access rights, manufacturer alias filtering,
+  action icon state, common rendering options, dynamic_change_id.
++ FilterUrlHelper - canonical inventory of dynamic filter/search URL parameters and shared
+  restoration of option, view, id, catid and Itemid during filter/search com_ajax renders.
++ Utils::getAdministrationPreset() and Utils::loadAdministrationPresetAssets() with
+  allowlisted preset names and "least restrictive wins" ranking for users in multiple groups.
+
+Views
+-----
+^ Checkout\HtmlView no longer builds checkout state itself; it delegates address, shipping,
+  payment and final section state to CheckoutStateService.
+^ Checkout\HtmlView selects the classic or one-page template from the new
+  checkout_layout_mode option (classic remains the default).
++ Checkout\HtmlView::getOpcState() - resolved checkout state snapshot (login/guest, address,
+  shipping, payment, confirmation, empty-cart flags) used by JSON responses.
++ Checkout\HtmlView accepts a validated same-host opc_return path so forms re-rendered
+  inside an AJAX response keep the checkout destination.
+^ Category and Items (HtmlView + RawView, four views in total) now share CatalogViewHelper;
+  separate plugin event namespaces for Category and Items are preserved.
+^ Top pagination/toolbar moved inside #phItemsBox and emitted by both HTML and Raw responses,
+  so phRenderPage() replaces toolbar and results together.
+^ Frontend and administrator Item/Category/Order and other edit views: edit task prefix is
+  added centrally by Adminview::startForm().
+
+Controllers
+-----------
++ CheckoutJsonController - JSON endpoints for one-page checkout (task format: checkout.opc*
+  with format=json): guest toggle, cart update, address, shipping, payment, coupon,
+  reward points, optional AJAX login.
+^ CheckoutController (classic) delegates address/coupon/reward operations to
+  CheckoutActionService while keeping POST token checks, redirects and Joomla messages.
++ ItemController::ai() - server-side proxy for OpenAI Chat Completions (see section AI).
+
+Layouts
+-------
++ Checkout layouts in subdirectories (components/com_phocacart/layouts/phocacart/checkout/):
+  step/header, cart, login, address, coupon, rewardpoints, shipping, payment, confirm
+  (with view/edit/state variants).
++ Catalog layouts (layouts/phocacart/catalog/): items.php, toolbar_top.php, pagination.php.
+^ tmpl/checkout/default_*.php and Category/Items default_pagination*.php are now thin wrappers
+  forwarding view data to FileLayouts - Joomla template override entry points are preserved.
+- Removed unused tmpl/checkout/default_proceedpayment.php.
+^ Classic checkout keeps Shipping, Payment and Notes/Confirm as full-width sequential sections;
+  the two-column split exists only in the OPC template.
+
+Form fields (Joomla 6)
+----------------------
+^ All 18 form fields in components/com_phocacart/src/Field/ converted to namespaced classes
+  with autoloader-compatible file names; types phocaformcountry and phocaformregion stay
+  lowercase.
+^ Site\Field prefix and path are registered at component boot (frontend); administrator
+  registers its own field prefix/path.
+^ Country -> region field uses fetch/DOM (frontend) and a delegated change listener with
+  fetch error handling (administrator).
+^ File upload field uses an external vanilla JS script.
+
+Routing
+-------
+! Source review of skip_category_view, force_category and Router menu fallback branches
+  confirmed unchanged behaviour (skip_category_view -> Items with c=<id>-<alias>;
+  force_category -> data-force-category filter path).
+^ Cart: CartDb static cache is invalidated after checkout cart writes, shipping/payment
+  selection and removal, coupon/reward saves and automatic method selection.
+
+
+=====================================================================
+2. CHECKOUT (CLASSIC)
+=====================================================================
+
+^ Classic checkout rebuilt on top of FileLayouts and CheckoutStateService (markup and CSS
+  classes preserved).
++ Stable wrapper markers: phCheckoutStandard ph-sc-container (classic) and
+  phCheckoutOnePage ph-opc-container (OPC), shared checkout classes retained.
+^ Empty coupon submission is no longer validated as coupon-disabled/login-required and is
+  reported as information; zero reward points are reported as removed.
+^ Checkout messages keep severity (type) separate from presentation (display).
+^ phScrollToElement(): modes 0 = instant, 1 = 5500 ms animation, 2 = 4000 ms animation;
+  #ph-msg-ns scrolls instantly to the message parent; animation uses requestAnimationFrame with
+  jQuery-like swing easing and temporarily disables global CSS smooth scroll.
+- Removed debugging console.log from the scroll function.
+# Duplicate form id phCheckoutPayment in the Shipping form -> now phCheckoutShipping.
+# Duplicate form id phCheckoutAddress in the Confirmation form -> now phCheckoutConfirm.
+# Three duplicate .row.ph-checkout-box-row wrappers before the shared step header
+  (Shipping edit, Payment edit, Payment view).
+# Undefined HtmlView::$name access removed from all checkout wrapper displayData arrays.
+# Undefined array key warnings for col.xs12.sm12.md7 / md5 - mappings added to both Bootstrap
+  and UIkit style maps in RenderStyle.
+
+
+=====================================================================
+3. ONE-PAGE CHECKOUT (OPC) - NEW
+=====================================================================
+
+Layout and configuration
+------------------------
++ New checkout layout mode: checkout_layout_mode (Classic / One-page), default Classic.
++ New template tmpl/checkout/default_onepage.php with stable section slots, Stage 1 layouts,
+  plugin events, theme-aware columns and summary sidebar.
++ Shopify-style layout: wider form column + order summary sidebar on desktop, summary first
+  on narrow screens. Sticky summary cart (opc_show_cart_sticky).
++ Sticky cart top offset setting in pixels (default 24 px), exposed as CSS variable
+  --ph-opc-sticky-top on the cart summary; for sites with fixed/sticky menus.
++ opc_ajax_login option (default off, visible only with one-page checkout). Standard Joomla
+  com_users full-page login remains the default; AJAX login is validated server-side.
+  Description warns that other login modules on the page are not refreshed.
++ Responsive grid for cart items (product / quantity / price), spinner controls usable in the
+  narrow sidebar, compact quantity actions, discount rows with net/tax/gross layout.
++ Markers: .ph-opc-shipping-not-required and .ph-opc-payment-not-required on the section
+  elements (no default hide rule; sites can hide .ph-opc-section.ph-opc-*-not-required).
+
+JSON actions and cascade
+------------------------
++ Mutation responses return: refreshed section fragments, cart module markup, messages,
+  field errors, fresh CSRF token, resolved checkout state and (prepared) redirect.
++ CheckoutStateService::getOpcAffectedSections() maps each mutation to dependent sections.
++ After coupon/reward mutation, shipping and payment availability is revalidated against the
+  recalculated cart total (payment validation uses a fresh Cart instance).
++ Payment method mutations no longer serialize pending coupon/reward inputs (explicit Apply
+  actions are preserved).
++ Successful AJAX add-to-cart from a module/upsell on OPC returns refreshed cart, shipping,
+  payment, coupon, reward points and confirmation fragments plus checkout state.
++ Emptying the cart via quantity/delete returns refreshed fragments instead of redirecting.
++ Guest toggle action falls back to the form id when the mapped guest field is absent;
+  explicit guest=0 remains authoritative.
+
+Coordinator (media/com_phocacart/js/phoca/phocaonepagecheckout.js)
+-----------------------------------------------------------------
++ New OPC coordinator: delegated listeners, serialized AJAX mutations queue, section and cart
+  module patching, per-action loading overlays on stable target sections.
++ JS event phoca:checkout:sectionUpdated after each fragment update (for third-party widgets).
++ CSRF token refresh across all existing token inputs; every OPC form is guaranteed to contain
+  the current token.
++ Shipping and payment methods save immediately on radio change; address saves from its
+  button with a reminder when the address is incomplete or modified (server-side completeness
+  logic follows required fields and delivery/billing-same setting).
++ Generic plugin field/modal persistence: changed plugin fields are saved after committed
+  change or modal close with changed values; opening/cancelling a modal and typing do not
+  send requests. No plugin-specific OPC code.
++ Address edit: "Delivery and billing addresses are the same" checkbox as an accessible
+  disclosure (shipping fields slide open/closed and are inert while collapsed).
++ Field-level validation: failed AJAX actions preserve submitted values, mark identifiable
+  invalid fields, focus the first invalid control (respects reduced motion) and fall back
+  to focusing the section; feedback clears when the user edits the field.
++ Independent apply/remove controls for inline coupons, apply/change for reward points;
+  Enter applies the value instead of submitting payment.
++ Confirmation/comment fields appear when address and shipping are ready; the order button
+  stays disabled until the whole checkout state is valid; entered values survive section
+  refreshes.
++ Payment methods are listed (disabled) before a shipping choice; normal shipping
+  compatibility filter applies after selection.
++ Shipping/payment sections remain visible for empty carts, not-required methods and
+  missing prerequisites; address section prompts for login/guest checkout.
++ Empty cart: localized "add products" prompt instead of the order form; confirmation can no
+  longer be re-enabled after the empty-cart guard.
++ Aggregated single toast per AJAX response; error/warning prioritized; "Data stored" is
+  section-only feedback with green/red section flash; toasts: close button, white text,
+  10 s progress bar; message region switches between status/alert live-region semantics;
+  localized fallback when a failed response carries no messages.
++ Hover cue for clickable method cards; not-allowed cursor for locked payment cards.
++ Generic hidden OPC shipping-validation trigger so existing plugin validation (e.g. Czech
+  Post required pickup point) runs before the AJAX request.
++ Non-JavaScript fallback: forms retain classic checkout.* POST tasks; shipping/payment Save
+  buttons are rendered in <noscript>.
+! OPC order submission remains a standard POST; the generic JSON "redirect" contract is
+  documented for a future order JSON endpoint.
+# OPC task routing: tasks sent as checkout.opc* (format=json) so the dispatcher resolves
+  CheckoutJsonController (previous checkoutjson.opc* looked for a case-mismatched class).
+# renderOpcSections(): application document assigned to the manually created HtmlView,
+  fixing setTitle() on null in RenderFront::prepareDocument() during JSON fragment rendering.
+# Fragments replace section contents without nesting section wrappers; busy states cleared
+  in finally.
+# Stale cart/selection after same-request rerender (CartDb cache invalidation).
+# Billing/shipping-same checkbox restored after failed address save; shipping fields stay
+  visible when unchecked.
+# generic phocacart.js handler no longer schedules a competing classic POST for OPC
+  shipping/payment submits; analytics hooks are dispatched by the coordinator.
+# Classic automatic scrolling is disabled in OPC.
+# Tax labels no longer struck through with original prices; discount gross values no longer
+  drift into the tax column.
+! Login/cart handoff reviewed: session cart moves into an empty user cart; if the user already
+  has a saved cart, it wins and the session cart is cleared with the standard notice.
+! Reward points maximum derives from product points x quantity (not from coupon-adjusted
+  total) - no extra coupon -> reward refresh needed.
+
+
+=====================================================================
+4. CATALOG, FILTER, SEARCH, PAGINATION, AJAX
+=====================================================================
+
++ URL transaction engine in phocafilter.js based on URL/URLSearchParams (replaces legacy
+  BBQ query-string helpers and global wait variables); legacy phSetFilter()/phRemoveFilter()
+  signatures and phUrlDeParam() attribute caller are preserved; atomic submits for checkbox,
+  swatch, text/price range and force-category actions; GET URL backward compatibility.
++ Active route context (option, view, id, catid, Itemid) passed in phVarsPC and included in
+  both module AJAX URLs.
++ Synchronization of all .phSearchActiveTags / .phFilterBox instances, AJAX "Clear All",
+  restoration of filter/search controls from URL after page or module replacement.
++ AbortController: superseded page/part requests are cancelled; browser Back/Forward
+  (popstate) reloads the catalog without adding a history entry.
++ AJAX overlay: local #phOverlayDiv preserved across #phItemsBox replacement, guaranteed
+  400 ms fade-in, fade-out/removal after success or failure.
+^ phUpdatePageAndParts() sets format=raw via URL.searchParams (works for clean SEF routes).
+^ Filter/search module getAjax() methods are static and return markup (com_ajax compatible),
+  guarded against missing module instances.
+^ Price slider binds once and is reinitialized after filter module AJAX replacement.
+^ Frontend display-limit select uses framework-aware inputbox.form-select class
+  (Bootstrap/UIkit native arrow restored).
+# Filter.php: unreachable active-category condition.
+# Filter.php: bracket-array input key now reads $paramE[0].
+# Leftover "TEST: / END TEST" text in form_filter_text.php removed.
+# Last-filter removal returned empty results on routes without query string.
+# FilterUrlHelper::applyAjaxContext() type-hint corrected to Joomla\Input\Input.
+# AJAX variant image change overwrote the URLs of additional gallery images - now only the
+  main .phImageGalleryHref is updated.
+
+
+=====================================================================
+5. JAVASCRIPT REWRITE (jQuery -> vanilla JS, inline JS removal)
+=====================================================================
+
+Principles
+----------
+^ All remaining jQuery usage (HTMLHelper::_('jquery.framework'), jQuery(...), $(...)) and
+  inline JavaScript (addScriptDeclaration, addInlineScript, <script>, onclick=, onchange=,
+  onkeyup=, javascript:) is being removed from component, administrator, media, modules
+  and plugins.
+^ PHP -> JS data goes through Joomla script options (phLangPC, phVarsPC, phParamsPC on the
+  frontend; phLang, phVars, phParams on administrator; phCharts and extension-specific
+  options), Text::script() and data-* attributes (read with getAttribute()).
+^ Delegated event handlers replace inline handlers; AJAX-loaded fragments are served by
+  delegated listeners or main-page preloaded scripts.
+^ Non-AJAX and non-JS fallbacks stay functional.
+^ Minified Phoca Cart JS is not generated for maintained scripts.
+
+Stage 1 - baseline and shared helpers
++ phGetModalBody() (framework-aware), phHideModal(), duration argument in phScrollToElement().
+^ phocafilter.js reads isSEF (with legacy fallback), uses getAttribute/setAttribute.
+^ RenderMedia registers external lazy-load initialization and loads Joomla core before script
+  options; phocawindowpopup.js supports direct calls and delegated .ph-js-window-popup clicks.
+
+Stage 2 - AJAX wrappers, price formatter
+^ phGetPriceFormat() moved to phocacart.js (currency config in phParamsPC.priceFormat);
+  RenderJs::getPriceFormatJavascript() kept as compatibility options helper.
+^ Add/Update Cart, Compare add/remove, Wishlist add/remove and QuickView wrappers moved from
+  RenderJs to phocarequest.js; RenderJs::renderAjax*() only supply endpoint/config options.
+^ Add-to-cart method 0 (non-AJAX submit) preserved.
+
+Stage 3 - frontend action buttons
+^ Add to Cart, Compare, Wishlist, QuickView and Ask Question use native markup + delegated
+  AJAX handler; QuickView fallback goes through the product route in linkqvb; popup links use
+  data-* attributes.
++ phocapaddle.js - Paddle initialization moved to external JS.
+
+Stage 4 - modals, scroll, cancellation, core helpers
+^ Scroll, iframe popups, cancellation confirmation, placeholder inputs and frontend/admin
+  selects use script options and delegated JS (User, Pagination, Ordering, Category helpers).
+
+Stage 5 - filter and search
+^ Filter/search layouts, search buttons/Enter, active badges and Category::nestedToCheckBox()
+  use delegated handlers in phocafilter.js and data-* hooks; module-side jQuery removed.
+
+Stage 6 - modules
++ Shared external Swiper initializer (phocaswiper.js) with per-instance options for Brands and
+  Product Scroller; registered only when Swiper is loaded.
++ Category scroll-box script (modules/mod_phocacart_category/media/js/scroll-box.js).
+^ Currency module: data-auto-submit="1"; no-op loadChosen() removed.
+^ phoca_minimalist currency offcanvas override uses native submit buttons (works without JS).
+
+Stage 7 - POS and payment plugins
+^ POS currency submit is native; date filter delegated; URL parameters via script options;
+  POS Cash tender/change calculation moved to delegated input handling in phocapos.js.
+! PayPal Standard keeps its inline redirect on purpose (plugin unchanged).
+
+Stage 8 - PhotoSwipe
+^ Both plugins/pcv/image_photoswipe initializers converted to DOM APIs; direct thumbnail
+  binding, slideshow, video handling and standard/ratio differences preserved.
+^ Image popup selection stays generic through the PCV event and plugin-provided
+  image_popup_method.
+
+Stage 9 - administrator render helpers
+^ Wizard (including Back to Wizard), import/export sequential requests and progress,
+  overlays, dynamic modals, system message relocation, order table sorting, tracking link
+  preview moved to phocacartadmin.js / phocacartformadmin.js.
+
+Stage 10 - administrator fields and pickers
+^ Payment/shipping method parameters loading, modal field callbacks, item/manufacturer
+  modal selection, file/image/current-attribute pickers, copy/link helpers and category
+  change use delegated handlers and data-* attributes.
+- Removed three obsolete jquery.framework requests in field classes and a non-existent
+  admin modal asset reference in Adminviews.php.
+
+Stage 11 - administrator views, edit forms, toolbars, charts
+^ Unified edit-form submit flow (Joomla.submitbutton) in phocacartformadmin.js: image-request
+  waiting, validation, item category validation, parent modal closing.
+- Removed 22 generic submit scripts from tmpl/*/edit.php (23 edit templates updated).
+^ Copy/batch controls, toolbar tasks, catalog launch, order/coupon/report popups, featured
+  actions and check-all use delegated handlers; price/percent calculator reads data-* values.
++ phocacartstatistics.js - Chart.js initialization from addScriptOptions('phCharts') incl.
+  integerTick callback.
+- Removed explicit jquery.framework requirements in reports, statistics, imports, exports.
+! Inline onchange handlers in forms/filter_*.xml (41 filters) intentionally stay in XML.
+
+Rewritten files (jQuery -> vanilla JS)
+^ Rewritten / reworked: phocacart.js, phocafilter.js, phocarequest.js, phocaattribute.js,
+  phocaattributerequired.js, phocapos.js, phocaswiper.js, phocalightbox.js,
+  phocacartadmin.js, phocacartformadmin.js.
++ New: phocaonepagecheckout.js, phocapaddle.js, phocacartstatistics.js, phocacartpreset.js.
+! Synchronous mode of the generic AJAX request in phocarequest.js was kept to preserve
+  behaviour; other AJAX requests are asynchronous.
+# Shared admin AJAX box #ph-ajaxtop (CSS display:none) is explicitly shown by phDoRequest()
+  and phShowAdminMessage().
+# Thumbnail request: progress bar animates 30 s without auto-closing, separate countdown
+  for the result message.
+# Payment/shipping plugin change: handler used non-existent #ph-extended-params-msg and
+  ended before the AJAX request; now shows the full-page overlay, opens the parameters tab
+  and inserts plugin parameters; sandbox notice hidden while switching and shown only for
+  sandbox=1.
+# File picker: empty PHP parameter array was serialized as [] and rejected by JS; now
+  serialized as {} and legacy [] normalized.
+# phocacartformadmin.js now declares a WebAssetManager dependency on phocacartadmin.
+# Optional (non-required) colour checkboxes can be unchecked; required groups still
+  prevent clearing their last selection.
+! Final jquery.framework removal (RenderMedia, RenderAdminmedia, Adminviews, Adminview,
+  RenderAdminview) is deferred to Stage 12 (pending).
+
+
+=====================================================================
+6. LIBRARIES AND ASSETS
+=====================================================================
+
+^ jQuery no longer required by Phoca Cart's own frontend/media scripts (executable calls
+  removed; global jquery.framework requests removal pending Stage 12).
+^ Chart.js (chart.umd.min.js) initialized from script options instead of inline scripts.
+^ Swiper initialization unified (phocaswiper.js).
+^ PhotoSwipe view plugin initializers converted to DOM APIs.
+^ Paddle initialization in external phocapaddle.js.
+^ Joomla WebAssetManager used for asset dependencies (phocacartformadmin -> phocacartadmin,
+  com_phocacart.booking etc.).
++ Lightbox deep links: phocalightbox.js initializes by DOM readiness, waits for dynamically
+  added image boxes/gallery links, opens #...gid/pid hashes on startup and hashchange;
+  invalid or out-of-range pid falls back to the first image.
++ Lightbox fade transition (opacity/visibility), image source kept during close fade,
+  respects prefers-reduced-motion.
+- Removed BBQ-style query-string helpers and shared wait globals from phocafilter.js.
+- Removed Bootstrap data-bs-toggle / .btn dependence from product checkbox attributes.
+- Removed dependency of attribute checkmarks on icon fonts.
+
+
+=====================================================================
+7. CSS / DESIGN SYSTEM
+=====================================================================
+
++ Central colour tokens with light/dark values in main.css (also for booking and
+  subscription); separate light/dark values for status labels.
+^ Frontend CSS split into modules:
+  + media/com_phocacart/css/booking.css      (loaded only when system plugin Booking is active)
+  + media/com_phocacart/css/subscription.css (loaded only when system plugin Subscription is active)
+  + media/com_phocacart/css/status-labels.css (shared; loaded when at least one of the two
+    plugins is active)
+  + media/com_phocacart/css/checkout.css      (classic/shared checkout styles)
+  + media/com_phocacart/css/onepagecheckout.css (OPC styles, overlays)
+  CSS class names unchanged. RenderMedia::loadBase() registers files conditionally.
+! main-product-hover.css and main-product-image-move.css stay separate (conditional load).
+! graph.css has no load/usage in current sources - decide whether to remove or integrate.
+^ Category module scroll-box: styles and light/dark tokens in
+  media/mod_phocacart_category/css/style-scroll-box.css (not in main.css).
+^ Unified visual selection of colour/image attributes (select + checkbox): common "on" state,
+  CSS checkmark without icon fonts, centered checkmark over whole image swatch, state
+  synchronized from defaults/URL incl. hidden helper inputs; filter colour/image layouts
+  (vertical and horizontal) use the same framework-independent checkmark; contrast
+  checkmark for white swatch in Astroid.
++ Shared .ph-checkout-shipping-pickup-point-button style (plugins override only shared
+  background/colour variables; no carrier-specific selectors in component CSS).
+^ Increased specificity of pickup-button CSS so it overrides framework .btn defaults.
+^ OPC: increased spacing between sections and shipping/payment choices, vertically centered
+  method rows.
+
+
+=====================================================================
+8. ADMINISTRATION UI PRESETS - NEW
+=====================================================================
+
++ CSS-based administration presets (visual only - Joomla ACL and direct URLs unchanged):
+  complete / extended / standard / minimal in media/com_phocacart/css/administrator/presets/.
++ Presets hide Phoca Cart menu items (sidebar and Phoca Top Menu), Control Panel boxes,
+  product edit tabs and product form fields.
++ Progression (nested sets minimal <= standard <= extended <= complete):
+    complete: nothing hidden (all 48 CP items).
+    extended: 26 CP items kept; hides bulkprices, bookings, bookingslots, contenttypes,
+              downloads, exports, extensions, feeds, fieldgroups, fields, hits, imports,
+              logs, reports, reviews, sections, statistics, submititems, subscriptions,
+              times, units, vendors; hides product tabs feed, metadata.
+    standard: 11 CP items kept (products, categories, orders, specifications, manufacturers,
+              order statuses, stock statuses, shipping, payment, taxes, customers);
+              hides product tabs attributes, related, discount, download, size, reward,
+              feed, metadata (Specifications tab stays visible).
+    minimal:  3 CP items kept (products, categories, orders) + Control Panel; hides product
+              tabs image, attributes, specifications, related, stock, discount, download,
+              size, reward, feed, metadata and 35 base product fields (alias, title_long,
+              sku, upc, jan, isbn, mpn, serial_number, registration_key, external_*,
+              manufacturer_id, price_original, tax_id, access, group, featured,
+              featured_background_image, video, public_download/play_*, condition,
+              type_feed, type_category_feed, special_parameter, special_image,
+              description, description_long, features); EAN stays visible.
++ Component configuration: fallback preset and presets for Super User (8), Administrator (7)
+  and Manager (6); complete is the default.
++ Hooks: body.ph-preset-* and body.ph-group-* classes (stable extension hooks for user.css),
+  wrapper classes PhocaUserCartGroup / PhocaCartUserGroup + ph-group-class + group-<ID>.
++ phocacartpreset.js - body classes, remembered-tab fallback (active tab if hidden).
+^ plg_system_phocacart hook: preset assets and body classes load before the administrator
+  document head is compiled, also on pages outside Phoca Cart (global menu presets), only for
+  authenticated administrator users with the component enabled.
++ media/com_phocacart/css/administrator/presets/info.md - documentation of selectors,
+  user.css examples, menu views, product tab IDs and base product fields.
+^ Phoca Fields / Field Groups menu entries are handled only for context=com_phocacart.item.
+^ Product edit selectors target the real #item wrapper (obsolete #phocacartitem removed).
+- Obsolete group-N CSS examples (.group-6 etc.) in phocacart.css no longer apply; preset
+  files contain no .group-N selectors.
+! Configuration (options) toolbar button is not targeted by menu selectors.
+
+
+=====================================================================
+9. ADMINISTRATION
+=====================================================================
+
+AI tab (product editor)
+-----------------------
++ ItemController::ai() proxies OpenAI Chat Completions server-side (CSRF token check,
+  core.edit / core.create on com_phocacart). Request body: typeId, prompt, token.
+$ ai_apikey stays on the server; aiApiKey removed from phParamsPC / the page.
+^ phocacartai.js posts to index.php?option=com_phocacart&task=item.ai and reads
+  choices[0].message.content; legacy max_tokens is mapped to max_completion_tokens on the server.
+^ config.xml: ai_model changed from a fixed list of retired models to a free text field with
+  default gpt-4o-mini; ai_parameters_* defaults use max_completion_tokens; updated language
+  strings for model and API key descriptions.
+
+Other
+-----
+^ Import/export, wizard, overlays, dynamic modals, sorting, tracking link preview, charts and
+  edit forms run on external administrator JS (see section 5).
+^ Item edit form: category validation (data-require-catid-multiple) and parent modal closing
+  kept in unified submit flow.
+^ Payment/shipping method edit: standard full-page overlay while loading plugin parameters.
+
+
+=====================================================================
+10. PLUGINS
+=====================================================================
+
+Payment
+-------
++ plugins/pcp/paypal_checkout - new separate PayPal Wallet payment plugin (Joomla 6 /
+  Phoca Cart): Orders API v2, PayPal Wallet Buttons only, order created from the persisted
+  Phoca Cart grand total, capture only after retrieving and validating the approved order,
+  webhook verification with configurable webhook ID, configurable pending/completed order
+  statuses, sandbox by default. Script: media/plg_pcp_paypal_checkout/js/paypal-checkout.js.
+! paypal_standard remains unchanged (inline redirect kept).
+^ pos_cash: cash tender/change calculation handled by phocapos.js.
+
+Shipping
+--------
+^ plugins/pcs/shipping_ceskaposta migrated to Joomla 6 namespaced src/ extension with
+  service provider (legacy entry point removed, manifest updated).
+^ Czech Post: assets and options are preloaded on the initial OPC request for published
+  Czech Post methods; picker settings and language JSON are snapshotted from the clicked
+  button; picker callback uses the method ID of the clicked button; capture-phase click
+  handler activates the method radio and OPC selected row without firing change before a
+  point is chosen; branch fields and selected-point summary are repopulated after fragment
+  refresh from shippingParams (escaped on output); cancelable generic checkout-message
+  event with classic alert fallback.
+^ Zásilkovna: all pickup-point values are written first, then exactly one bubbling change
+  event is dispatched only if a value changed (OPC sends a single shipping-save request).
++ Core event onPCSprepareCheckoutAssets - OPC passes published shipping method records to all
+  pcs plugins before rendering so plugins preload scripts/styles/options without per-plugin
+  onAfterRoute hooks or queries.
++ eventData['shippingParams'] - saved parameters of the currently selected shipping method
+  passed to the shipping edit event.
+^ Shared asset-preparation query includes every published shipping method regardless of type.
+
+System / task / view plugins
+----------------------------
+^ plg_system_phocacart: global administration preset hook (see section 8).
+^ plg_system_phocacartbooking and plg_system_phocacartsubscription: register their CSS
+  (booking.css / subscription.css) and shared status-labels.css only when active.
+^ pcv/image_photoswipe: DOM-API initializers (see section 5).
+! Checked free of executable jQuery / inline JS: plugins/pcf, pcl, pcs/shipping_standard,
+  pcp/cash_on_delivery, pcv/default, system/phocacart, system/phocacartbooking,
+  system/phocacartsubscription, user/phocacart, webservices/phocacart,
+  task/phocacartsubscription, modules/mod_phocacart_product.
+
+
+=====================================================================
+11. MODULES
+=====================================================================
+
+^ mod_phocacart_brands, mod_phocacart_product_scroller - shared external Swiper initializer.
+^ mod_phocacart_currency - auto-submit via data-auto-submit; offcanvas override works
+  without JavaScript.
+^ mod_phocacart_category - scroll-box with delegated controls, own JS folder in manifest,
+  own light/dark CSS.
+^ mod_phocacart_filter, mod_phocacart_search - static getAjax(), active route context,
+  delegated handlers.
+^ mod_phocacart_cart - synchronized by OPC JSON responses (cart module markup in fragments).
+^ Add-to-cart from modules/upsells triggers OPC fragment refresh (phocarequest.js -> OPC
+  coordinator).
+
+
+=====================================================================
+12. BOOKING AND SUBSCRIPTION
+=====================================================================
+
+^ Booking and subscription styles split into booking.css / subscription.css with central
+  colour tokens, light/dark mode (see section 7).
+^ Booking: quantity read-only badge in OPC cart, digital/booking-only carts bypass shipping
+  when Skip Shipping is enabled.
++ Documentation: "Phoca Cart - Booking Feature User Manual" and
+  "Phoca Cart - Subscription Feature User Manual" (configuration, mail templates, order
+  status synchronization, administration, test scenarios, FAQ).
+! Feature set documented in the manuals: booking modes (time slot, date range), slots,
+  night calculation, cart conflict validation, custom button text, admin calendar with
+  details modal, booking mail templates (com_phocacart.booking.*); subscription periods,
+  signup fee, renewal discount, grace period, ACL group add/remove, scheduled tasks
+  (phocacart.subscription.expiration / .notifications), mail templates
+  (com_phocacart.subscription.*).
+
+
+=====================================================================
+13. CONFIGURATION
+=====================================================================
+
++ checkout_layout_mode   - Classic / One-page (default: Classic)
++ opc_show_cart_sticky   - sticky cart summary in OPC
++ OPC sticky cart top offset (px, default 24)
++ opc_ajax_login         - AJAX login in OPC (default: off)
++ Administration preset fallback + presets for groups 8 / 7 / 6 (default: complete)
+^ ai_model               - text field (default gpt-4o-mini); ai_parameters_* use
+                           max_completion_tokens
+- aiApiKey is no longer passed to the browser (phParamsPC).
+
+
+=====================================================================
+14. LANGUAGE
+=====================================================================
+
++ New language keys (en-GB) for OPC (messages, empty-cart prompt, request error fallback,
+  close button), OPC settings, preset settings, AI model/API key descriptions.
+! Project standard: documentation and status notes are maintained in English.
+
+
+=====================================================================
+15. DOCUMENTATION
+=====================================================================
+
++ Joomla 6 shipping plugin (pcs) and payment plugin (pcp) developer guides
+  (phocacart-payment-plugin-guide.md and shipping guide): event naming, plugin-field
+  conventions, OPC behaviour, asset event, batch-update contract, shared pickup-button
+  styling, security notes, verification checklists, PayPal sandbox test matrix.
++ PhocaCartRequestPlan.md / PhocaCartRequestStatus.md - 4-stage refactoring plan and status.
++ PhocaCartChangeJavascript.md / PhocaCartDevelopStatusJavascript.md - jQuery/inline JS
+  migration plan and status.
++ PhocaCartAdministrationPresetsPlan.md and PhocaCartAdministrationPresets.md.
++ Booking and Subscription user manuals.
+! Two integration limitations documented (not guessed): the shipping branch-field event is a
+  sanitizer, not an order-rejection contract; standard payment checkout layout does not
+  render arbitrary plugin fields automatically.
+
+
+=====================================================================
+16. UPGRADE NOTES FOR DEVELOPERS AND TEMPLATE AUTHORS
+=====================================================================
+
+! Template overrides of tmpl/checkout/default_*.php keep working, but contents are now
+  generated by FileLayouts under layouts/phocacart/checkout/ - override those for deeper
+  changes.
+! Custom scripts relying on jQuery from Phoca Cart, on removed inline functions (e.g.
+  phSetCheckboxActive) or on the old RenderJs::renderAjax*() inline output must be updated
+  to delegated handlers / script options.
+! Plugins rendering inside OPC fragments must not rely on inline <script> or
+  WebAssetManager calls inside AJAX responses - preload assets on initial request
+  (onPCSprepareCheckoutAssets) or listen to phoca:checkout:sectionUpdated.
+! Filter/search module getAjax() must be static in custom forks (com_ajax fallback).
+! Preset CSS overrides belong into user.css using body.ph-preset-* / body.ph-group-* hooks.
+
+
+=====================================================================
+17. KNOWN LIMITATIONS / PENDING VERIFICATION (ALPHA)
+=====================================================================
+
+! Browser verification pending for most of the above, in particular: OPC integration
+  matrix (guest, logged-in, shipping/payment branch plugins, coupon, reward points,
+  digital-only, zero-total, empty cart), classic checkout regression, JS-disabled checkout,
+  responsive/theme review (Bootstrap 5 and UIkit, with/without quantity spinners),
+  Stage 3 filter/search/pagination, lightbox deep links and fade, attribute swatches.
+! PayPal Wallet plugin: sandbox flow reaches the end but final confirmation reported
+  "We could not confirm the PayPal payment."; webhook delivery and successful capture are
+  unverified. No credentials were used in development tests.
+! OPC order submission via JSON is deferred until payment plugin flows are validated.
+! Stage 12 of the JavaScript migration (final jquery.framework removal, full grep and
+  browser audit) is pending; HTMLHelper calendar and colorpicker behaviour in Joomla 6 must
+  be verified before the global removal.
+! Admin JS stages 9-11: wizard, import/export progress, modals and pickers, edit submits,
+  batch/copy, toolbars, filters and charts are unverified in browser.
+! AI tab not tested against the live OpenAI API.
+! Administration presets: browser checks pending for all groups, remembered-tab fallback,
+  menu behaviour outside the component, themes and reduced-width layouts.
+! Plugin-specific widgets in OPC fragments (Czech Post, Zásilkovna pickup widgets) need
+  retest on initial load and after fragment refresh.
+! Existing static-analysis diagnostics (not in modified logic): RenderMedia.php document
+  typing, User.php StdClass type, Ordering.php getOrderingCategoryArray().
+! graph.css is currently unused.

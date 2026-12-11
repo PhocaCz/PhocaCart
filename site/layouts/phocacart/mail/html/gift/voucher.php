@@ -8,6 +8,7 @@
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Price\Price;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
@@ -17,7 +18,7 @@ use Joomla\CMS\Language\Text;
 
 $styles = &$displayData['styles'];
 $attachments = &$displayData['attachments'];
-$price     = new PhocacartPrice();
+$price     = new Price();
 
 foreach ($displayData['gifts'] as $gift) {
    if ($gift['gift_image']) {

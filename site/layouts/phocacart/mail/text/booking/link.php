@@ -8,11 +8,12 @@
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Route\Route as PhocaRoute;
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\Mail\MailHelper;
+use Phoca\Component\Phocacart\Administrator\Mail\MailHelper;
 
 /** @var array $displayData */
-$accountUrl = MailHelper::link(PhocacartRoute::getAccountRoute());
+$accountUrl = MailHelper::link(PhocaRoute::getAccountRoute());
 
 echo str_repeat('-', 50) . "\n\n";
 echo Text::_('COM_PHOCACART_MAIL_BOOKING_VIEW_BOOKING') . ":\n";

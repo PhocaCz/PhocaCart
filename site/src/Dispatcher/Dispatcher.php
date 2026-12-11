@@ -1,0 +1,21 @@
+<?php
+/* @package Joomla
+ * @copyright Copyright (C) Open Source Matters. All rights reserved.
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU/GPL, see LICENSE.php
+ * @extension Phoca Extension
+ * @copyright Copyright (C) Jan Pavelka www.phoca.cz
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU/GPL
+ */
+
+namespace Phoca\Component\Phocacart\Site\Dispatcher;
+
+\defined('_JEXEC') or die;
+
+use Phoca\Component\Phocacart\Administrator\Dispatcher\Dispatcher as AdminDispatcher;
+
+/**
+ * Site component dispatcher inheriting format=json controller resolution.
+ */
+class Dispatcher extends AdminDispatcher
+{
+}

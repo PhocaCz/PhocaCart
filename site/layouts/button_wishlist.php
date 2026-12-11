@@ -7,6 +7,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 $d = $displayData;
@@ -21,11 +22,7 @@ $d = $displayData;
             <input type="hidden" name="option" value="com_phocacart" />
             <input type="hidden" name="return" value="<?php echo $d['return']; ?>" />
 
-            <?php if (isset($d['method']) && (int)$d['method'] > 0) { ?>
-                <a href="javascript:void(0)" onclick="phItemWishListBoxFormAjax('phWishList<?php echo (int)$d['id']; ?>');" title="<?php echo Text::_('COM_PHOCACART_ADD_TO_WISH_LIST'); ?>"><?php echo PhocacartRenderIcon::icon($d['s']['i']['wish-list']) ?></a>
-            <?php } else { ?>
-                <a href="javascript:void(0)" onclick="document.getElementById('phWishList<?php echo (int)$d['id']; ?>').submit();" title="<?php echo Text::_('COM_PHOCACART_ADD_TO_WISH_LIST'); ?>"><?php echo PhocacartRenderIcon::icon($d['s']['i']['wish-list']) ?></a>
-            <?php } ?>
+            <button type="submit" class="ph-js-request-submit ph-js-icon-submit" data-request-type="wishlist" data-request-task="add" data-method="<?php echo isset($d['method']) ? (int)$d['method'] : 0; ?>" data-form-id="phWishList<?php echo (int)$d['id']; ?>" title="<?php echo Text::_('COM_PHOCACART_ADD_TO_WISH_LIST'); ?>"><?php echo RenderIcon::icon($d['s']['i']['wish-list']) ?></button>
 
             <?php echo HTMLHelper::_('form.token'); ?>
         </form>

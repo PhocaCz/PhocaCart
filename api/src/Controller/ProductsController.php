@@ -52,18 +52,19 @@ class ProductsController extends BaseApiController
 
     public function displayList()
     {
-        $app = Factory::getApplication();
+        /** @var CMSWebApplicationInterface $app */
+$app = Factory::getApplication();
 
         if ($lang = $app->getInput()->getCmd('language')) {
-            $app->setUserState('com_phocacart.phocacartitems.filter.language', $lang);
+            $app->setUserState('com_phocacart.items.filter.language', $lang);
         }
 
         if ($sku = $app->getInput()->getCmd('sku')) {
-            $app->setUserState('com_phocacart.phocacartitems.filter.sku', $sku);
+            $app->setUserState('com_phocacart.items.filter.sku', $sku);
         }
 
         if ($gtin = $app->getInput()->getCmd('gtin')) {
-            $app->setUserState('com_phocacart.phocacartitems.filter.gtin', $gtin);
+            $app->setUserState('com_phocacart.items.filter.gtin', $gtin);
         }
 
         return parent::displayList();

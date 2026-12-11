@@ -1,0 +1,273 @@
+:root {
+    --phoca-colorpicker-text: #27343b;
+    --phoca-colorpicker-muted: #63717a;
+    --phoca-colorpicker-surface: #ffffff;
+    --phoca-colorpicker-soft: #f3f5f6;
+    --phoca-colorpicker-border: #c8d0d5;
+    --phoca-colorpicker-hover: #e8eef2;
+    --phoca-colorpicker-focus: #2672ce;
+    --phoca-colorpicker-shadow: rgb(20 35 45 / 22%);
+    --phoca-colorpicker-input-bg: #ffffff;
+    --phoca-colorpicker-trigger-bg: #f3f5f6;
+    --phoca-colorpicker-trigger-hover: #e8eef2;
+    --phoca-colorpicker-icon-red: #ed5965;
+    --phoca-colorpicker-icon-orange: #f5a542;
+    --phoca-colorpicker-icon-yellow: #f1d34b;
+    --phoca-colorpicker-icon-green: #55b87a;
+    --phoca-colorpicker-icon-blue: #4d9de0;
+    --phoca-colorpicker-icon-violet: #9c6ade;
+}
+
+[data-bs-theme="dark"],
+[data-color-scheme="dark"] {
+    --phoca-colorpicker-text: #e8edf0;
+    --phoca-colorpicker-muted: #aab5bc;
+    --phoca-colorpicker-surface: #252c31;
+    --phoca-colorpicker-soft: #30383e;
+    --phoca-colorpicker-border: #59656d;
+    --phoca-colorpicker-hover: #3a454d;
+    --phoca-colorpicker-focus: #83b9ff;
+    --phoca-colorpicker-shadow: rgb(0 0 0 / 45%);
+    --phoca-colorpicker-input-bg: #20262b;
+    --phoca-colorpicker-trigger-bg: #30383e;
+    --phoca-colorpicker-trigger-hover: #3a454d;
+    --phoca-colorpicker-icon-red: #ff6b78;
+    --phoca-colorpicker-icon-orange: #ffb456;
+    --phoca-colorpicker-icon-yellow: #f5dd63;
+    --phoca-colorpicker-icon-green: #65cf8d;
+    --phoca-colorpicker-icon-blue: #65b5f5;
+    --phoca-colorpicker-icon-violet: #b184f2;
+}
+
+.ph-colorpicker-control {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: stretch;
+    vertical-align: middle;
+    overflow: hidden;
+    background: var(--phoca-colorpicker-input-bg);
+    border: 1px solid var(--phoca-colorpicker-border);
+    border-radius: 0.4rem;
+    box-sizing: border-box;
+}
+
+.ph-colorpicker-control:focus-within {
+    border-color: var(--phoca-colorpicker-focus);
+    outline: 2px solid var(--phoca-colorpicker-focus);
+    outline-offset: 1px;
+}
+
+.ph-colorpicker-control .phColorText {
+    width: 8rem;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 2.25rem;
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0.35rem 0.55rem;
+    color: var(--phoca-colorpicker-text);
+    font: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.ph-colorpicker-control .phColorText:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.ph-colorpicker-control .phColorTextPickerButton {
+    display: inline-flex;
+    width: 2.5rem;
+    min-width: 2.5rem;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--phoca-colorpicker-text);
+    background: var(--phoca-colorpicker-trigger-bg);
+    border: 0;
+    border-left: 1px solid var(--phoca-colorpicker-border);
+    border-radius: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.ph-colorpicker-control .phColorTextPickerButton:hover,
+.ph-colorpicker-control .phColorTextPickerButton[aria-expanded="true"] {
+    background: var(--phoca-colorpicker-trigger-hover);
+}
+
+.ph-colorpicker-trigger-icon {
+    display: block;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: conic-gradient(
+        var(--phoca-colorpicker-icon-red) 0deg 60deg,
+        var(--phoca-colorpicker-icon-orange) 60deg 120deg,
+        var(--phoca-colorpicker-icon-yellow) 120deg 180deg,
+        var(--phoca-colorpicker-icon-green) 180deg 240deg,
+        var(--phoca-colorpicker-icon-blue) 240deg 300deg,
+        var(--phoca-colorpicker-icon-violet) 300deg 360deg
+    );
+    border: 1px solid var(--phoca-colorpicker-border);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.15rem var(--phoca-colorpicker-input-bg);
+    box-sizing: border-box;
+}
+
+.phoca-colorpicker {
+    position: fixed;
+    z-index: 2100;
+    width: min(20rem, calc(100vw - 1rem));
+    max-height: min(80vh, 30rem);
+    overflow: auto;
+    padding: 0.65rem;
+    color: var(--phoca-colorpicker-text);
+    background: var(--phoca-colorpicker-surface);
+    border: 1px solid var(--phoca-colorpicker-border);
+    border-radius: 0.65rem;
+    box-shadow: 0 0.5rem 1.5rem var(--phoca-colorpicker-shadow);
+    box-sizing: border-box;
+}
+
+.phoca-colorpicker__header {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.65rem;
+}
+
+.phoca-colorpicker__preview {
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    background-color: var(--phoca-preview-color);
+    border: 1px solid var(--phoca-colorpicker-border);
+    border-radius: 0.4rem;
+    box-sizing: border-box;
+}
+
+.phoca-colorpicker__value {
+    flex: 1 1 auto;
+    color: var(--phoca-colorpicker-text);
+    font-family: monospace;
+    font-size: 0.875rem;
+}
+
+.phoca-colorpicker__tools {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.phoca-colorpicker__custom {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--phoca-colorpicker-muted);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.phoca-colorpicker__custom input {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    overflow: hidden;
+    background: var(--phoca-colorpicker-surface);
+    border: 1px solid var(--phoca-colorpicker-border);
+    border-radius: 0.35rem;
+    cursor: pointer;
+}
+
+.phoca-colorpicker__clear,
+.phoca-colorpicker__close {
+    display: inline-flex;
+    min-width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.45rem;
+    color: var(--phoca-colorpicker-text);
+    font: inherit;
+    background: var(--phoca-colorpicker-soft);
+    border: 1px solid var(--phoca-colorpicker-border);
+    border-radius: 0.35rem;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.phoca-colorpicker__close {
+    width: 2rem;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.phoca-colorpicker__clear:hover,
+.phoca-colorpicker__close:hover {
+    background: var(--phoca-colorpicker-hover);
+}
+
+.phoca-colorpicker__basic {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.2rem;
+    margin-bottom: 0.55rem;
+}
+
+.phoca-colorpicker__spectrum {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    gap: 1px;
+}
+
+.phoca-colorpicker__swatch {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1;
+    padding: 0;
+    background: var(--phoca-swatch-color);
+    border: 1px solid rgb(0 0 0 / 16%);
+    border-radius: 0.12rem;
+    cursor: pointer;
+}
+
+.phoca-colorpicker__basic .phoca-colorpicker__swatch {
+    min-height: 1.35rem;
+    border-radius: 0.25rem;
+}
+
+.phoca-colorpicker__swatch[aria-pressed="true"] {
+    outline: 2px solid var(--phoca-colorpicker-focus);
+    outline-offset: 1px;
+    z-index: 1;
+}
+
+.phoca-colorpicker__swatch:hover,
+.phoca-colorpicker__swatch:focus-visible {
+    outline: 2px solid var(--phoca-colorpicker-focus);
+    outline-offset: 1px;
+    z-index: 2;
+}
+
+.phoca-colorpicker__custom input:focus-visible,
+.phoca-colorpicker__clear:focus-visible,
+.phoca-colorpicker__close:focus-visible {
+    outline: 2px solid var(--phoca-colorpicker-focus);
+    outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+    .phoca-colorpicker {
+        padding: 0.5rem;
+    }
+
+    .phoca-colorpicker__custom span {
+        display: none;
+    }
+}

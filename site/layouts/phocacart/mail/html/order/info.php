@@ -8,6 +8,7 @@
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Order\Order;
 /** @var array $displayData */
 /** @var Joomla\Registry\Registry $params */
 /** @var EmailDocumentType $documentType */
@@ -16,7 +17,7 @@ $documentType = $displayData['documentType'];
 
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
-use Phoca\PhocaCart\Constants\EmailDocumentType;
+use Phoca\Component\Phocacart\Administrator\Constants\EmailDocumentType;
 
 switch ($documentType) {
     case EmailDocumentType::Order:
@@ -24,13 +25,13 @@ switch ($documentType) {
         break;
     case EmailDocumentType::Invoice:
         echo '<div><h1>'.Text::_('COM_PHOCACART_INVOICE').'</h1></div>';
-        echo '<div><b>'.Text::_('COM_PHOCACART_INVOICE_NR').'</b>: '.PhocacartOrder::getInvoiceNumber($displayData['order']->id, $displayData['order']->date, $displayData['order']->invoice_number).'</div>';
+        echo '<div><b>'.Text::_('COM_PHOCACART_INVOICE_NR').'</b>: '.Order::getInvoiceNumber($displayData['order']->id, $displayData['order']->date, $displayData['order']->invoice_number).'</div>';
         echo '<div><b>'.Text::_('COM_PHOCACART_INVOICE_DATE').'</b>: '.HTMLHelper::date($displayData['order']->invoice_date, 'DATE_FORMAT_LC4').'</div>';
         if ($params->get( 'display_time_of_supply_invoice', 0 ) && $displayData['order']->invoice_time_of_supply && $displayData['order']->invoice_time_of_supply != '0000-00-00 00:00:00') {
             echo '<div><b>' . Text::_('COM_PHOCACART_DATE_OF_TAXABLE_SUPPLY') . '</b>: ' . HTMLHelper::date($displayData['order']->invoice_time_of_supply, 'DATE_FORMAT_LC4') . '</div>';
         }
-        echo '<div><b>'.Text::_('COM_PHOCACART_INVOICE_DUE_DATE').'</b>: '.PhocacartOrder::getInvoiceDueDate($displayData['order']->id, $displayData['order']->date, $displayData['order']->invoice_due_date, 'DATE_FORMAT_LC4').'</div>';
-        echo '<div><b>'.Text::_('COM_PHOCACART_PAYMENT_REFERENCE_NUMBER').'</b>: '.PhocacartOrder::getPaymentReferenceNumber($displayData['order']->id, $displayData['order']->date, $displayData['order']->invoice_prn, 'DATE_FORMAT_LC4').'</div>';
+        echo '<div><b>'.Text::_('COM_PHOCACART_INVOICE_DUE_DATE').'</b>: '.Order::getInvoiceDueDate($displayData['order']->id, $displayData['order']->date, $displayData['order']->invoice_due_date, 'DATE_FORMAT_LC4').'</div>';
+        echo '<div><b>'.Text::_('COM_PHOCACART_PAYMENT_REFERENCE_NUMBER').'</b>: '.Order::getPaymentReferenceNumber($displayData['order']->id, $displayData['order']->date, $displayData['order']->invoice_prn, 'DATE_FORMAT_LC4').'</div>';
         break;
     case EmailDocumentType::DeliveryNote:
         echo '<div><h1>'.Text::_('COM_PHOCACART_DELIVERY_NOTE').'</h1></div>';
@@ -38,7 +39,7 @@ switch ($documentType) {
 }
 
 echo '<div>&nbsp;</div>';
-echo '<div><b>'.Text::_('COM_PHOCACART_ORDER_NR').'</b>: '.PhocacartOrder::getOrderNumber($displayData['order']->id, $displayData['order']->date, $displayData['order']->order_number).'</div>';
+echo '<div><b>'.Text::_('COM_PHOCACART_ORDER_NR').'</b>: '.Order::getOrderNumber($displayData['order']->id, $displayData['order']->date, $displayData['order']->order_number).'</div>';
 echo '<div><b>'.Text::_('COM_PHOCACART_ORDER_DATE').'</b>: '.HTMLHelper::date($displayData['order']->date, 'DATE_FORMAT_LC4').'</div>';
 echo '<div>&nbsp;</div>';
 

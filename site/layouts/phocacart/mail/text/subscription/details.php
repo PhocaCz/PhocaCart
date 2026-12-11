@@ -8,13 +8,14 @@
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Subscription\Subscription;
 use Joomla\CMS\Language\Text;
 
 /** @var array $displayData */
 $subscription = $displayData['subscription'];
 $product = $displayData['product'];
 
-$statusText = Text::_(\PhocacartSubscription::getStatus($subscription->status));
+$statusText = Text::_(Subscription::getStatus($subscription->status));
 
 echo Text::_('COM_PHOCACART_PRODUCT') . ": " . $product->title . "\n";
 

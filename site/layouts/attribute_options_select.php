@@ -7,18 +7,19 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Image\Image;
+use Phoca\Component\Phocacart\Administrator\Price\Price;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
-use Phoca\PhocaCart\Filesystem\File;
+use Phoca\Component\Phocacart\Administrator\Filesystem\File;
 $d 					= $displayData;
 $displayData 		= null;
 $v 					= $d['attribute'];
 $attributeIdName	= 'V'.$d['typeview'].'P'.(int)$d['product_id'].'A'.(int)$v->id;
 $productIdName		= 'V'.$d['typeview'].'P'.(int)$d['product_id'];
-$iconType			= $d['s']['i']['icon-type'];
-$price				= new PhocacartPrice();
+$price				= new Price();
 
-$attr				= array();
+$attr				= [];
 $attr[]				= 'id="phItemAttribute'.$attributeIdName.'"';// ID
 $attr[]				= 'class="form-select chosen-select ph-item-input-set-attributes phj'. $d['typeview'].' phjProductAttribute"';// CLASS
 $attr[]				= $d['required']['attribute'];
@@ -28,7 +29,6 @@ $attr[]				= 'data-product-id-name="'. $productIdName.'"';// Product ID - Unique
 $attr[]				= 'data-attribute-type="'. $v->type.'"';// Type of attribute (select, checkbox, color, image)
 $attr[]				= 'data-attribute-id-name="'. $attributeIdName.'"';// Attribute ID - Unique name between different views and products
 $attr[]				= 'data-type-view="'. $d['typeview'].'"';// In which view are attributes displayed: Category, Items, Item, Quick Item
-$attr[]				= 'data-type-icon="'. $iconType.'"';// Which icons are used on the site (Bootstrap Glyphicons | Font Awesome | ...)
 $attr[]				= 'data-required="'.$d['required']['required'].'"';
 $attr[]				= 'data-alias="'.htmlspecialchars($v->alias).'"';
 
@@ -58,9 +58,9 @@ foreach ($v->options as $k2 => $v2) {
 
 	if ($d['dynamic_change_image'] == 1) {
 		if ($d['image_size'] == 'large' && isset($v2->image) && $v2->image != '') {
-			$imageO 	= PhocacartImage::getThumbnailName($d['pathitem'], $v2->image, $d['image_size']);
+			$imageO 	= Image::getThumbnailName($d['pathitem'], $v2->image, $d['image_size']);
 		} else if ($d['image_size'] == 'medium' && isset($v2->image) && $v2->image != '') {
-			$imageO 	= PhocacartImage::getThumbnailName($d['pathitem'], $v2->image, $d['image_size']);
+			$imageO 	= Image::getThumbnailName($d['pathitem'], $v2->image, $d['image_size']);
 		}
 
 		if (isset($imageO->rel) && $imageO->rel != '') {

@@ -7,6 +7,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Utils\Utils;
 $d = $displayData;
 
 if ($d['t']['display_webp_images'] == 1) {
@@ -53,11 +54,11 @@ if ($d['t']['display_webp_images'] == 1) {
     if(isset($d['src']) && strtolower(pathinfo($d['src'], PATHINFO_EXTENSION)) == 'svg') {
         // SVG Support
         if (isset($d['src'])) {
-            $d['src'] = PhocacartUtils::getSvgOriginalInsteadThumb($d['src']);
+            $d['src'] = Utils::getSvgOriginalInsteadThumb($d['src']);
         }
 
         if (isset($d['data-image'])) {
-            $d['data-image'] = PhocacartUtils::getSvgOriginalInsteadThumb($d['data-image']);
+            $d['data-image'] = Utils::getSvgOriginalInsteadThumb($d['data-image']);
         }
 
         echo '<img';

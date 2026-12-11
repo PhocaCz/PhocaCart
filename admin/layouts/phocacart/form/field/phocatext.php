@@ -12,7 +12,7 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\I18n\I18nHelper;
+use Phoca\Component\Phocacart\Administrator\I18n\I18nHelper;
 
 extract($displayData);
 /**
@@ -124,19 +124,23 @@ $addonAfterHtml  = '';
 if ($addonAfter) {
     $addonAfterHtml = '<span class="input-group-text">' . Text::_($addonAfter) . '</span>';
 }
-if ($showCopyButton) {
-    $addonAfterHtml .= '<button type="button" class="btn btn-primary" onclick="let el = document.getElementById(\'' . $id . '\'); el.select(); el.setSelectionRange(0, 99999); document.execCommand(\'copy\'); return false;"><span class="icon icon-copy"></span></button>';
-}
-if ($showLinkButton) {
-    $addonAfterHtml .= '<a href="#" class="btn btn-primary" target="_blank" onclick="let el = document.getElementById(\'' . $id . '\'); this.setAttribute(\'href\', el.value); return true;"><span class="icon icon-link"></span></a>';
-}
-if ($showTranslation) {
-    $addonAfterHtml .= '<span class="input-group-text bg-light text-dark border-primary-subtle"><span class="icon icon-language me-2"></span> ' . Text::_($value) . '</span>';
-}
 ?>
 
 <?php foreach($languages as $language) : ?>
-  <?php if ($addonBeforeHtml || $addonAfterHtml || $i18n) : ?>
+  <?php
+    $fieldId = $id . ($i18n ? '-' . $language->lang_code : '');
+    $fieldAddonAfterHtml = $addonAfterHtml;
+    if ($showCopyButton) {
+        $fieldAddonAfterHtml .= '<button type="button" class="btn btn-primary ph-js-copy-field" data-copy-target="' . $this->escape($fieldId) . '"><span class="icon icon-copy"></span></button>';
+    }
+    if ($showLinkButton) {
+        $fieldAddonAfterHtml .= '<a href="#" class="btn btn-primary ph-js-open-field-link" target="_blank" rel="noopener" data-link-target="' . $this->escape($fieldId) . '"><span class="icon icon-link"></span></a>';
+    }
+    if ($showTranslation) {
+        $fieldAddonAfterHtml .= '<span class="input-group-text bg-light text-dark border-primary-subtle"><span class="icon icon-language me-2"></span> ' . Text::_($value) . '</span>';
+    }
+  ?>
+  <?php if ($addonBeforeHtml || $fieldAddonAfterHtml || $i18n) : ?>
   <div class="input-group">
   <?php endif; ?>
 
@@ -151,7 +155,7 @@ if ($showTranslation) {
     <input
         type="text"
         name="<?php echo $name . ($i18n ? '[' . $language->lang_code . ']' : ''); ?>"
-        id="<?php echo $id . ($i18n ? '-' . $language->lang_code : ''); ?>"
+        id="<?php echo $fieldId; ?>"
         value="<?php echo htmlspecialchars($i18n ? $value[$language->lang_code] ?? '' : $value, ENT_COMPAT, 'UTF-8'); ?>"
         <?php echo $dirname; ?>
         <?php echo implode(' ', !$i18n || $language->lang_code !== $defLanguage ? $attributes : $defLangAttributes); ?>
@@ -164,9 +168,9 @@ if ($showTranslation) {
       </span>
     <?php endif;  ?>
 
-    <?php echo $addonAfterHtml; ?>
+    <?php echo $fieldAddonAfterHtml; ?>
 
-  <?php if ($addonBeforeHtml || $addonAfterHtml || $i18n) : ?>
+  <?php if ($addonBeforeHtml || $fieldAddonAfterHtml || $i18n) : ?>
   </div>
   <?php endif; ?>
 

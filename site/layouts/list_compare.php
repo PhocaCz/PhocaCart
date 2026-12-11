@@ -7,6 +7,8 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
+use Phoca\Component\Phocacart\Administrator\Route\Route as PhocaRoute;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -17,9 +19,9 @@ if (!empty($d['compare'])) {
 		// Try to find the best menu link
 
 		if (isset($v->catid2) && (int)$v->catid2 > 0 && isset($v->catalias2) && $v->catalias2 != '') {
-			$linkProduct 	= Route::_(PhocacartRoute::getItemRoute($v->id, $v->catid2, $v->alias, $v->catalias2));
+			$linkProduct 	= Route::_(PhocaRoute::getItemRoute($v->id, $v->catid2, $v->alias, $v->catalias2));
 		} else {
-			$linkProduct 	= Route::_(PhocacartRoute::getItemRoute($v->id, $v->catid, $v->alias, $v->catalias));
+			$linkProduct 	= Route::_(PhocaRoute::getItemRoute($v->id, $v->catid, $v->alias, $v->catalias));
 		}
 
 ?>
@@ -33,11 +35,7 @@ if (!empty($d['compare'])) {
 			<input type="hidden" name="option" value="com_phocacart" />
 			<input type="hidden" name="return" value="<?php echo $d['actionbase64']; ?>" />
 			<div class="<?php echo $d['s']['c']['pull-right'] ?> ph-category-item-compare-box">
-			<?php if (isset($d['method']) && (int)$d['method'] > 0) { ?>
-				<div class="ph-category-item-compare"><a href="javascript:void(0)" onclick="phItemRemoveCompareFormAjax('phCompareRemove<?php echo (int)$v->id; ?>');" title="<?php echo Text::_('COM_PHOCACART_REMOVE_FROM_COMPARISON_LIST'); ?>"><?php echo PhocacartRenderIcon::icon($d['s']['i']['remove']) ?></a></div>
-			<?php } else { ?>
-				<div class="ph-category-item-compare"><a href="javascript:void(0)" onclick="document.getElementById('phCompareRemove<?php echo (int)$v->id; ?>').submit();" title="<?php echo Text::_('COM_PHOCACART_REMOVE_FROM_COMPARISON_LIST'); ?>"><?php echo PhocacartRenderIcon::icon($d['s']['i']['remove']) ?></a></div>
-			<?php } ?>
+				<div class="ph-category-item-compare"><button type="submit" class="ph-js-request-submit ph-js-icon-submit" data-request-type="compare" data-request-task="remove" data-method="<?php echo isset($d['method']) ? (int)$d['method'] : 0; ?>" data-form-id="phCompareRemove<?php echo (int)$v->id; ?>" title="<?php echo Text::_('COM_PHOCACART_REMOVE_FROM_COMPARISON_LIST'); ?>"><?php echo RenderIcon::icon($d['s']['i']['remove']) ?></button></div>
 			</div>
 		<?php echo HTMLHelper::_('form.token'); ?>
 		</form>

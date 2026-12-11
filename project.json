@@ -5,7 +5,7 @@
 	"license": "GNU/GPL",
 	"projectName": "PhocaCart",
 	"extensionName": "Phoca Cart",
-	"nameSpace": "Phoca\\Component\\PhocaCart",
+	"nameSpace": "Phoca\\Component\\Phocacart",
 	"projectInitials" : "PC",				  
 	"description": "Phoca Cart is a powerful, fully-featured e-commerce solution built natively for Joomla.",
 	"projectUrl": "https://www.phoca.cz/phocacart",
@@ -35,296 +35,296 @@
 		"submenu": {
 			"0" : {
 				"image": "class:cp",
-				"view": "phocacartcp",
-				"link": "option=com_phocacart&amp;view=phocacartcp",
+				"view": "cp",
+				"link": "option=com_phocacart&amp;view=cp",
 				"title": "COM_PHOCACART_CONTROLPANEL"
 			},
 			"1" : {
 				"image": "class:items",
-				"view": "phocacartitems",
-				"link": "option=com_phocacart&amp;view=phocacartitems",
+				"view": "items",
+				"link": "option=com_phocacart&amp;view=items",
 				"title": "COM_PHOCACART_PRODUCTS"
 			},
 			"2" : {
 				"image": "class:categories",
-				"view": "phocacartcategories",
-				"link": "option=com_phocacart&amp;view=phocacartcategories",
+				"view": "categories",
+				"link": "option=com_phocacart&amp;view=categories",
 				"title": "COM_PHOCACART_CATEGORIES"
 			},
 			"3" : {
 				"image": "class:specifications",
-				"view": "phocacartspecifications",
-				"link": "option=com_phocacart&amp;view=phocacartspecifications",
+				"view": "specifications",
+				"link": "option=com_phocacart&amp;view=specifications",
 				"title": "COM_PHOCACART_SPECIFICATIONS"
 			},
 			"4" : {
 				"image": "class:manufacturers",
-				"view": "phocacartmanufacturers",
-				"link": "option=com_phocacart&amp;view=phocacartmanufacturers",
+				"view": "manufacturers",
+				"link": "option=com_phocacart&amp;view=manufacturers",
 				"title": "COM_PHOCACART_MANUFACTURERS"
 			},
 			"5" : {
 				"image": "class:orders",
-				"view": "phocacartorders",
-				"link": "option=com_phocacart&amp;view=phocacartorders",
+				"view": "orders",
+				"link": "option=com_phocacart&amp;view=orders",
 				"title": "COM_PHOCACART_ORDERS"
 			},
 			"6" : {
 				"image": "class:orderstatuses",
-				"view": "phocacartstatuses",
-				"link": "option=com_phocacart&amp;view=phocacartstatuses",
+				"view": "statuses",
+				"link": "option=com_phocacart&amp;view=statuses",
 				"title": "COM_PHOCACART_ORDER_STATUSES"
 			},
 			"7": {
 				"image": "class:stockstatuses",
-				"view": "phocacartstockstatuses",
-				"link": "option=com_phocacart&amp;view=phocacartstockstatuses",
+				"view": "stockstatuses",
+				"link": "option=com_phocacart&amp;view=stockstatuses",
 				"title": "COM_PHOCACART_STOCK_STATUSES"
 			},
 			"8": {
 				"image": "class:shippings",
-				"view": "phocacartshippings",
-				"link": "option=com_phocacart&amp;view=phocacartshippings",
+				"view": "shippings",
+				"link": "option=com_phocacart&amp;view=shippings",
 				"title": "COM_PHOCACART_SHIPPING"
 			},
 			"9": {
 				"image": "class:countries",
-				"view": "phocacartcountries",
-				"link": "option=com_phocacart&amp;view=phocacartcountries",
+				"view": "countries",
+				"link": "option=com_phocacart&amp;view=countries",
 				"title": "COM_PHOCACART_COUNTRIES"
 			},
 			"10": {
 				"image": "class:regions",
-				"view": "phocacartregions",
-				"link": "option=com_phocacart&amp;view=phocacartregions",
+				"view": "regions",
+				"link": "option=com_phocacart&amp;view=regions",
 				"title": "COM_PHOCACART_REGIONS"
 			},
 			"11": {
 				"image": "class:zones",
-				"view": "phocacartzones",
-				"link": "option=com_phocacart&amp;view=phocacartzones",
+				"view": "zones",
+				"link": "option=com_phocacart&amp;view=zones",
 				"title": "COM_PHOCACART_ZONES"
 			},
 			"12": {
 				"image": "class:payments",
-				"view": "phocacartpayments",
-				"link": "option=com_phocacart&amp;view=phocacartpayments",
+				"view": "payments",
+				"link": "option=com_phocacart&amp;view=payments",
 				"title": "COM_PHOCACART_PAYMENT"
 			},
 			"13": {
 				"image": "class:currencies",
-				"view": "phocacartcurrencies",
-				"link": "option=com_phocacart&amp;view=phocacartcurrencies",
+				"view": "currencies",
+				"link": "option=com_phocacart&amp;view=currencies",
 				"title": "COM_PHOCACART_CURRENCIES"
 			},
 			"14": {
 				"image": "class:taxes",
-				"view": "phocacarttaxes",
-				"link": "option=com_phocacart&amp;view=phocacarttaxes",
+				"view": "taxes",
+				"link": "option=com_phocacart&amp;view=taxes",
 				"title": "COM_PHOCACART_TAXES"
 			},
 			"15": {
 				"image": "class:users",
-				"view": "phocacartusers",
-				"link": "option=com_phocacart&amp;view=phocacartusers",
+				"view": "users",
+				"link": "option=com_phocacart&amp;view=users",
 				"title": "COM_PHOCACART_CUSTOMERS"
 			},
 			"16": {
 				"image": "class:groups",
-				"view": "phocacartgroups",
-				"link": "option=com_phocacart&amp;view=phocacartgroups",
+				"view": "groups",
+				"link": "option=com_phocacart&amp;view=groups",
 				"title": "COM_PHOCACART_CUSTOMER_GROUPS"
 			},
 			"17": {
 				"image": "class:rewards",
-				"view": "phocacartrewards",
-				"link": "option=com_phocacart&amp;view=phocacartrewards",
+				"view": "rewards",
+				"link": "option=com_phocacart&amp;view=rewards",
 				"title": "COM_PHOCACART_REWARD_POINTS"
 			},
 			"18": {
 				"image": "class:formfields",
-				"view": "phocacartformfields",
-				"link": "option=com_phocacart&amp;view=phocacartformfields",
+				"view": "formfields",
+				"link": "option=com_phocacart&amp;view=formfields",
 				"title": "COM_PHOCACART_FORM_FIELDS"
 			},
 			"19": {
 				"image": "class:reviews",
-				"view": "phocacartreviews",
-				"link": "option=com_phocacart&amp;view=phocacartreviews",
+				"view": "reviews",
+				"link": "option=com_phocacart&amp;view=reviews",
 				"title": "COM_PHOCACART_REVIEWS"
 			},
 			"20": {
 				"image": "class:coupons",
-				"view": "phocacartcoupons",
-				"link": "option=com_phocacart&amp;view=phocacartcoupons",
+				"view": "coupons",
+				"link": "option=com_phocacart&amp;view=coupons",
 				"title": "COM_PHOCACART_COUPONS"
 			},
 			"21": {
 				"image": "class:discounts",
-				"view": "phocacartdiscounts",
-				"link": "option=com_phocacart&amp;view=phocacartdiscounts",
+				"view": "discounts",
+				"link": "option=com_phocacart&amp;view=discounts",
 				"title": "COM_PHOCACART_DISCOUNTS"
 			},
 			"22": {
 				"image": "class:downloads",
-				"view": "phocacartdownloads",
-				"link": "option=com_phocacart&amp;view=phocacartdownloads",
+				"view": "downloads",
+				"link": "option=com_phocacart&amp;view=downloads",
 				"title": "COM_PHOCACART_DOWNLOADS"
 			},
 			"23": {
 				"image": "class:tags",
-				"view": "phocacarttags",
-				"link": "option=com_phocacart&amp;view=phocacarttags",
+				"view": "tags",
+				"link": "option=com_phocacart&amp;view=tags",
 				"title": "COM_PHOCACART_TAGS"
 			},
 			"24": {
 				"image": "class:parameters",
-				"view": "phocacartparameters",
-				"link": "option=com_phocacart&amp;view=phocacartparameters",
+				"view": "parameters",
+				"link": "option=com_phocacart&amp;view=parameters",
 				"title": "COM_PHOCACART_PARAMETERS"
 			},
 			"25": {
 				"image": "class:parametervalues",
-				"view": "phocacartparametervalues",
-				"link": "option=com_phocacart&amp;view=phocacartparametervalues",
+				"view": "parametervalues",
+				"link": "option=com_phocacart&amp;view=parametervalues",
 				"title": "COM_PHOCACART_PARAMETER_VALUES"
 			},
 			"26": {
 				"image": "class:fieldgroups",
-				"view": "phocacartfieldgroups",
-				"link": "option=com_fields&amp;view=groups&amp;context=com_phocacart.phocacartitem",
+				"view": "fieldgroups",
+				"link": "option=com_fields&amp;view=groups&amp;context=com_phocacart.item",
 				"title": "JGLOBAL_FIELD_GROUPS"
 			},
 			"27": {
 				"image": "class:fields",
-				"view": "phocacartfields",
-				"link": "option=com_fields&amp;context=com_phocacart.phocacartitem",
+				"view": "fields",
+				"link": "option=com_fields&amp;context=com_phocacart.item",
 				"title": "JGLOBAL_FIELDS"
 			},
 			"28": {
 				"image": "class:feeds",
-				"view": "phocacartfeeds",
-				"link": "option=com_phocacart&amp;view=phocacartfeeds",
+				"view": "feeds",
+				"link": "option=com_phocacart&amp;view=feeds",
 				"title": "COM_PHOCACART_XML_FEEDS"
 			},
 			"29": {
 				"image": "class:wishlists",
-				"view": "phocacartwishlists",
-				"link": "option=com_phocacart&amp;view=phocacartwishlists",
+				"view": "wishlists",
+				"link": "option=com_phocacart&amp;view=wishlists",
 				"title": "COM_PHOCACART_WISH_LISTS"
 			},
 			"30": {
 				"image": "class:contenttypes",
-				"view": "phocacartcontenttypes",
-				"link": "option=com_phocacart&amp;view=phocacartcontenttypes",
+				"view": "contenttypes",
+				"link": "option=com_phocacart&amp;view=contenttypes",
 				"title": "COM_PHOCACART_CONTENT_TYPES"
 			},
 			"31": {
 				"image": "class:questions",
-				"view": "phocacartquestions",
-				"link": "option=com_phocacart&amp;view=phocacartquestions",
+				"view": "questions",
+				"link": "option=com_phocacart&amp;view=questions",
 				"title": "COM_PHOCACART_QUESTIONS"
 			},
 			"32": {
 				"image": "class:times",
-				"view": "phocacarttimes",
-				"link": "option=com_phocacart&amp;view=phocacarttimes",
+				"view": "times",
+				"link": "option=com_phocacart&amp;view=times",
 				"title": "COM_PHOCACART_OPENING_TIMES"
 			},
 			"33": {
 				"image": "class:submititems",
-				"view": "phocacartsubmititems",
-				"link": "option=com_phocacart&amp;view=phocacartsubmititems",
+				"view": "submititems",
+				"link": "option=com_phocacart&amp;view=submititems",
 				"title": "COM_PHOCACART_SUBMITTED_ITEMS"
 			},
 			"34": {
 				"image": "class:statistics",
-				"view": "phocacartstatistics",
-				"link": "option=com_phocacart&amp;view=phocacartstatistics",
+				"view": "statistics",
+				"link": "option=com_phocacart&amp;view=statistics",
 				"title": "COM_PHOCACART_STATISTICS"
 			},
 			"35": {
 				"image": "class:reports",
-				"view": "phocacartreports",
-				"link": "option=com_phocacart&amp;view=phocacartreports",
+				"view": "reports",
+				"link": "option=com_phocacart&amp;view=reports",
 				"title": "COM_PHOCACART_REPORTS"
 			},
 			"36": {
 				"image": "class:hits",
-				"view": "phocacarthits",
-				"link": "option=com_phocacart&amp;view=phocacarthits",
+				"view": "hits",
+				"link": "option=com_phocacart&amp;view=hits",
 				"title": "COM_PHOCACART_HITS"
 			},
 			"37": {
 				"image": "class:imports",
-				"view": "phocacartimports",
-				"link": "option=com_phocacart&amp;view=phocacartimports",
+				"view": "imports",
+				"link": "option=com_phocacart&amp;view=imports",
 				"title": "COM_PHOCACART_IMPORT"
 			},
 			"38": {
 				"image": "class:exports",
-				"view": "phocacartexports",
-				"link": "option=com_phocacart&amp;view=phocacartexports",
+				"view": "exports",
+				"link": "option=com_phocacart&amp;view=exports",
 				"title": "COM_PHOCACART_EXPORT"
 			},
 			"39": {
 				"image": "class:logs",
-				"view": "phocacartlogs",
-				"link": "option=com_phocacart&amp;view=phocacartlogs",
+				"view": "logs",
+				"link": "option=com_phocacart&amp;view=logs",
 				"title": "COM_PHOCACART_SYSTEM_LOG"
 			},
 			"40": {
 				"image": "class:extensions",
-				"view": "phocacartextensions",
-				"link": "option=com_phocacart&amp;view=phocacartextensions",
+				"view": "extensions",
+				"link": "option=com_phocacart&amp;view=extensions",
 				"title": "COM_PHOCACART_EXTENSIONS"
 			},
 			"41": {
 				"image": "class:vendors",
-				"view": "phocacartvendors",
-				"link": "option=com_phocacart&amp;view=phocacartvendors",
+				"view": "vendors",
+				"link": "option=com_phocacart&amp;view=vendors",
 				"title": "COM_PHOCACART_VENDORS"
 			},
 			"42": {
 				"image": "class:sections",
-				"view": "phocacartsections",
-				"link": "option=com_phocacart&amp;view=phocacartsections",
+				"view": "sections",
+				"link": "option=com_phocacart&amp;view=sections",
 				"title": "COM_PHOCACART_SECTIONS"
 			},
 			"43": {
 				"image": "class:units",
-				"view": "phocacartunits",
-				"link": "option=com_phocacart&amp;view=phocacartunits",
+				"view": "units",
+				"link": "option=com_phocacart&amp;view=units",
 				"title": "COM_PHOCACART_UNITS"
 			},
 			"44": {
 				"image": "class:bulkprices",
-				"view": "phocacartbulkprices",
-				"link": "option=com_phocacart&amp;view=phocacartbulkprices",
+				"view": "bulkprices",
+				"link": "option=com_phocacart&amp;view=bulkprices",
 				"title": "COM_PHOCACART_BULK_PRICE_EDITOR"
 			},
 			"45": {
 				"image": "class:calendar",
-				"view": "phocacartsubscriptions",
-				"link": "option=com_phocacart&amp;view=phocacartsubscriptions",
+				"view": "subscriptions",
+				"link": "option=com_phocacart&amp;view=subscriptions",
 				"title": "COM_PHOCACART_SUBSCRIPTIONS"
 			},
 			"46": {
 				"image": "class:calendar",
-				"view": "phocacartbookings",
-				"link": "option=com_phocacart&amp;view=phocacartbookings",
+				"view": "bookings",
+				"link": "option=com_phocacart&amp;view=bookings",
 				"title": "COM_PHOCACART_BOOKINGS"
 			},
 			"47": {
 				"image": "class:calendar",
-				"view": "phocacartbookingslots",
-				"link": "option=com_phocacart&amp;view=phocacartbookingslots",
+				"view": "bookingslots",
+				"link": "option=com_phocacart&amp;view=bookingslots",
 				"title": "COM_PHOCACART_BOOKING_SLOTS"
 			},
 			"48": {
 				"image": "class:info",
-				"view": "phocacartinfo",
-				"link": "option=com_phocacart&amp;view=phocacartinfo",
+				"view": "info",
+				"link": "option=com_phocacart&amp;view=info",
 				"title": "COM_PHOCACART_INFO"
 			}
 

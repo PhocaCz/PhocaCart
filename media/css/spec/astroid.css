@@ -79,9 +79,9 @@
 .phSelectBoxButton.color-ffffff {
 	border: 2px solid #f0f0f0;
 }
-.phSelectBoxButton.color-ffffff:after {
-	color: #f0f0f0;
-	text-shadow: -2px 0 #f0f0f0, 0 2px #f0f0f0, 2px 0 #f0f0f0, 0 -2px #f0f0f0;
+.phSelectBoxButton.color-ffffff.on::after {
+	color: #333;
+	text-shadow: none;
 }
 
 .blog-sidebar .ph-filter-box ul:not(.slick-dots) li {

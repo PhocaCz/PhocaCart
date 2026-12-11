@@ -11,8 +11,9 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Price\Price;
 $d = $displayData;
-$price	= new PhocacartPrice();
+$price	= new Price();
 $lang = Factory::getApplication()->getLanguage();
 
 $lang->load('plg_system_phocacartsubscription', JPATH_ADMINISTRATOR);

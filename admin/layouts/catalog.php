@@ -7,18 +7,24 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Image\Image;
+use Phoca\Component\Phocacart\Administrator\Path\Path as PhocaPath;
+use Phoca\Component\Phocacart\Administrator\Price\Price;
+use Phoca\Component\Phocacart\Administrator\Render\RenderFront;
+use Phoca\Component\Phocacart\Administrator\Tax\Tax;
+use Phoca\Component\Phocacart\Administrator\Text\Text as PhocaText;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 
 $d 		        = $displayData;
-$price 	        = new PhocacartPrice();
-$taxes 	        = PhocacartTax::getAllTaxesIncludingCountryRegionPlugin();
-$pathItem 		= PhocacartPath::getPath('productimage');
+$price 	        = new Price();
+$taxes 	        = Tax::getAllTaxesIncludingCountryRegionPlugin();
+$pathItem 		= PhocaPath::getPath('productimage');
 
 
 
-$p = array();
+$p = [];
 $p['printed_catalog_enable'] 	                = $d['params']->get( 'printed_catalog_enable', 0);
 $p['printed_catalog_header'] 	                = $d['params']->get( 'printed_catalog_header', '');
 $p['printed_catalog_document_title'] 	        = $d['params']->get( 'printed_catalog_document_title', '');
@@ -33,7 +39,7 @@ if ($p['printed_catalog_enable'] == 0) {
 }
 
 
-$document = Factory::getDocument();
+$document = Factory::getApplication()->getDocument();
 $document->setTitle(Text::_($p['printed_catalog_document_title']));
 
 
@@ -61,7 +67,7 @@ if ($d['format'] == 'pdf'){
 echo '<div class="ph-catalog-doc">';// start doc
 
 // HEADER
-$header = PhocacartRenderFront::renderArticle($p['printed_catalog_header'], $d['format']);
+$header = RenderFront::renderArticle($p['printed_catalog_header'], $d['format']);
 if ($header != '') {
     echo '<div class="ph-catalog-header">';
     echo $header;
@@ -101,7 +107,7 @@ foreach($d['items'] as $k => $v) {
 	echo '<td width="20%" valign="top" align="center" class="ph-catalog-col1">';
 	if ($v['image'] != '') {
 
-	    $image 	= PhocacartImage::getThumbnailName($pathItem, $v['image'], 'small');
+	    $image 	= Image::getThumbnailName($pathItem, $v['image'], 'small');
 
         if ($d['format'] == 'pdf') {
 
@@ -112,12 +118,12 @@ foreach($d['items'] as $k => $v) {
                 $sigMime = $sigSize['mime'] ?? 'image/png';
                 $sigAttr = $sigSize ? ' ' . $sigSize[3] : '';
                 $base64Sig = 'data:' . $sigMime . ';base64,' . base64_encode(file_get_contents($sigAbs));
-                echo '<img class="ph-catalog-img" src="' . $base64Sig . '"' . $sigAttr . ' alt="'.PhocacartText::filterValue($v['title'], 'text').'" />';
+                echo '<img class="ph-catalog-img" src="' . $base64Sig . '"' . $sigAttr . ' alt="'.PhocaText::filterValue($v['title'], 'text').'" />';
             } else {
                 echo '&nbsp;';
             }
         } else {
-            echo '<img class="ph-catalog-img" src="'. Uri::root(true) . '/' . $image->rel.'" alt="'.PhocacartText::filterValue($v['title'], 'text').'" />';
+            echo '<img class="ph-catalog-img" src="'. Uri::root(true) . '/' . $image->rel.'" alt="'.PhocaText::filterValue($v['title'], 'text').'" />';
         }
     } else {
         echo '&nbsp;';
@@ -171,7 +177,7 @@ foreach($d['items'] as $k => $v) {
         }
 
 
-        $displayPriceItems = PhocaCartPrice::displayPriceItems($priceItems, 'catalog');
+        $displayPriceItems = Price::displayPriceItems($priceItems, 'catalog');
 
         if ($displayPriceItems['netto'] == 1) {
             echo '<span class="ph-catalog-price-item-txt">' . $priceItems['nettotxt'] . '</span> <span class="ph-catalog-price-item">' . $priceItems['nettoformat'] . '</span><br />';

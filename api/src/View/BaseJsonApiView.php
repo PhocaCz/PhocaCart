@@ -64,7 +64,7 @@ abstract class BaseJsonApiView extends JsonApiView
    */
   public function getModel($name = null)
   {
-    BaseDatabaseModel::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_phocacart/models');
+    BaseDatabaseModel::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_phocacart/src/Field');
     return BaseDatabaseModel::getInstance('PhocaCart' . $this->model, 'PhocaCartCpModel');
   }
 

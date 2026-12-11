@@ -108,7 +108,9 @@ If you need additional information beyond this GitHub repository, further docume
 ### Version (Joomla! 5.x - no longer supported)
 5.2.4
 ### Version (Joomla! 6.x)
-6.2.0Beta
+6.2.0
+### Version (Joomla! 7.x)
+7.0.0Alpha
 
 ### License
 

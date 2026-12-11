@@ -7,10 +7,11 @@
  */
 
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\Constants\EmailDocumentType;
+use Phoca\Component\Phocacart\Administrator\Constants\EmailDocumentType;
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Reward\Reward;
 /** @var array $displayData */
 /** @var Joomla\Registry\Registry $params */
 /** @var EmailDocumentType $documentType */
@@ -18,8 +19,8 @@ $params = $displayData['params'];
 $documentType = $displayData['documentType'];
 
 if ($params->get( 'display_reward_points_invoice') && $documentType == EmailDocumentType::Invoice && $displayData['order']->user_id) {
-    $pointsUser 	= PhocacartReward::getTotalPointsByUserIdExceptCurrentOrder($displayData['order']->user_id, $displayData['order']->id);
-    $pointsOrder 	= PhocacartReward::getTotalPointsByOrderId($displayData['order']->id);
+    $pointsUser 	= Reward::getTotalPointsByUserIdExceptCurrentOrder($displayData['order']->user_id, $displayData['order']->id);
+    $pointsOrder 	= Reward::getTotalPointsByOrderId($displayData['order']->id);
 
     echo '<div><strong>' . Text::_('COM_PHOCACART_YOUR_CURRENT_REWARD_POINTS_BALANCE') . '</strong>: ' . $pointsUser . '</div>';
     echo '<div><strong>' . Text::_('COM_PHOCACART_POINTS_RECEIVED_FOR_THIS_PURCHASE') . '</strong>: ' . $pointsOrder . '</div>';

@@ -8,6 +8,8 @@
  */
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Booking\Booking;
+use Phoca\Component\Phocacart\Administrator\Render\RenderMedia;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
@@ -31,7 +33,7 @@ $bookedDatesJson = json_encode(array_values($bookedDates));
 // Register booking JS from media/com_phocacart/js/phoca/
 //Factory::getApplication()->getDocument()->getWebAssetManager()
 //    ->registerAndUseScript('com_phocacart.booking', 'media/com_phocacart/js/phoca/phocacartbooking.js', ['version' => 'auto'], ['defer' => true]);
-$media = PhocacartRenderMedia::getInstance('main');
+$media = RenderMedia::getInstance('main');
 $media->loadBooking();
 ?>
 <div class="ph-booking-daterange-picker"

@@ -41,10 +41,11 @@ class OrdersController extends BaseApiController
 
   public function displayList()
   {
-    $app = Factory::getApplication();
+    /** @var CMSWebApplicationInterface $app */
+$app = Factory::getApplication();
 
     /*if ($sku = $app->getInput()->getCmd('gtin')) {
-      $app->setUserState('com_phocacart.phocacartitems.filter.gtin', $sku);
+      $app->setUserState('com_phocacart.items.filter.gtin', $sku);
     }*/
 
     return parent::displayList();

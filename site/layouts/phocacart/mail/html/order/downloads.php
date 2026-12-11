@@ -10,6 +10,8 @@ use Joomla\CMS\Language\Text;
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Path\Path as PhocaPath;
+use Phoca\Component\Phocacart\Administrator\Route\Route as PhocaRoute;
 /** @var array $displayData */
 /** @var Joomla\Registry\Registry $params */
 /** @var object $order */
@@ -66,9 +68,9 @@ if ($downloads) {
         <?php foreach ($productDownloads['downloads'] as $download) { ?>
           <?php
             if ($order->user_id) {
-                $downloadLink = PhocacartPath::getRightPathLink(PhocacartRoute::getDownloadRoute());
+                $downloadLink = PhocaPath::getRightPathLink(PhocaRoute::getDownloadRoute());
             } else {
-                $downloadLink = PhocacartPath::getRightPathLink(PhocacartRoute::getDownloadRoute() . '&o=' . $order->order_token . '&d=' . $download['token']);
+                $downloadLink = PhocaPath::getRightPathLink(PhocaRoute::getDownloadRoute() . '&o=' . $order->order_token . '&d=' . $download['token']);
             }
           ?>
           <li style="margin: 0"><a href="<?= $downloadLink ?>" target="_blank"><?= $download['title'] ?></a></li>

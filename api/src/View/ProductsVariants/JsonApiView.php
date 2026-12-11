@@ -223,7 +223,7 @@ class JsonApiView extends BaseJsonApiView
    */
   public function displayItem($item = null)
   {
-    if (FieldsHelper::getFields('com_phocacart.phocacartitem')) {
+    if (FieldsHelper::getFields('com_phocacart.item')) {
       $this->fieldsToRenderItem[] = 'fields';
     }
 
@@ -241,7 +241,7 @@ class JsonApiView extends BaseJsonApiView
    */
   protected function prepareItem($item)
   {
-    foreach (FieldsHelper::getFields('com_phocacart.phocacartitem', $item, true) as $field) {
+    foreach (FieldsHelper::getFields('com_phocacart.item', $item, true) as $field) {
       if (!isset($item->fields))
         $item->fields = new \stdClass();
 
@@ -265,7 +265,7 @@ class JsonApiView extends BaseJsonApiView
 
     if (in_array($item->stock_calculation, [2, 3])) {
       $item->fields->variants = [];
-      $db = Factory::getDbo();
+      $db = Factory::getContainer()->get('DatabaseDriver');
       $query = $db->getQuery(true)
         ->select('*')
         ->from('#__phocacart_product_stock')

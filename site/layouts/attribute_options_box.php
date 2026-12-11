@@ -7,6 +7,8 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Attribute\Attribute;
+use Phoca\Component\Phocacart\Administrator\Render\RenderJs;
 use Joomla\CMS\Layout\FileLayout;
 use Joomla\CMS\Language\Text;
 $layoutAtOS	= new FileLayout('attribute_options_select', null, array('component' => 'com_phocacart'));
@@ -19,7 +21,7 @@ $displayData 	= null;
 
 if (!empty($d['attr_options']) && $d['hide_attributes'] != 1) {
 
-	//PhocacartRenderJs::renderPhSwapImageInitialize($d['id'], $d['dynamic_change_image'], $d['init_type']);
+	//RenderJs::renderPhSwapImageInitialize($d['id'], $d['dynamic_change_image'], $d['init_type']);
 
 	echo '<div class="ph-item-attributes-box" id="phItemAttributesBox">';
 	echo '<h4 class="ph-available-options-title">'.Text::_('COM_PHOCACART_AVAILABLE_OPTIONS').'</h4>';
@@ -30,17 +32,17 @@ if (!empty($d['attr_options']) && $d['hide_attributes'] != 1) {
 
 
 
-		// If the attribute is required, return different required parts (attribute - html5, class - jquery, span - heading)
-		// Set jquery required validation, which should help to html 5 in case of checkboxes (see more info in the funtion)
-		// TYPES SET for JQUERY require control: 4 5 6
-		$req = PhocacartRenderJs::renderRequiredParts((int)$v->id, (int)$v->required );
+		// If the attribute is required, return different required parts (attribute - html5, class - j Query, span - heading)
+		// Set j Query required validation, which should help to html 5 in case of checkboxes (see more info in the funtion)
+		// TYPES SET for j Query require control: 4 5 6
+		$req = RenderJs::renderRequiredParts((int)$v->id, (int)$v->required );
 
 		// OBSOLETE
 		// HTML5 does not know to check checkboxes - if some value is set
 		// CHECKBOX, CHECKBOX COLOR, CHECKBOX IMAGE
 		/*if($v->type == 4 || $v->type == 5 || $v->type == 6) {
-			//PhocacartRenderJs::renderCheckBoxRequired((int)$v->id, $d['init_type']);
-			PhocacartRenderJs::renderCheckBoxRequired();
+			//RenderJs::renderCheckBoxRequired((int)$v->id, $d['init_type']);
+			RenderJs::renderCheckBoxRequired();
 		}*/
 
 		echo '<div class="ph-attribute-title">'.$v->title.$req['span'].'</div>';
@@ -50,7 +52,7 @@ if (!empty($d['attr_options']) && $d['hide_attributes'] != 1) {
 			$d2['attribute']			= $v;
 			$d2['required']				= $req;
 
-            // EDIT PHOCACARTATTRIBUTE ATTRIBUTETYPE
+            // EDIT Attribute ATTRIBUTETYPE
 			if ($v->type == 1 || $v->type == 2 || $v->type == 3 || $v->type == 13) {
 				echo $layoutAtOS->render($d2);// SELECTBOX, SELECTBOX COLOR, SELECTBOX IMAGE, SELECTBOX TEXT
 			} else if ($v->type == 4 || $v->type == 5 || $v->type == 6) {
@@ -65,7 +67,7 @@ if (!empty($d['attr_options']) && $d['hide_attributes'] != 1) {
 		// SELECTBOX COLOR, SELECTBOX IMAGE SELECTBOX TEXT
 		// OBSOLETE
 		/*if ($v->type == 2 || $v->type == 3 || $v->type == 13) {
-			echo PhocacartRenderJs::renderPhAttribute SelectBoxInitialize((int)$v->id, (int)$v->type, $d['typeview']);
+			echo RenderJs::renderPhAttribute SelectBoxInitialize((int)$v->id, (int)$v->type, $d['typeview']);
 		}*/
 
 	}

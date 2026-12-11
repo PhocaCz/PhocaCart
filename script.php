@@ -8,17 +8,18 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU General Public License version 2 or later;
  */
 defined( '_JEXEC' ) or die( 'Restricted access' );
+use Phoca\Component\Phocacart\Administrator\Download\Download;
 use Joomla\Filesystem\Folder;
 use Joomla\Filesystem\File;
 use Joomla\Filesystem\Path;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\Mail\MailHelper;
-use Phoca\PhocaCart\Mail\MailTemplate;
-
-jimport( 'joomla.filesystem.folder' );
-
+use Phoca\Component\Phocacart\Administrator\Mail\MailHelper;
+use Phoca\Component\Phocacart\Administrator\Mail\MailTemplate;
+/* 
+// jimport( 'joomla.filesystem.folder' );
+ */
 class com_phocacartInstallerScript
 {
 
@@ -46,7 +47,7 @@ class com_phocacartInstallerScript
 	private $createFolders = [
 		'images/phocacartcategories',
 		'images/phocacartproducts',
-		'phocacartdownload',
+		'Download',
 		'phocacartdownloadpublic',
 		'phocacartattachment',
 		'plugins/pcs',
@@ -64,7 +65,7 @@ class com_phocacartInstallerScript
         $folder[1][0]	=	'images' . '/phocacartproducts' ;
         $folder[1][1]	= 	JPATH_ROOT . '/' . $folder[1][0];
 
-        $folder[2][0]	=	'phocacartdownload' ;
+        $folder[2][0]	=	'Download' ;
         $folder[2][1]	= 	JPATH_ROOT . '/' . $folder[2][0];
 
         $folder[3][0]	=	'phocacartdownloadpublic' ;
@@ -112,7 +113,7 @@ class com_phocacartInstallerScript
 
 	function enablePlugins() {
         // Enable plugins
-        $db = Factory::getDbo();
+        $db = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->getQuery(true);
         $query->update('#__extensions');
         $query->set($db->quoteName('enabled') . ' = 1');
@@ -136,9 +137,7 @@ class com_phocacartInstallerScript
 	}
 
     private function checkMailTemplates() {
-        require_once(JPATH_ADMINISTRATOR . '/components/com_phocacart/libraries/bootstrap.php');
-
-        $db = Factory::getDbo();
+$db = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->getQuery(true)
             ->select('*')
             ->from('#__phocacart_order_statuses');

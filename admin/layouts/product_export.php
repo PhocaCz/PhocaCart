@@ -7,15 +7,26 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Attribute\Attribute;
+use Phoca\Component\Phocacart\Administrator\Discount\DiscountProduct;
+use Phoca\Component\Phocacart\Administrator\File\FileAdditional;
+use Phoca\Component\Phocacart\Administrator\Group\Group;
+use Phoca\Component\Phocacart\Administrator\Parameter\Parameter;
+use Phoca\Component\Phocacart\Administrator\Price\PriceHistory;
+use Phoca\Component\Phocacart\Administrator\Product\Product;
+use Phoca\Component\Phocacart\Administrator\Related\Related;
+use Phoca\Component\Phocacart\Administrator\Specification\Specification;
+use Phoca\Component\Phocacart\Administrator\Tag\Tag;
+use Phoca\Component\Phocacart\Administrator\Utils\Utils;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
 
 // Specific function for CSV
 if (!function_exists('str_putcsv')) {
-	function str_putcsv($input, $delimiter = ';', $enclosure = '"') {
+	function str_putcsv($input, $delimiter = ';', $enclosure = '"', $escape = "\\") {
 		$fp = fopen('php://temp', 'r+b');
-		fputcsv($fp, $input, $delimiter, $enclosure);
+		fputcsv($fp, $input, $delimiter, $enclosure, $escape);
 		rewind($fp);
 		$data = rtrim(stream_get_contents($fp), "\n");
 		fclose($fp);
@@ -24,9 +35,9 @@ if (!function_exists('str_putcsv')) {
 }
 
 // Params of component
-$db 							= Factory::getDBO();
-$user							= Factory::getUser();
-$paramsC 						= PhocacartUtils::getComponentParameters();
+$db 							= Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class);
+$user							= Factory::getApplication()->getIdentity();
+$paramsC 						= Utils::getComponentParameters();
 $import_export_type				= $paramsC->get( 'import_export_type', 0 );
 $export_attributes				= $paramsC->get( 'export_attributes', 1 );
 $export_advanced_stock_options	= $paramsC->get( 'export_advanced_stock_options', 0 );
@@ -68,11 +79,11 @@ if ($import_export_type == 1) {
 
 $d 	= $displayData;
 
-$iP = array();// Products rows
-$iA	= array();// Products formated to database
-$iCN= array();// Product column name
-$iCV= array();// Product column title (translated name)
-$iO = array();// Final output
+$iP = [];// Products rows
+$iA	= [];// Products formated to database
+$iCN= [];// Product column name
+$iCV= [];// Product column title (translated name)
+$iO = [];// Final output
 
 // Tabs for XML
 $t0 = "\t";
@@ -90,7 +101,7 @@ $t5 = "\t\t\t\t\t\t";
 
 
 
-$a = array();
+$a = [];
 $a[] = array('id', 'JGLOBAL_FIELD_ID_LABEL');
 $a[] = array('title', 'COM_PHOCACART_FIELD_TITLE_LABEL');
 $a[] = array('alias', 'COM_PHOCACART_FIELD_ALIAS_LABEL');
@@ -246,7 +257,7 @@ $a[] = array('taglabels', 'COM_PHOCACART_LABELS');//-
 
 if($export_parameters == 1){
     $a[] = array('items_parameter', 'COM_PHOCACART_PARAMETERS');//-
-    $parameters = PhocacartParameter::getAllParameters();
+    $parameters = Parameter::getAllParameters();
 }
 
 
@@ -289,7 +300,7 @@ if (!empty($d['products'])){
 	foreach($d['products'] as $k => $v) {
 
 		if (!empty($d['productcolumns'])) {
-			$iP = array();
+			$iP = [];
 
 			if ($xml) { $iP[] =  $t0 . '<product>';}
 
@@ -356,7 +367,7 @@ if (!empty($d['products'])){
 						case 'categories':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartProduct::getCategoriesByProductId((int)$v['id']);
+								$items = Product::getCategoriesByProductId((int)$v['id']);
 								if (!empty($items)) {
 
 									if ($xml) {
@@ -369,7 +380,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 									foreach($items as $kX => $vX) {
 										if ($xml) {
 											$iP[] = $t2 . '<category>';
@@ -398,7 +409,7 @@ if (!empty($d['products'])){
 						case 'images':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartProduct::getImagesByProductId((int)$v['id']);
+								$items = Product::getImagesByProductId((int)$v['id']);
 								if (!empty($items)) {
 
 									if ($xml) {
@@ -409,7 +420,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 									foreach($items as $kX => $vX) {
 										if ($xml) {
 											$iP[] = $t2 . '<image>'.$vX['image'].'</image>';
@@ -432,7 +443,7 @@ if (!empty($d['products'])){
 						case 'attributes':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartAttribute::getAttributesAndOptions((int)$v['id']);
+								$items = Attribute::getAttributesAndOptions((int)$v['id']);
 
 								if (!empty($items)) {
 
@@ -444,7 +455,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 									foreach($items as $kX => $vX) {
 										if ($xml) {
 											$iP[] = $t2 . '<attribute>';
@@ -499,7 +510,7 @@ if (!empty($d['products'])){
 						case 'specifications':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartSpecification::getSpecificationsById((int)$v['id'], 1);
+								$items = Specification::getSpecificationsById((int)$v['id'], 1);
 
 								if (!empty($items)) {
 
@@ -511,7 +522,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 
 									foreach($items as $kX => $vX) {
 										if ($xml) {
@@ -547,7 +558,7 @@ if (!empty($d['products'])){
 						case 'discounts':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartDiscountProduct::getDiscountsById((int)$v['id'], 1);
+								$items = DiscountProduct::getDiscountsById((int)$v['id'], 1);
 
 								if (!empty($items)) {
 
@@ -559,11 +570,11 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 
 									foreach($items as $kX => $vX) {
 
-										$groups = PhocacartGroup::getGroupsById((int)$vX['id'], 4, 2, (int)$v['id']);
+										$groups = Group::getGroupsById((int)$vX['id'], 4, 2, (int)$v['id']);
 
 
 										if ($xml) {
@@ -623,7 +634,7 @@ if (!empty($d['products'])){
 						case 'advanced_stock_options':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartAttribute::getCombinationsStockById((int)$v['id'], 1);
+								$items = Attribute::getCombinationsStockById((int)$v['id'], 1);
 
 								if (!empty($items)) {
 
@@ -635,7 +646,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 
 									foreach($items as $kX => $vX) {
 										if ($xml) {
@@ -665,7 +676,7 @@ if (!empty($d['products'])){
 						case 'related':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartRelated::getRelatedItemsById((int)$v['id'], 2, 1);
+								$items = Related::getRelatedItemsById((int)$v['id'], 2, 1);
 
                                 if (!empty($items)) {
 									if ($xml) {
@@ -676,7 +687,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 									foreach($items as $kX => $vX) {
 										if ($xml) {
 											$iP[] = $t2 . '<related_product>'.$vX->id.':'.$vX->alias.'</related_product>';
@@ -699,7 +710,7 @@ if (!empty($d['products'])){
 						case 'tags':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartTag::getTags((int)$v['id'], 2);
+								$items = Tag::getTags((int)$v['id'], 2);
 								if (!empty($items)) {
 									if ($xml) {
 										$title = '';
@@ -709,7 +720,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 									foreach($items as $kX => $vX) {
 										if ($xml) {
 											$iP[] = $t2 . '<tag>'.$vX->id.':'.$vX->alias.'</tag>';
@@ -733,7 +744,7 @@ if (!empty($d['products'])){
                         case 'taglabels':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartTag::getTagLabels((int)$v['id'], 2);
+								$items = Tag::getTagLabels((int)$v['id'], 2);
 								if (!empty($items)) {
 									if ($xml) {
 										$title = '';
@@ -743,7 +754,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 									foreach($items as $kX => $vX) {
 										if ($xml) {
 											$iP[] = $t2 . '<label>'.$vX->id.':'.$vX->alias.'</label>';
@@ -780,13 +791,13 @@ if (!empty($d['products'])){
                                     }
 
 
-                                    $items = array();
+                                    $items = [];
                                     foreach($parameters as $kX => $vX) {
 
                                         $idP = (int)$vX->id;
-                                        $items[$idP] = array();
+                                        $items[$idP] = [];
 										if ($xml) {
-											$pA = PhocacartParameter::getParameterValues((int)$v['id'], $idP,0);
+											$pA = Parameter::getParameterValues((int)$v['id'], $idP,0);
 											if (!empty($pA)) {
 											    $iP[] = $t2 . '<parameter>';
 											    $iP[] = $t3 . '<id>'.$vX->id.'</id>';
@@ -805,7 +816,7 @@ if (!empty($d['products'])){
 											}
 
 										} else {
-										    $items[$idP]	= PhocacartParameter::getParameterValues((int)$v['id'], $idP,2);// CSV
+										    $items[$idP]	= Parameter::getParameterValues((int)$v['id'], $idP,2);// CSV
                                         }
 									}
 
@@ -824,7 +835,7 @@ if (!empty($d['products'])){
 						case 'groups':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartGroup::getGroupsById((int)$v['id'], 3, 2);
+								$items = Group::getGroupsById((int)$v['id'], 3, 2);
 
 								if (!empty($items)) {
 
@@ -836,7 +847,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 
 									foreach($items as $kX => $vX) {
 										if ($xml) {
@@ -867,7 +878,7 @@ if (!empty($d['products'])){
 						case 'price_groups':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartGroup::getProductPriceGroupsById((int)$v['id']);
+								$items = Group::getProductPriceGroupsById((int)$v['id']);
 
 
 								if (!empty($items)) {
@@ -880,7 +891,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 
 									foreach($items as $kX => $vX) {
 										if ($xml) {
@@ -912,7 +923,7 @@ if (!empty($d['products'])){
 						case 'point_groups':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartGroup::getProductPointGroupsById((int)$v['id']);
+								$items = Group::getProductPointGroupsById((int)$v['id']);
 
 
 								if (!empty($items)) {
@@ -925,7 +936,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 
 									foreach($items as $kX => $vX) {
 										if ($xml) {
@@ -958,7 +969,7 @@ if (!empty($d['products'])){
 						case 'price_histories':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartPriceHistory::getPriceHistoryById((int)$v['id'], 0, 1);
+								$items = PriceHistory::getPriceHistoryById((int)$v['id'], 0, 1);
 
 
 								if (!empty($items)) {
@@ -971,7 +982,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 
 									foreach($items as $kX => $vX) {
 										if ($xml) {
@@ -1004,7 +1015,7 @@ if (!empty($d['products'])){
                         case 'additional_download_files':
 
 							if (isset($v['id']) && (int)$v['id'] > 0) {
-								$items = PhocacartFileAdditional::getProductFilesByProductId((int)$v['id'], 1);
+								$items = FileAdditional::getProductFilesByProductId((int)$v['id'], 1);
 
 								if (!empty($items)) {
 
@@ -1016,7 +1027,7 @@ if (!empty($d['products'])){
 										$iP[] = $t1 . '<'.strip_tags($v2[0]).$title.'>';
 									}
 
-									$x = array();
+									$x = [];
 
 									foreach($items as $kX => $vX) {
 										if ($xml) {

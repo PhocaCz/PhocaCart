@@ -1,0 +1,109 @@
+/* Phoca Cart administration preset: standard */
+
+#item joomla-tab-element#attributes,
+#item joomla-tab button[aria-controls="attributes"],
+#item joomla-tab-element#related,
+#item joomla-tab button[aria-controls="related"],
+#item joomla-tab-element#discount,
+#item joomla-tab button[aria-controls="discount"],
+#item joomla-tab-element#download,
+#item joomla-tab button[aria-controls="download"],
+#item joomla-tab-element#size,
+#item joomla-tab button[aria-controls="size"],
+#item joomla-tab-element#reward,
+#item joomla-tab button[aria-controls="reward"],
+#item joomla-tab-element#feed,
+#item joomla-tab button[aria-controls="feed"],
+#item joomla-tab-element#metadata,
+#item joomla-tab button[aria-controls="metadata"] {
+	display: none;
+}
+
+.PhocaCartUserGroup .bookings-item-box,
+.PhocaCartUserGroup .bookingslots-item-box,
+.PhocaCartUserGroup .bulkprices-item-box,
+.PhocaCartUserGroup .contenttypes-item-box,
+.PhocaCartUserGroup .countries-item-box,
+.PhocaCartUserGroup .coupons-item-box,
+.PhocaCartUserGroup .currencies-item-box,
+.PhocaCartUserGroup .downloads-item-box,
+.PhocaCartUserGroup .discounts-item-box,
+.PhocaCartUserGroup .exports-item-box,
+.PhocaCartUserGroup .extensions-item-box,
+.PhocaCartUserGroup .feeds-item-box,
+.PhocaCartUserGroup .fieldgroups-item-box,
+.PhocaCartUserGroup .fields-item-box,
+.PhocaCartUserGroup .groups-item-box,
+.PhocaCartUserGroup .hits-item-box,
+.PhocaCartUserGroup .imports-item-box,
+.PhocaCartUserGroup .info-item-box,
+.PhocaCartUserGroup .logs-item-box,
+.PhocaCartUserGroup .parameters-item-box,
+.PhocaCartUserGroup .parametervalues-item-box,
+.PhocaCartUserGroup .questions-item-box,
+.PhocaCartUserGroup .regions-item-box,
+.PhocaCartUserGroup .reports-item-box,
+.PhocaCartUserGroup .reviews-item-box,
+.PhocaCartUserGroup .rewards-item-box,
+.PhocaCartUserGroup .sections-item-box,
+.PhocaCartUserGroup .statistics-item-box,
+.PhocaCartUserGroup .submititems-item-box,
+.PhocaCartUserGroup .subscriptions-item-box,
+.PhocaCartUserGroup .tags-item-box,
+.PhocaCartUserGroup .times-item-box,
+.PhocaCartUserGroup .units-item-box,
+.PhocaCartUserGroup .vendors-item-box,
+.PhocaCartUserGroup .wishlists-item-box,
+.PhocaCartUserGroup .zones-item-box {
+	display: none;
+}
+
+/* Keep the same core destinations in the sidebar and Phoca Top Menu as in CP. */
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view="]) {
+	display: none;
+}
+
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=cp"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=items"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=categories"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=orders"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=specifications"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=manufacturers"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=statuses"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=stockstatuses"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=shippings"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=formfields"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=payments"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=taxes"]),
+body.ph-preset-standard li:has(> a[href*="option=com_phocacart"][href*="view=users"]) {
+	display: block;
+}
+
+body.ph-preset-standard li:has(> a[href*="option=com_fields"][href*="context=com_phocacart.item"]) {
+	display: none;
+}
+
+/* Phoca Top Menu has its own dropdown layout; keep allowed entries flex. */
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view="]) {
+	display: none;
+}
+
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=cp"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=items"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=categories"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=orders"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=specifications"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=manufacturers"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=statuses"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=stockstatuses"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=shippings"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=formfields"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=payments"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=taxes"]),
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=users"]) {
+	display: flex;
+}
+
+body.ph-preset-standard #phtopmenu li:has(> a[href*="option=com_fields"][href*="context=com_phocacart.item"]) {
+	display: none;
+}

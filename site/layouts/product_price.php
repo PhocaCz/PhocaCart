@@ -9,13 +9,16 @@
 defined('_JEXEC') or die();
 
 
+use Phoca\Component\Phocacart\Administrator\Price\Price;
+use Phoca\Component\Phocacart\Administrator\Subscription\Subscription;
+use Phoca\Component\Phocacart\Administrator\Utils\Utils;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
 use Joomla\Registry\Registry;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
 
-$paramsC 					= PhocacartUtils::getComponentParameters();
+$paramsC 					= Utils::getComponentParameters();
 $zero_price_text			= $paramsC->get( 'zero_price_text', '' );
 $zero_price_label			= $paramsC->get( 'zero_price_label', '' );
 $price_on_demand_text       = $paramsC->get( 'price_on_demand_text', '' );
@@ -60,7 +63,7 @@ if (isset($d['discount']) && $d['discount']) {
     $displayPrice   = 1;// At start display price = yes. If there will be some condition which will hide the price then use the information e.g. for discount prices (even disable them)
     $displayLabel   = 1;
 
-    $displayPriceItems = PhocaCartPrice::displayPriceItems($d['priceitems'], 'price');// Display Netto, Tax, Brutto?
+    $displayPriceItems = Price::displayPriceItems($d['priceitems'], 'price');// Display Netto, Tax, Brutto?
 
 
     $subscriptionDateInfo = '';
@@ -68,8 +71,8 @@ if (isset($d['discount']) && $d['discount']) {
 		$lang = Factory::getLanguage();
 		$lang->load('plg_system_phocacartsubscription', JPATH_ADMINISTRATOR);
 		$scenario = $d['subscription_scenario'];
-		$priceHelper = new PhocacartPrice;
-        $plugin = PluginHelper::getPlugin('system', 'phocacartsubscription');
+		$priceHelper = new Price;
+        $plugin = PluginHelper::getPlugin('system', 'Subscription');
         $params = new Registry($plugin->params ?? '');
 
         if ((isset($scenario['signup_fee']) && $scenario['signup_fee'] > 0) || (isset($scenario['renewal_discount']) && $scenario['renewal_discount'] > 0)) {
@@ -100,9 +103,9 @@ if (isset($d['discount']) && $d['discount']) {
         if ($subscription_display_period_price == 1) {
 
             $unit                 = $scenario['unit'];
-            $unitTxt              = \PhocacartSubscription::getUnit($unit);
+            $unitTxt              = Subscription::getUnit($unit);
             $period               = $scenario['period'];
-            //$unitSuffix            = \PhocacartSubscription::getUnitLangSuffix($period);
+            //$unitSuffix            = Subscription::getUnitLangSuffix($period);
 
             $subscriptionDateInfo .= '<div class="ph-subscription-period-header">' . Text::_('PLG_SYSTEM_PHOCACARTSUBSCRIPTION_SUBSCRIPTION_LENGTH') . ': </div>';
             $subscriptionDateInfo .= '<div class="ph-subscription-period">' . Text::plural('PLG_SYSTEM_PHOCACARTSUBSCRIPTION_SUBSCRIPTION_'.$unitTxt.'_N', (int)$period). '</div>';
@@ -225,7 +228,7 @@ if (isset($d['discount']) && $d['discount']) {
     echo $labelBrutto . $priceBrutto;
 
 	// PRODUCT DISCOUNT
-    $displayPriceItems = PhocaCartPrice::displayPriceItems($d['priceitemsdiscount'], 'pricediscount');// Display Netto, Tax, Brutto?
+    $displayPriceItems = Price::displayPriceItems($d['priceitemsdiscount'], 'pricediscount');// Display Netto, Tax, Brutto?
 	if (isset ($d['discount']) && $d['discount'] && $displayPrice == 1) {
 
         if ($d['priceitemsdiscount']['netto'] && $d['priceitemsdiscount']['taxcalc'] > 0

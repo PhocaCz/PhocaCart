@@ -1,0 +1,83 @@
+/* Phoca Cart administration preset: extended */
+
+#item joomla-tab-element#feed,
+#item joomla-tab button[aria-controls="feed"],
+#item joomla-tab-element#metadata,
+#item joomla-tab button[aria-controls="metadata"] {
+	display: none;
+}
+
+.PhocaCartUserGroup .bulkprices-item-box,
+.PhocaCartUserGroup .bookings-item-box,
+.PhocaCartUserGroup .bookingslots-item-box,
+.PhocaCartUserGroup .contenttypes-item-box,
+.PhocaCartUserGroup .downloads-item-box,
+.PhocaCartUserGroup .exports-item-box,
+.PhocaCartUserGroup .extensions-item-box,
+.PhocaCartUserGroup .feeds-item-box,
+.PhocaCartUserGroup .fieldgroups-item-box,
+.PhocaCartUserGroup .fields-item-box,
+.PhocaCartUserGroup .hits-item-box,
+.PhocaCartUserGroup .imports-item-box,
+.PhocaCartUserGroup .logs-item-box,
+.PhocaCartUserGroup .reports-item-box,
+.PhocaCartUserGroup .reviews-item-box,
+.PhocaCartUserGroup .sections-item-box,
+.PhocaCartUserGroup .statistics-item-box,
+.PhocaCartUserGroup .submititems-item-box,
+.PhocaCartUserGroup .subscriptions-item-box,
+.PhocaCartUserGroup .times-item-box,
+.PhocaCartUserGroup .units-item-box,
+.PhocaCartUserGroup .vendors-item-box {
+	display: none;
+}
+
+/* Hide the menu destinations whose matching control-panel boxes are hidden. */
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=bulkprices"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=bookings"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=bookingslots"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=contenttypes"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=downloads"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=exports"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=extensions"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=feeds"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=hits"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=imports"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=logs"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=reports"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=reviews"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=sections"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=statistics"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=submititems"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=subscriptions"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=times"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=units"]),
+body.ph-preset-extended li:has(> a[href*="option=com_phocacart"][href*="view=vendors"]),
+body.ph-preset-extended li:has(> a[href*="option=com_fields"][href*="context=com_phocacart.item"]) {
+	display: none;
+}
+
+/* Phoca Top Menu uses the same link rules within its dropdown container. */
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=bulkprices"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=bookings"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=bookingslots"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=contenttypes"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=downloads"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=exports"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=extensions"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=feeds"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=hits"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=imports"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=logs"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=reports"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=reviews"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=sections"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=statistics"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=submititems"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=subscriptions"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=times"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=units"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_phocacart"][href*="view=vendors"]),
+body.ph-preset-extended #phtopmenu li:has(> a[href*="option=com_fields"][href*="context=com_phocacart.item"]) {
+	display: none;
+}

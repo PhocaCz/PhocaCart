@@ -8,6 +8,7 @@
  */
 
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
 use Joomla\CMS\Language\Text;
 $d = $displayData;
 
@@ -17,8 +18,6 @@ $d = $displayData;
 // There are different combinations of buttons
 // ATTRIBUTE REQUIRED/ATTRIBUTE NOT REQUIRED - BUTTON/ICON - STANDARD/AJAX
 // THIS LAYOUT can be display twice for item - first for ICON, second for BUTTON - so only ICON have ID to run AJAX, etc.
-
-
 $isBookingProduct = (isset($d['type']) && (int)$d['type'] === 7);
 if ($d['selectoptions'] == 1 || $isBookingProduct) {
 	// ATTRIBUTE REQUIRED OR BOOKING PRODUCT - cannot add directly from list without picking dates/slots
@@ -36,14 +35,14 @@ if ($d['selectoptions'] == 1 || $isBookingProduct) {
 	if ($d['addtocart'] == 1) {
 
 		echo '<a href="'.$d['link'].'" class="'.$d['s']['c']['btn.btn-primary.btn-sm'].' ph-btn phProductAddToCart'.$d['typeview'].$d['id'].' '.$d['class_btn'].'" role="button">';
-		echo PhocacartRenderIcon::icon($btnListIcon, '', ' ');
+		echo RenderIcon::icon($btnListIcon, '', ' ');
 		echo $btnListText;
 		echo '</a>';
 
 	} else if ($d['addtocart'] == 4) {
 
 		echo '<a href="'.$d['link'].'" class="'.$d['s']['c']['btn.btn-primary.btn-sm'].' ph-btn phProductAddToCart'.$d['typeview'].$d['id'].' '.$d['class_btn'].'" role="button" title="'.$btnListText.'" data-bs-toggle="tooltip" data-placement="top">';
-		echo PhocacartRenderIcon::icon($btnListIcon);
+		echo RenderIcon::icon($btnListIcon);
 		echo '</a>';
 	}
 
@@ -62,14 +61,14 @@ if ($d['selectoptions'] == 1 || $isBookingProduct) {
 
 		echo '<button type="submit" class="'.$d['s']['c']['btn.btn-primary.btn-sm'].' ph-btn phProductAddToCart'.$d['typeview'].$d['id'].' '.$d['class_btn'].'" '.$onClick.'>';
 		//echo '<span class="'.$d['s']['i']['shopping-cart'].'"></span> ';
-		echo PhocacartRenderIcon::icon($d['s']['i']['shopping-cart'], '', ' ');
+		echo RenderIcon::icon($d['s']['i']['shopping-cart'], '', ' ');
 		echo Text::_('COM_PHOCACART_ADD_TO_CART');
 		echo '</button>';
 
 	} else if ($d['addtocart'] == 4) { // Icon Only
 		echo '<button type="submit" class="'.$d['s']['c']['btn.btn-primary.btn-sm'].' ph-btn phProductAddToCart'.$d['typeview'].$d['id'].' '.$d['class_btn'].'" title="'.Text::_('COM_PHOCACART_ADD_TO_CART').'" data-bs-toggle="tooltip" data-placement="top" '.$onClick.'>';
 		//echo '<span class="'.$d['s']['i']['shopping-cart'].'"></span>';
-		echo PhocacartRenderIcon::icon($d['s']['i']['shopping-cart']);
+		echo RenderIcon::icon($d['s']['i']['shopping-cart']);
 		echo '</button>';
 	}
 
@@ -92,7 +91,7 @@ if ($d['icon'] == 1) {
 	}
 
 	echo '<div class="ph-category-item-addtocart"><a href="javascript:void(0);" '.$onClick.' title="'.Text::_('COM_PHOCACART_ADD_TO_CART').'" data-bs-toggle="tooltip" data-placement="top">';
-	echo '<span class="'.PhocacartRenderIcon::getClass('shopping-cart').'"></span>';
+	echo '<span class="'.RenderIcon::getClass('shopping-cart').'"></span>';
 	echo '</a>';
 	echo '</div>';
 
@@ -110,7 +109,7 @@ if ($d['attrrequired'] == 1) {
 		// ICON - ATTRIBUTE REQUIRED
 		echo '<div class="ph-category-item-addtocart">';
 		echo '<a href="'.$d['link'].'" title="'. Text::_('COM_PHOCACART_ADD_TO_CART').'" data-bs-toggle="tooltip" data-placement="top">';
-		echo '<span class="'.PhocacartRenderIcon::getClass('shopping-cart').'"></span>';
+		echo '<span class="'.RenderIcon::getClass('shopping-cart').'"></span>';
 		echo '</a>';
 		echo '</div>';
 
@@ -119,14 +118,14 @@ if ($d['attrrequired'] == 1) {
 		if ($d['addtocart'] == 1) {
 
 			echo '<a href="'.$d['link'].'" class="btn btn-primary btn-sm ph-btn btn-small" role="button">';
-			echo '<span class="'.PhocacartRenderIcon::getClass('shopping-cart').'"></span> ';
+			echo '<span class="'.RenderIcon::getClass('shopping-cart').'"></span> ';
 			echo Text::_('COM_PHOCACART_ADD_TO_CART');
 			echo '</a>';
 
 		} else if ($d['addtocart'] == 4) {
 
 			echo '<a href="'.$d['link'].'" class="btn btn-primary btn-sm ph-btn btn-small" role="button" title="'.Text::_('COM_PHOCACART_ADD_TO_CART').'" data-bs-toggle="tooltip" data-placement="top">';
-			echo '<span class="'.PhocacartRenderIcon::getClass('shopping-cart').'"></span>';
+			echo '<span class="'.RenderIcon::getClass('shopping-cart').'"></span>';
 			echo '</a>';
 		}
 	}
@@ -136,10 +135,10 @@ if ($d['attrrequired'] == 1) {
 } else { */
 	// ATTRIBUTE NOT REQUIRED
 /*	if ($d['icon'] == 1) {
-		// If icon then we need ID of form to run it per jquery
+		// If icon then we need ID of form to run it per j Query
 		echo '<form class="phItemCartBoxForm" id="phCartAddToCartIcon'.(int)$d['id'].'" action="'.$d['linkch'].'" method="post">';
 	} else {
-		// If button then we need ID of form to run it per jquery like by icon - because of loaded items per ajax
+		// If button then we need ID of form to run it per j Query like by icon - because of loaded items per ajax
 		echo '<form class="phItemCartBoxForm" id="phCartAddToCartButton'.(int)$d['id'].'" action="'.$d['linkch'].'" method="post">';
 	}*/
 
@@ -158,7 +157,7 @@ if ($d['attrrequired'] == 1) {
 		}
 
 		echo '<div class="ph-category-item-addtocart"><a href="javascript:void(0);" '.$onClick.' title="'.Text::_('COM_PHOCACART_ADD_TO_CART').'" data-bs-toggle="tooltip" data-placement="top">';
-		echo '<span class="'.PhocacartRenderIcon::getClass('shopping-cart').'"></span>';
+		echo '<span class="'.RenderIcon::getClass('shopping-cart').'"></span>';
 		echo '</a>';
 		echo '</div>';
 
@@ -174,13 +173,13 @@ if ($d['attrrequired'] == 1) {
 
 		if ($d['addtocart'] == 1) {
 			echo '<button type="submit" class="btn btn-primary btn-sm ph-btn btn-small" '.$onClick.'>';
-			echo '<span class="'.PhocacartRenderIcon::getClass('shopping-cart').'"></span> ';
+			echo '<span class="'.RenderIcon::getClass('shopping-cart').'"></span> ';
 			echo Text::_('COM_PHOCACART_ADD_TO_CART');
 			echo '</button>';
 
 		} else if ($d['addtocart'] == 4) {
 			echo '<button type="submit" class="btn btn-primary btn-sm ph-btn btn-small" title="'.Text::_('COM_PHOCACART_ADD_TO_CART').'" data-bs-toggle="tooltip" data-placement="top" '.$onClick.'>';
-			echo '<span class="'.PhocacartRenderIcon::getClass('shopping-cart').'"></span>';
+			echo '<span class="'.RenderIcon::getClass('shopping-cart').'"></span>';
 			echo '</button>';
 		}
 	}

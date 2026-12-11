@@ -26,8 +26,8 @@ abstract class BaseApiController extends ApiController
 {
     protected function loadFormsPath()
     {
-        Form::addFormPath(JPATH_ADMINISTRATOR . '/components/com_phocacart/models/forms');
-        Form::addFieldPath(JPATH_ADMINISTRATOR . '/components/com_phocacart/models/fields');
+        Form::addFormPath(JPATH_ADMINISTRATOR . '/components/com_phocacart/src/Field/forms');
+        Form::addFieldPath(JPATH_ADMINISTRATOR . '/components/com_phocacart/src/Field');
     }
 
     public function edit()
@@ -38,7 +38,7 @@ abstract class BaseApiController extends ApiController
 
     public function getModel($name = '', $prefix = '', $config = [])
     {
-        BaseDatabaseModel::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_phocacart/models');
+        BaseDatabaseModel::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_phocacart/src/Field');
         return BaseDatabaseModel::getInstance('PhocaCart' . $name, 'PhocaCartCpModel', $config);
     }
 }

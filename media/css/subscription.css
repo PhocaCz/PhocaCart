@@ -1,0 +1,6 @@
+/* Subscription */
+.ph-price-subscription-base-price,
+.ph-price-subscription-signup-fee,
+.ph-price-subscription-renewal-discount {
+    color: var(--ph-grey);
+}

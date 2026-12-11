@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
 function phInitBookingSlotPickers() {
     var pickers = document.querySelectorAll('.ph-booking-slot-picker');
     pickers.forEach(function (picker) {
-        var pid = picker.dataset.productId;
+        var pid = picker.getAttribute('data-product-id');
         var dateStart = document.getElementById('phBookingDateStart' + pid);
         var dateEnd   = document.getElementById('phBookingDateEnd' + pid);
         var timeStart = document.getElementById('phBookingTimeStart' + pid);
@@ -57,10 +57,10 @@ function phInitBookingSlotPickers() {
         var radios = picker.querySelectorAll('input[name="booking_slot_id"]');
         radios.forEach(function (radio) {
             radio.addEventListener('change', function () {
-                if (dateStart) dateStart.value = this.dataset.date || '';
-                if (dateEnd)   dateEnd.value   = this.dataset.date || '';
-                if (timeStart) timeStart.value = this.dataset.timeStart || '';
-                if (timeEnd)   timeEnd.value   = this.dataset.timeEnd || '';
+                if (dateStart) dateStart.value = this.getAttribute('data-date') || '';
+                if (dateEnd)   dateEnd.value   = this.getAttribute('data-date') || '';
+                if (timeStart) timeStart.value = this.getAttribute('data-time-start') || '';
+                if (timeEnd)   timeEnd.value   = this.getAttribute('data-time-end') || '';
             });
         });
     });
@@ -72,15 +72,15 @@ function phInitBookingSlotPickers() {
 function phInitBookingDateRangePickers() {
     var pickers = document.querySelectorAll('.ph-booking-daterange-picker');
     pickers.forEach(function (picker) {
-        var pid         = picker.dataset.productId;
+        var pid         = picker.getAttribute('data-product-id');
         var startInput  = document.getElementById('phDateStart' + pid);
         var endInput    = document.getElementById('phDateEnd' + pid);
         var nightsEl    = document.getElementById('phBookingNights' + pid);
         var unavailEl   = document.getElementById('phBookingUnavailable' + pid);
         var calendarBox = document.getElementById('phBookingCalendarBox' + pid);
-        var bookedJson  = picker.dataset.bookedDates || '[]';
-        var minDateStr  = picker.dataset.minDate || '';
-        var maxDateStr  = picker.dataset.maxDate || '';
+        var bookedJson  = picker.getAttribute('data-booked-dates') || '[]';
+        var minDateStr  = picker.getAttribute('data-min-date') || '';
+        var maxDateStr  = picker.getAttribute('data-max-date') || '';
 
         var bookedDates = [];
         try {
@@ -258,7 +258,7 @@ function phInitBookingDateRangePickers() {
                 var cell = document.createElement('div');
                 cell.className = 'ph-cal-cell ph-cal-day';
                 cell.textContent = day;
-                cell.dataset.date = cellDateStr;
+                cell.setAttribute('data-date', cellDateStr);
 
                 var isPast = minDateStr && (cellDateStr < minDateStr);
                 var isFuture = maxDateStr && (cellDateStr > maxDateStr);
@@ -296,7 +296,7 @@ function phInitBookingDateRangePickers() {
         }
 
         function handleDateClick(e) {
-            var clickedDate = e.currentTarget.dataset.date;
+            var clickedDate = e.currentTarget.getAttribute('data-date');
             if (!clickedDate) return;
 
             var currentStart = startInput ? startInput.value : '';
@@ -430,7 +430,7 @@ function phInitAdminBookingCalendar() {
     var calEl = document.getElementById('phAdminBookingCalendar');
     if (!calEl) return;
 
-    var rawBookings = calEl.dataset.bookings || '[]';
+    var rawBookings = calEl.getAttribute('data-bookings') || '[]';
     var bookings = [];
     try {
         bookings = JSON.parse(rawBookings);
@@ -679,18 +679,18 @@ function phInitAdminBookingCalendar() {
     function openBookingModal(b) {
         var calEl = document.getElementById('phAdminBookingCalendar');
         var t = {
-            bookingDetails: calEl.dataset.textBookingDetails || 'Booking Details',
-            order:          calEl.dataset.textOrder          || 'Order',
-            customer:       calEl.dataset.textCustomer       || 'Customer',
-            status:         calEl.dataset.textStatus         || 'Status',
-            dates:          calEl.dataset.textDates          || 'Dates',
-            time:           calEl.dataset.textTime           || 'Time',
-            quantity:       calEl.dataset.textQuantity       || 'Quantity',
-            notes:          calEl.dataset.textNotes          || 'Notes',
-            edit:           calEl.dataset.textEdit           || 'Edit',
-            close:          calEl.dataset.textClose          || 'Close',
-            timeslot:       calEl.dataset.textTimeslot       || 'Time Slot',
-            noTime:         calEl.dataset.textNoTime         || 'Date Range'
+            bookingDetails: calEl.getAttribute('data-text-booking-details') || 'Booking Details',
+            order:          calEl.getAttribute('data-text-order')          || 'Order',
+            customer:       calEl.getAttribute('data-text-customer')       || 'Customer',
+            status:         calEl.getAttribute('data-text-status')         || 'Status',
+            dates:          calEl.getAttribute('data-text-dates')          || 'Dates',
+            time:           calEl.getAttribute('data-text-time')           || 'Time',
+            quantity:       calEl.getAttribute('data-text-quantity')       || 'Quantity',
+            notes:          calEl.getAttribute('data-text-notes')          || 'Notes',
+            edit:           calEl.getAttribute('data-text-edit')           || 'Edit',
+            close:          calEl.getAttribute('data-text-close')          || 'Close',
+            timeslot:       calEl.getAttribute('data-text-timeslot')       || 'Time Slot',
+            noTime:         calEl.getAttribute('data-text-no-time')         || 'Date Range'
         };
 
         var statusColors = {1: 'success', 2: 'info', 3: 'danger', 4: 'primary', 5: 'warning', 6: 'secondary', 7: 'dark'};
@@ -712,7 +712,7 @@ function phInitAdminBookingCalendar() {
         html += '<tr><th style="width:35%">' + t.bookingDetails + ' #</th><td><strong>#' + b.id + '</strong></td></tr>';
         html += '<tr><th>' + t.status + '</th><td><span class="badge ' + statusBadgeClass + '">' + statusName + '</span></td></tr>';
         html += '<tr><th>' + t.customer + '</th><td>' + (b.user_name ? escHtml(b.user_name) : '&mdash;') + (b.user_email ? ' &lt;' + escHtml(b.user_email) + '&gt;' : '') + '</td></tr>';
-        html += '<tr><th>' + t.order + '</th><td><a href="index.php?option=com_phocacart&task=phocacartorder.edit&id=' + b.order_id + '" target="_blank">#' + escHtml(b.order_number) + '</a></td></tr>';
+        html += '<tr><th>' + t.order + '</th><td><a href="index.php?option=com_phocacart&task=order.edit&id=' + b.order_id + '" target="_blank">#' + escHtml(b.order_number) + '</a></td></tr>';
         html += '<tr><th>Product</th><td>' + escHtml(b.product_title || '') + '</td></tr>';
         html += '<tr><th>' + t.dates + '</th><td>' + escHtml(dateRange) + '</td></tr>';
         html += '<tr><th>' + t.time + '</th><td>' + timeRange + '</td></tr>';
@@ -726,7 +726,7 @@ function phInitAdminBookingCalendar() {
         if (modalBody) modalBody.innerHTML = html;
 
         var editBtn = document.getElementById('phBookingDetailEditBtn');
-        if (editBtn) editBtn.href = 'index.php?option=com_phocacart&task=phocacartbooking.edit&id=' + b.id;
+        if (editBtn) editBtn.href = 'index.php?option=com_phocacart&task=booking.edit&id=' + b.id;
 
         if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
             var modalEl = document.getElementById('phBookingDetailModal');

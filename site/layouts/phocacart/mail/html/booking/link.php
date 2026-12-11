@@ -8,8 +8,9 @@
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Route\Route as PhocaRoute;
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\Mail\MailHelper;
+use Phoca\Component\Phocacart\Administrator\Mail\MailHelper;
 
 /** @var array $displayData */
 /** @var array $styles */
@@ -17,7 +18,7 @@ $styles    = $displayData['styles'];
 $product   = $displayData['product'];
 $eventType = $displayData['eventType'];
 
-$accountUrl = MailHelper::link(PhocacartRoute::getAccountRoute());
+$accountUrl = MailHelper::link(PhocaRoute::getAccountRoute());
 ?>
 
 <div style="margin-top: 24px; text-align: center;">

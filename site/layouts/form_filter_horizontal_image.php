@@ -11,14 +11,16 @@ use Joomla\CMS\Uri\Uri;
 
 $d 				= $displayData;
 $dParamAttr		= str_replace(array('[',']'), '', $d['param']);
-$iconType		= $d['s']['i']['icon-type'];
+$forceCategory = isset($d['forcecategory']['idalias']) ? htmlspecialchars((string)$d['forcecategory']['idalias'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : '';
+$filterParam = htmlspecialchars((string)$d['param'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$filterFormType = htmlspecialchars((string)$d['formtype'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$filterUniqueValue = htmlspecialchars((string)$d['uniquevalue'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
 // This output is outside html to get the useful information from foreach about if the panel is active (this is needed to open or clode the panel)
 $output = '';
 foreach ($d['items'] as $k => $v) {
 
     $checked 	= '';
-    $checkedInt = 0;
     $value		= htmlspecialchars($v->alias);
     if (isset($d['nrinalias']) && $d['nrinalias'] == 1) {
         $value 		= (int)$v->id .'-'. htmlspecialchars($v->alias);
@@ -26,14 +28,11 @@ foreach ($d['items'] as $k => $v) {
 
     if (in_array($value, $d['getparams'])) {
         $checked 	= 'checked';
-        $checkedInt	= 0;
-    } else {
-        $checkedInt	= 1;
     }
 
-    $class = $iconType . ' ';
+    $class = '';
     if ($checked) {
-        $class .= 'on';
+        $class = 'on';
         $d['collapse_class'] = $d['s']['c']['panel-collapse.collapse.in'];
     }
 
@@ -41,14 +40,7 @@ foreach ($d['items'] as $k => $v) {
 
         $linkI 		= Uri::base(true).'/'.$d['pathitem']['orig_rel'].'/'.$v->image_small;
 
-        $jsSet = '';
-        if (isset($d['forcecategory']['idalias']) && $d['forcecategory']['idalias']  != '') {
-            // Category View - force the category parameter if set in parameters
-            $jsSet .= 'phChangeFilter(\'c\', \''.$d['forcecategory']['idalias'].'\', 1, \'text\', 0, 1, 1);';
-        }
-        $jsSet .= 'phChangeFilter(\''.$d['param'].'\', \''. $value.'\', this, \''.$d['formtype'].'\', \''.$d['uniquevalue'].'\', 0, 1);return false;';
-
-        $output .= '<a href="#" class="phSelectBoxImage '.$class.'" onclick="'.$jsSet.'" title="'.htmlspecialchars($v->title).'">'
+        $output .= '<a href="#" class="phSelectBoxImage '.$class.' ph-js-filter-swatch" data-param="'.$filterParam.'" data-value="'.$value.'" data-form-type="'.$filterFormType.'" data-unique-value="'.$filterUniqueValue.'" data-force-category="'.$forceCategory.'" title="'.htmlspecialchars($v->title).'">'
         .'<img style="'.$d['style'].'" src="'.$linkI.'" alt="'.$v->title.'" />'
         .'</a>';
     }

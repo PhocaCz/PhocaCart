@@ -12,8 +12,8 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\FormField;
 use Joomla\CMS\HTML\HTMLHelper;
-use Phoca\PhocaCart\Form\FormHelper;
-use Phoca\PhocaCart\I18n\I18nHelper;
+use Phoca\Component\Phocacart\Administrator\Form\FormHelper;
+use Phoca\Component\Phocacart\Administrator\I18n\I18nHelper;
 
 extract($displayData);
 

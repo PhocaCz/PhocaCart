@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Phoca\Component\Phocacart\Administrator\Field">
+	<fields addfieldprefix="Phoca\Component\Phocacart\Administrator\Field" >
+	<fieldset name="shipping">
+
+	</fieldset>
+	</fields>
+</form>

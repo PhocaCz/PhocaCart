@@ -20,7 +20,7 @@ HTMLHelper::_('behavior.keepalive');
 HTMLHelper::_('bootstrap.tooltip');
 
 require_once JPATH_SITE.'/components/com_users/src/Service/Router.php';
-jimport( 'joomla.application.module.helper' );
+// jimport( 'joomla.application.module.helper' );
 $module = ModuleHelper::getModule('mod_login');
 $mP 	= new Registry();
 $mP->loadString($module->params);

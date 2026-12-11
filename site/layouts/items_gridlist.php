@@ -7,6 +7,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderFront;
 use Joomla\CMS\Layout\FileLayout;
 use Joomla\CMS\Language\Text;
 $layoutI	= new FileLayout('product_image', null, array('component' => 'com_phocacart'));
@@ -31,8 +32,8 @@ echo '<div class="ph-item-box '.$d['lt'].'">';
 
 if (!empty($d['labels'])) { echo '<div class="ph-label-box">' . $d['labels'] . '</div>';}
 
-//echo '<div class="'.PhocacartRenderFront::completeClass(array($s['c']['thumbnail'], 'ph-thumbnail', 'ph-thumbnail-c', 'ph-item', $t['class_fade_in_action_icons'], $d['lt'])).'">';
-echo '<div class="'.PhocacartRenderFront::completeClass(array($s['c']['thumbnail'], 'ph-thumbnail', 'ph-thumbnail-c', 'ph-item', $t['class_fade_in_action_icons'], $d['lt'], $d['class_additional'])).'">';
+//echo '<div class="'.RenderFront::completeClass(array($s['c']['thumbnail'], 'ph-thumbnail', 'ph-thumbnail-c', 'ph-item', $t['class_fade_in_action_icons'], $d['lt'])).'">';
+echo '<div class="'.RenderFront::completeClass(array($s['c']['thumbnail'], 'ph-thumbnail', 'ph-thumbnail-c', 'ph-item', $t['class_fade_in_action_icons'], $d['lt'], $d['class_additional'])).'">';
 //echo '<div class="'.$t['class_fade_in_action_icons'].' ph-thumbnail ph-thumbnail-c ph-item '.$d['lt'].'">';
 echo '<div class="ph-item-content '.$d['lt'].'">';
 

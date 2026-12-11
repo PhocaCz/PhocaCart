@@ -20,6 +20,8 @@
 use Joomla\CMS\HTML\HTMLHelper;
 
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Text\Text as PhocaText;
+use Phoca\Component\Phocacart\Administrator\Utils\Utils;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Language\Text;
 $d               = $displayData;
@@ -37,7 +39,7 @@ if ($d['gift_class_name'] == 'moments') {$color1 = $color1Moments;}
 if ($d['gift_class_name'] == 'student') {$color1 = $color1Student;}
 // END EXAMPLES CODE
 
-$cs = array();
+$cs = [];
 $cs['ph-gift-voucher-box'] 			= 'background: #ffffff; border: 3px dashed #252A34;, box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; position: relative; padding: 0.5em;';
 $cs['ph-gift-voucher-scissors'] 	= 'color: #000000; position: absolute; bottom: -0.80em; right: 1em; font-size: 1.5em;';
 $cs['ph-gift-voucher-body'] 		= 'background: '.$color1.'; display:flex; width:100%;';
@@ -58,7 +60,7 @@ $cs['ph-gift-voucher-message']	= '';
 $cs['ph-gift-voucher-description']	= '';
 
 // SET EMPTY INLINE STYLES AS DEFAULT
-$s = array();
+$s = [];
 foreach ($cs as $k => $v) {
 	$s[$k] = '';
 }
@@ -101,7 +103,7 @@ if ($d['format'] == 'html') {
 
 // FIX image paths MAIL
 $d['gift_description'] 	= str_replace('src="', 'src="'. Uri::root(), (string)$d['gift_description']);
-$d['gift_image'] 		= Uri::root() .  PhocacartUtils::realCleanImageUrl($d['gift_image']);
+$d['gift_image'] 		= Uri::root() .  Utils::realCleanImageUrl($d['gift_image']);
 
 // ------------------------
 // |     HTML | EMAIL     |
@@ -269,7 +271,7 @@ if ($d['format'] == 'pdf') {
 		echo '<div>&nbsp;</div>';
 
 		if ($d['gift_description'] != '') {
-			$description = PhocacartText::removeFirstTag($d['gift_description']);
+			$description = PhocaText::removeFirstTag($d['gift_description']);
 			echo '<div'.$s['ph-gift-voucher-description'].' class="'.$c['ph-gift-voucher-description'].' phAOGiftDescription">'.$description.'</div>'. "\n";
 		}
 

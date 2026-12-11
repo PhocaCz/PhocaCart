@@ -9,14 +9,14 @@
     type="heading"
     icon="phocacart fa-shopping-cart"
     class="class:phocacart fa-shopping-cart"
-    quicktask="index.php?option=com_phocacart&amp;view=phocacartcp"
+    quicktask="index.php?option=com_phocacart&amp;view=cp"
     quicktask-title="COM_PHOCACART_CONTROLPANEL"
     quicktask-icon="phocacart fas fa-layer-group"
   >
     <menuitem
       title="COM_PHOCACART_PRODUCTS"
       type="heading"
-      quicktask="index.php?option=com_phocacart&amp;view=phocacartitems"
+      quicktask="index.php?option=com_phocacart&amp;view=items"
       quicktask-title="COM_PHOCACART_PRODUCTS"
       quicktask-icon="list"
     >
@@ -24,8 +24,8 @@
         title="COM_PHOCACART_PRODUCTS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartitems"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartitem.add"
+        link="index.php?option=com_phocacart&amp;view=items"
+        quicktask="index.php?option=com_phocacart&amp;task=item.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -34,8 +34,8 @@
         title="COM_PHOCACART_CATEGORIES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartcategories"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartcategory.add"
+        link="index.php?option=com_phocacart&amp;view=categories"
+        quicktask="index.php?option=com_phocacart&amp;task=category.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -44,8 +44,8 @@
         title="COM_PHOCACART_MANUFACTURERS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartmanufacturers"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartmanufacturer.add"
+        link="index.php?option=com_phocacart&amp;view=manufacturers"
+        quicktask="index.php?option=com_phocacart&amp;task=manufacturer.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -54,8 +54,8 @@
         title="COM_PHOCACART_SPECIFICATIONS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartspecifications"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartspecification.add"
+        link="index.php?option=com_phocacart&amp;view=specifications"
+        quicktask="index.php?option=com_phocacart&amp;task=specification.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -64,7 +64,7 @@
     <menuitem
       title="COM_PHOCACART_ORDERS"
       type="heading"
-      quicktask="index.php?option=com_phocacart&amp;view=phocacartorders"
+      quicktask="index.php?option=com_phocacart&amp;view=orders"
       quicktask-title="COM_PHOCACART_ORDERS"
       quicktask-icon="list"
     >
@@ -72,15 +72,15 @@
         title="COM_PHOCACART_ORDERS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartorders"
+        link="index.php?option=com_phocacart&amp;view=orders"
       />
 
       <menuitem
         title="COM_PHOCACART_COUPONS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartcoupons"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartcoupon.add"
+        link="index.php?option=com_phocacart&amp;view=coupons"
+        quicktask="index.php?option=com_phocacart&amp;task=coupon.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -89,8 +89,8 @@
         title="COM_PHOCACART_DISCOUNTS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartdiscounts"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartdiscount.add"
+        link="index.php?option=com_phocacart&amp;view=discounts"
+        quicktask="index.php?option=com_phocacart&amp;task=discount.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -99,8 +99,8 @@
         title="COM_PHOCACART_SUBSCRIPTIONS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartsubscriptions"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartsubscription.add"
+        link="index.php?option=com_phocacart&amp;view=subscriptions"
+        quicktask="index.php?option=com_phocacart&amp;task=subscription.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -109,8 +109,8 @@
         title="COM_PHOCACART_BOOKINGS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartbookings"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartbooking.add"
+        link="index.php?option=com_phocacart&amp;view=bookings"
+        quicktask="index.php?option=com_phocacart&amp;task=booking.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -119,8 +119,8 @@
         title="COM_PHOCACART_BOOKING_SLOTS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartbookingslots"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartbookingslot.add"
+        link="index.php?option=com_phocacart&amp;view=bookingslots"
+        quicktask="index.php?option=com_phocacart&amp;task=bookingslot.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -129,7 +129,7 @@
     <menuitem
       title="COM_PHOCACART_CUSTOMERS"
       type="heading"
-      quicktask="index.php?option=com_phocacart&amp;view=phocacartusers"
+      quicktask="index.php?option=com_phocacart&amp;view=users"
       quicktask-title="COM_PHOCACART_CUSTOMERS"
       quicktask-icon="list"
     >
@@ -137,56 +137,56 @@
         title="COM_PHOCACART_CUSTOMERS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartusers"
+        link="index.php?option=com_phocacart&amp;view=users"
       />
 
       <menuitem
         title="COM_PHOCACART_WISH_LISTS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartwishlists"
+        link="index.php?option=com_phocacart&amp;view=wishlists"
       />
 
       <menuitem
         title="COM_PHOCACART_QUESTIONS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartquestions"
+        link="index.php?option=com_phocacart&amp;view=questions"
       />
 
       <menuitem
         title="COM_PHOCACART_REVIEWS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartreviews"
+        link="index.php?option=com_phocacart&amp;view=reviews"
       />
 
       <menuitem
         title="COM_PHOCACART_CUSTOMER_GROUPS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartgroups"
+        link="index.php?option=com_phocacart&amp;view=groups"
       />
 
       <menuitem
         title="COM_PHOCACART_FORM_FIELDS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartformfields"
+        link="index.php?option=com_phocacart&amp;view=formfields"
       />
 
       <menuitem
         title="COM_PHOCACART_REWARD_POINTS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartrewards"
+        link="index.php?option=com_phocacart&amp;view=rewards"
       />
 
       <menuitem
         title="COM_PHOCACART_SUBMITTED_ITEMS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartsubmititems"
+        link="index.php?option=com_phocacart&amp;view=submititems"
       />
     </menuitem>
 
@@ -198,8 +198,8 @@
         title="COM_PHOCACART_TAGS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacarttags"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacarttag.add"
+        link="index.php?option=com_phocacart&amp;view=tags"
+        quicktask="index.php?option=com_phocacart&amp;task=tag.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -208,8 +208,8 @@
         title="COM_PHOCACART_PARAMETERS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartparameters"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartparameter.add"
+        link="index.php?option=com_phocacart&amp;view=parameters"
+        quicktask="index.php?option=com_phocacart&amp;task=parameter.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -218,8 +218,8 @@
         title="COM_PHOCACART_PARAMETER_VALUES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartparametervalues"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartparametervalue.add"
+        link="index.php?option=com_phocacart&amp;view=parametervalues"
+        quicktask="index.php?option=com_phocacart&amp;task=parametervalue.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -228,8 +228,8 @@
         title="JGLOBAL_FIELD_GROUPS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_fields&amp;view=groups&amp;context=com_phocacart.phocacartitem"
-        quicktask="index.php?option=com_fields&amp;context=com_phocacart.phocacartitem&amp;task=group.add"
+        link="index.php?option=com_fields&amp;view=groups&amp;context=com_phocacart.item"
+        quicktask="index.php?option=com_fields&amp;context=com_phocacart.item&amp;task=group.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -238,8 +238,8 @@
         title="JGLOBAL_FIELDS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_fields&amp;context=com_phocacart.phocacartitem"
-        quicktask="index.php?option=com_fields&amp;context=com_phocacart.phocacartitem&amp;task=field.add"
+        link="index.php?option=com_fields&amp;context=com_phocacart.item"
+        quicktask="index.php?option=com_fields&amp;context=com_phocacart.item&amp;task=field.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -253,8 +253,8 @@
         title="COM_PHOCACART_ORDER_STATUSES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartstatuses"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartstatus.add"
+        link="index.php?option=com_phocacart&amp;view=statuses"
+        quicktask="index.php?option=com_phocacart&amp;task=status.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -263,8 +263,8 @@
         title="COM_PHOCACART_STOCK_STATUSES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartstockstatuses"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartstockstatus.add"
+        link="index.php?option=com_phocacart&amp;view=stockstatuses"
+        quicktask="index.php?option=com_phocacart&amp;task=stockstatus.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -273,8 +273,8 @@
         title="COM_PHOCACART_SHIPPING"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartshippings"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartshipping.add"
+        link="index.php?option=com_phocacart&amp;view=shippings"
+        quicktask="index.php?option=com_phocacart&amp;task=shipping.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -283,8 +283,8 @@
         title="COM_PHOCACART_PAYMENT"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartpayments"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartpayment.add"
+        link="index.php?option=com_phocacart&amp;view=payments"
+        quicktask="index.php?option=com_phocacart&amp;task=payment.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -293,8 +293,8 @@
         title="COM_PHOCACART_CONTENT_TYPES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartcontenttypes"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartcontenttype.add"
+        link="index.php?option=com_phocacart&amp;view=contenttypes"
+        quicktask="index.php?option=com_phocacart&amp;task=contenttype.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -315,8 +315,8 @@
         title="COM_PHOCACART_COUNTRIES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartcountries"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartcountry.add"
+        link="index.php?option=com_phocacart&amp;view=countries"
+        quicktask="index.php?option=com_phocacart&amp;task=country.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -325,8 +325,8 @@
         title="COM_PHOCACART_REGIONS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartregions"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartregion.add"
+        link="index.php?option=com_phocacart&amp;view=regions"
+        quicktask="index.php?option=com_phocacart&amp;task=region.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -335,8 +335,8 @@
         title="COM_PHOCACART_ZONES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartzones"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartzone.add"
+        link="index.php?option=com_phocacart&amp;view=zones"
+        quicktask="index.php?option=com_phocacart&amp;task=zone.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -345,8 +345,8 @@
         title="COM_PHOCACART_CONTENT_TYPES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartcontenttypes"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartcontenttype.add"
+        link="index.php?option=com_phocacart&amp;view=contenttypes"
+        quicktask="index.php?option=com_phocacart&amp;task=contenttype.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -355,8 +355,8 @@
         title="COM_PHOCACART_CURRENCIES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartcurrencies"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartcurrency.add"
+        link="index.php?option=com_phocacart&amp;view=currencies"
+        quicktask="index.php?option=com_phocacart&amp;task=currency.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -370,8 +370,8 @@
         title="COM_PHOCACART_VENDORS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartvendors"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartvendor.add"
+        link="index.php?option=com_phocacart&amp;view=vendors"
+        quicktask="index.php?option=com_phocacart&amp;task=vendor.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -380,8 +380,8 @@
         title="COM_PHOCACART_SECTIONS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartsections"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartsection.add"
+        link="index.php?option=com_phocacart&amp;view=sections"
+        quicktask="index.php?option=com_phocacart&amp;task=section.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -390,8 +390,8 @@
         title="COM_PHOCACART_UNITS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartunits"
-        quicktask="index.php?option=com_phocacart&amp;task=phocacartunit.add"
+        link="index.php?option=com_phocacart&amp;view=units"
+        quicktask="index.php?option=com_phocacart&amp;task=unit.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />
@@ -400,7 +400,7 @@
     <menuitem
       title="COM_PHOCACART_STATISTICS"
       type="heading"
-      quicktask="option=com_phocacart&amp;view=phocacartstatistics"
+      quicktask="option=com_phocacart&amp;view=statistics"
       quicktask-title="COM_PHOCACART_STATISTICS"
       quicktask-icon="chart"
     >
@@ -408,28 +408,28 @@
         title="COM_PHOCACART_STATISTICS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartstatistics"
+        link="index.php?option=com_phocacart&amp;view=statistics"
       />
 
       <menuitem
         title="COM_PHOCACART_REPORTS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartreports"
+        link="index.php?option=com_phocacart&amp;view=reports"
       />
 
       <menuitem
         title="COM_PHOCACART_HITS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacarthits"
+        link="index.php?option=com_phocacart&amp;view=hits"
       />
 
       <menuitem
         title="COM_PHOCACART_DOWNLOADS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartdownloads"
+        link="index.php?option=com_phocacart&amp;view=downloads"
       />
     </menuitem>
 
@@ -441,56 +441,56 @@
         title="COM_PHOCACART_IMPORT"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartimports"
+        link="index.php?option=com_phocacart&amp;view=imports"
       />
 
       <menuitem
         title="COM_PHOCACART_EXPORT"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartexports"
+        link="index.php?option=com_phocacart&amp;view=exports"
       />
 
       <menuitem
         title="COM_PHOCACART_BULK_PRICE_EDITOR"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartbulkprices"
+        link="index.php?option=com_phocacart&amp;view=bulkprices"
       />
 
       <menuitem
         title="COM_PHOCACART_XML_FEEDS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartfeeds"
+        link="index.php?option=com_phocacart&amp;view=feeds"
       />
 
       <menuitem
         title="COM_PHOCACART_OPENING_TIMES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacarttimes"
+        link="index.php?option=com_phocacart&amp;view=times"
       />
 
       <menuitem
         title="COM_PHOCACART_SYSTEM_LOG"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartlogs"
+        link="index.php?option=com_phocacart&amp;view=logs"
       />
 
       <menuitem
         title="COM_PHOCACART_EXTENSIONS"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartextensions"
+        link="index.php?option=com_phocacart&amp;view=extensions"
       />
 
       <menuitem
         title="COM_PHOCACART_INFO"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=phocacartinfo"
+        link="index.php?option=com_phocacart&amp;view=info"
       />
     </menuitem>
   </menuitem>

@@ -8,6 +8,7 @@
  */
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
 use Joomla\CMS\Language\Text;
 
 $d                = $displayData;
@@ -21,7 +22,7 @@ $modalCustomClass = isset($d['modal-custom-class']) ? $d['modal-custom-class'] :
     <div class="<?php echo $s['c']['modal-dialog'] ?> <?php echo $s['c'][$modalClass] ?> <?php echo $modalCustomClass ?>">
         <div class="<?php echo $s['c']['modal-content'] ?>">
             <div class="<?php echo $s['c']['modal-header'] ?>">
-                <h5 class="<?php echo $d['s']['c']['modal-title'] ?>"><?php echo PhocacartRenderIcon::icon($d['icon'], '', ' ') . $d['title']; ?></h5>
+                <h5 class="<?php echo $d['s']['c']['modal-title'] ?>"><?php echo RenderIcon::icon($d['icon'], '', ' ') . $d['title']; ?></h5>
                 <?php echo $d['close'] ?>
             </div>
             <div class="<?php echo $s['c']['modal-body'] ?>">

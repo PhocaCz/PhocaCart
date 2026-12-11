@@ -7,6 +7,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 $d  = $displayData;
@@ -47,17 +48,17 @@ if ($d['t']['show_pagination_top']) {
 
 		echo '<button type="button" aria-label="'.Text::_('COM_PHOCACART_GRID').'" class="'.$d['s']['c']['btn.btn-default'].' phItemSwitchLayoutType grid '.$d['t']['layouttypeactive'][0].'" data-layouttype="grid">';
 		//echo '<span class="'.$d['s']['i']['grid'].'"></span>';
-		echo PhocacartRenderIcon::icon($d['s']['i']['grid']);
+		echo RenderIcon::icon($d['s']['i']['grid']);
 		echo '</button> ';
 
 		echo '<button type="button" aria-label="'.Text::_('COM_PHOCACART_GRID_LIST').'" class="'.$d['s']['c']['btn.btn-default'].' phItemSwitchLayoutType gridlist '.$d['t']['layouttypeactive'][1].'" data-layouttype="gridlist">';
 		//echo '<span class="'.$d['s']['i']['gridlist'].'"></span>';
-		echo PhocacartRenderIcon::icon($d['s']['i']['gridlist']);
+		echo RenderIcon::icon($d['s']['i']['gridlist']);
 		echo '</button> ';
 
 		echo '<button type="button" aria-label="'.Text::_('COM_PHOCACART_LIST').'" class="'.$d['s']['c']['btn.btn-default'].' phItemSwitchLayoutType list '.$d['t']['layouttypeactive'][2].'" data-layouttype="list">';
 		//echo '<span class="'.$d['s']['i']['list'].'"></span>';
-		echo PhocacartRenderIcon::icon($d['s']['i']['list']);
+		echo RenderIcon::icon($d['s']['i']['list']);
 		echo '</button>';
 
 	}

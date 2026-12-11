@@ -9,8 +9,9 @@
 
 /* Total amount used when product added to cart with ajax method and it returns updated cart, updated count of items in cart and updated total amount */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Price\Price;
 $d 		= $displayData;
-$price	= new PhocacartPrice();
+$price	= new Price();
 if (isset($d['total'][0]['brutto'])) {
 	echo $price->getPriceFormat($d['total'][0]['brutto']);
 }

@@ -1,0 +1,119 @@
+:root {
+    --phoca-rating-star: #aebac6;
+    --phoca-rating-star-active: #e8a526;
+    --phoca-rating-text: #344253;
+    --phoca-rating-focus: #2676b8;
+    --phoca-rating-focus-ring: rgb(38 118 184 / 25%);
+    --phoca-rating-hover: rgb(38 118 184 / 9%);
+}
+
+[data-bs-theme="dark"] {
+    --phoca-rating-star: #738292;
+    --phoca-rating-star-active: #ffc451;
+    --phoca-rating-text: #e6edf4;
+    --phoca-rating-focus: #80c4f5;
+    --phoca-rating-focus-ring: rgb(128 196 245 / 28%);
+    --phoca-rating-hover: rgb(128 196 245 / 12%);
+}
+
+.phoca-rating__source {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.phoca-rating__widget {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1rem;
+    color: var(--phoca-rating-text);
+}
+
+.phoca-rating__button {
+    display: inline-grid;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.phoca-rating__button:hover:not(:disabled) {
+    background: var(--phoca-rating-hover);
+}
+
+.phoca-rating__button:focus-visible {
+    outline: 2px solid var(--phoca-rating-focus);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 0.2rem var(--phoca-rating-focus-ring);
+}
+
+.phoca-rating__button:disabled {
+    cursor: default;
+}
+
+.phoca-rating__star {
+    display: block;
+    width: 1.65rem;
+    height: 1.65rem;
+    background-color: var(--phoca-rating-star);
+    -webkit-mask: url("star.svg") center / contain no-repeat;
+    mask: url("star.svg") center / contain no-repeat;
+    transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.phoca-rating__button.is-selected .phoca-rating__star,
+.phoca-rating__button.is-active .phoca-rating__star {
+    background-color: var(--phoca-rating-star-active);
+}
+
+.phoca-rating__button.is-active .phoca-rating__star {
+    transform: scale(1.08);
+}
+
+.phoca-rating__value {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.phoca-rating__value--visible {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+}
+
+.phoca-rating__selected-text {
+    margin-inline-start: 0.45rem;
+    color: var(--phoca-rating-text);
+    font-size: 0.9rem;
+}
+
+.phoca-rating__selected-text[hidden] {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phoca-rating__star {
+        transition: none;
+    }
+}

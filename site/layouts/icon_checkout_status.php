@@ -7,6 +7,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderIcon;
 $d = $displayData;
 // $d['number'];
 // $d['suffix'];
@@ -25,7 +26,7 @@ if ($d['type'] == 1) {
 } else {
 
 ?><div class="<?php echo $d['s']['c']['pull-right'] ?> ph-checkout-icon-spec-box">
-	<?php echo PhocacartRenderIcon::icon($d['class']); ?>
+	<?php echo RenderIcon::icon($d['class']); ?>
 </div><?php
 
 }

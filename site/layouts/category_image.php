@@ -7,6 +7,8 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Image\Image;
+use Phoca\Component\Phocacart\Administrator\Render\RenderFront;
 use Joomla\CMS\Uri\Uri;
 $d                      = $displayData;
 
@@ -16,7 +18,7 @@ if ($d['t']['lazy_load_categories'] == 2) {
     $attributeLazyLoad = isset($d['s']['a']['lazyload']) && $d['s']['a']['lazyload'] != '' ? $d['s']['a']['lazyload'] : '';
 }
 
-$altValue               = PhocaCartImage::getAltTitle($d['image']['title'], $d['image']['image']->rel);
+$altValue               = Image::getAltTitle($d['image']['title'], $d['image']['image']->rel);
 $d['image']['style']    = '';
 $srcPlaceHolder = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 '.(int)$d['t']['medium_image_width'] .' '.(int)$d['t']['medium_image_height'] .'\'%3E%3C/svg%3E';
 if (isset($d['t']['image_width_cats']) && $d['t']['image_width_cats'] != '' && isset($d['t']['image_height_cats']) && $d['t']['image_height_cats'] != '') {
@@ -24,7 +26,7 @@ if (isset($d['t']['image_width_cats']) && $d['t']['image_width_cats'] != '' && i
     $srcPlaceHolder = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 '.(int)$d['t']['image_width_cats'] .' '.(int)$d['t']['image_height_cats'] .'\'%3E%3C/svg%3E';
 }
 
-$class          = PhocacartRenderFront::completeClass(array($d['s']['c']['img-responsive'], 'ph-image', $d['t']['class_lazyload']));
+$class          = RenderFront::completeClass(array($d['s']['c']['img-responsive'], 'ph-image', $d['t']['class_lazyload']));
 $src            = Uri::base(true).'/'.$d['image']['image']->rel;
 $srcImg         = Uri::base(true).'/'.$d['image']['image']->rel; // fallback
 

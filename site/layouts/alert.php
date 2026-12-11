@@ -7,6 +7,7 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Render\RenderStyle;
 use Joomla\CMS\Layout\FileLayout;
 use Joomla\CMS\Language\Text;
 
@@ -16,7 +17,7 @@ $layoutAl 	= new FileLayout('alert', null, array('component' => 'com_phocacart')
 $layoutAl->render(array('type' => 'success', 'text' => Text::_('COM_PHOCACART'), 'close' => 1));
 */
 
-$s = PhocacartRenderStyle::getStyles();
+$s = RenderStyle::getStyles();
 
 $d 				= $displayData;
 $displayData 	= null;

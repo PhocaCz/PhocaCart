@@ -8,9 +8,10 @@
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Route\Route as PhocaRoute;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
-use Phoca\PhocaCart\Mail\MailHelper;
+use Phoca\Component\Phocacart\Administrator\Mail\MailHelper;
 
 /** @var array $displayData */
 /** @var array $styles */
@@ -24,8 +25,8 @@ $showAccountButton = in_array($eventType, ['activated', 'renewed', 'status_chang
 
 $siteUrl = Uri::root();
 
-$renewalUrl = MailHelper::link(PhocacartRoute::getItemRoute($product->id, $product->catid, $product->alias, $product->catalias));
-$accountUrl = MailHelper::link(PhocacartRoute::getAccountRoute($product->id, $product->catid));
+$renewalUrl = MailHelper::link(PhocaRoute::getItemRoute($product->id, $product->catid, $product->alias, $product->catalias));
+$accountUrl = MailHelper::link(PhocaRoute::getAccountRoute($product->id, $product->catid));
 ?>
 
 <div style="margin-top: 24px; text-align: center;">

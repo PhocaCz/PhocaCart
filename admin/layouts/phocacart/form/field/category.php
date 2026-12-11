@@ -123,7 +123,7 @@ foreach ($categoryTypes as $index => $categoryType) {
 
         if ($refreshPage === true && $hasCustomFields) {
             $attr2 .= ' data-refresh-catid="' . $refreshCatId . '" data-refresh-section="' . $refreshSection . '"';
-            $attr2 .= ' onchange="Joomla.categoryHasChanged(this)"';
+            $attr2 .= ' data-phoca-category-change="1"';
 
             Factory::getApplication()->getDocument()->getWebAssetManager()
                 ->registerAndUseScript('field.category-change', 'layouts/joomla/form/field/category-change.min.js', [], ['defer' => true], ['core'])

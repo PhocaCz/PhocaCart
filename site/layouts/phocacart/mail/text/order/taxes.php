@@ -7,8 +7,8 @@
  */
 
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\Constants\EmailDocumentType;
-use Phoca\PhocaCart\Utils\TextUtils;
+use Phoca\Component\Phocacart\Administrator\Constants\EmailDocumentType;
+use Phoca\Component\Phocacart\Administrator\Utils\TextUtils;
 
 defined('_JEXEC') or die();
 

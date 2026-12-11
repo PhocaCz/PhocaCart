@@ -1,0 +1,363 @@
+:root {
+	--phocaupload-text: #202938;
+	--phocaupload-muted: #687386;
+	--phocaupload-accent: #3569d4;
+	--phocaupload-border: #d7dce2;
+	--phocaupload-border-soft: #dfe5ee;
+	--phocaupload-border-item: #e4e8ee;
+	--phocaupload-surface: #fff;
+	--phocaupload-surface-hover: #eef4ff;
+	--phocaupload-surface-icon: #e4edff;
+	--phocaupload-drop-gradient: linear-gradient(145deg, #f8faff, #f3f6fb);
+	--phocaupload-focus-ring: rgb(53 105 212 / 12%);
+	--phocaupload-button-text: #344054;
+	--phocaupload-button-border: #cbd3df;
+	--phocaupload-button-hover-text: #1d2939;
+	--phocaupload-button-hover-border: #9aa8bb;
+	--phocaupload-button-hover-surface: #f2f5f9;
+	--phocaupload-button-start: #315fc2;
+	--phocaupload-button-start-hover: #254faa;
+	--phocaupload-on-accent: #fff;
+	--phocaupload-button-stop-text: #9a3412;
+	--phocaupload-button-stop-border: #fed7aa;
+	--phocaupload-button-stop-surface: #fff7ed;
+	--phocaupload-success: #167447;
+	--phocaupload-error: #9f2118;
+	--phocaupload-error-accent: #c53327;
+	--phocaupload-error-border: #f0b8b2;
+	--phocaupload-error-surface: #fff7f6;
+	--phocaupload-error-message-surface: #feeceb;
+	--phocaupload-countdown: #475467;
+}
+
+[data-bs-theme="dark"] {
+	--phocaupload-text: #e5eaf2;
+	--phocaupload-muted: #a5b0c0;
+	--phocaupload-accent: #8ab4ff;
+	--phocaupload-border: #485467;
+	--phocaupload-border-soft: #3d4a5d;
+	--phocaupload-border-item: #374354;
+	--phocaupload-surface: #1d2633;
+	--phocaupload-surface-hover: #263854;
+	--phocaupload-surface-icon: #243b60;
+	--phocaupload-drop-gradient: linear-gradient(145deg, #1b2533, #202c3c);
+	--phocaupload-focus-ring: rgb(138 180 255 / 18%);
+	--phocaupload-button-text: #dce3ed;
+	--phocaupload-button-border: #465367;
+	--phocaupload-button-hover-text: #f1f5fb;
+	--phocaupload-button-hover-border: #718098;
+	--phocaupload-button-hover-surface: #293648;
+	--phocaupload-button-start: #4678df;
+	--phocaupload-button-start-hover: #5d8bee;
+	--phocaupload-on-accent: #fff;
+	--phocaupload-button-stop-text: #ffd294;
+	--phocaupload-button-stop-border: #76552e;
+	--phocaupload-button-stop-surface: #392b1b;
+	--phocaupload-success: #75d7a2;
+	--phocaupload-error: #ffb4ab;
+	--phocaupload-error-accent: #ff8175;
+	--phocaupload-error-border: #7e4442;
+	--phocaupload-error-surface: #3a2427;
+	--phocaupload-error-message-surface: #49282c;
+	--phocaupload-countdown: #aeb9ca;
+}
+
+.phocaupload {
+	color: var(--phocaupload-text);
+}
+
+.phocaupload-dropzone {
+	align-items: center;
+	background: var(--phocaupload-drop-gradient);
+	border: 2px dashed var(--phocaupload-border);
+	border-radius: 12px;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	gap: .35rem;
+	min-height: 118px;
+	justify-content: center;
+	padding: .7rem 1rem;
+	text-align: center;
+	transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+
+.phocaupload-dropzone:hover,
+.phocaupload-dropzone:focus-visible,
+.phocaupload-dropzone.is-dragging {
+	background: var(--phocaupload-surface-hover);
+	border-color: var(--phocaupload-accent);
+	box-shadow: 0 0 0 3px var(--phocaupload-focus-ring);
+	outline: none;
+}
+
+.phocaupload-icon {
+	align-items: center;
+	background: var(--phocaupload-surface-icon);
+	border-radius: 50%;
+	color: var(--phocaupload-accent);
+	display: inline-flex;
+	font-size: 1.65rem;
+	height: 1.8rem;
+	justify-content: center;
+	line-height: 1;
+	width: 1.8rem;
+}
+
+.phocaupload-hint,
+.phocaupload-file span,
+.phocaupload-summary {
+	color: var(--phocaupload-muted);
+	font-size: .9rem;
+}
+
+.phocaupload-limit {
+	background: var(--phocaupload-surface);
+	border: 1px solid var(--phocaupload-border-soft);
+	border-radius: 999px;
+	color: var(--phocaupload-countdown);
+	font-size: .85rem;
+	font-weight: 600;
+	padding: .2rem .6rem;
+}
+
+.phocaupload-drop-select {
+	background: var(--phocaupload-surface);
+	border: 1px solid var(--phocaupload-button-border);
+	border-radius: 6px;
+	color: var(--phocaupload-button-text);
+	cursor: pointer;
+	font: inherit;
+	font-size: .84rem;
+	font-weight: 600;
+	padding: .35rem .7rem;
+}
+
+.phocaupload-drop-select:hover,
+.phocaupload-drop-select:focus-visible {
+	background: var(--phocaupload-button-hover-surface);
+	border-color: var(--phocaupload-button-hover-border);
+	color: var(--phocaupload-button-hover-text);
+	outline: none;
+}
+
+.phocaupload-list {
+	list-style: none;
+	margin: 1rem 0 0;
+	max-height: 360px;
+	overflow: auto;
+	padding: 0;
+}
+
+.phocaupload-item {
+	align-items: center;
+	background: var(--phocaupload-surface);
+	border: 1px solid var(--phocaupload-border-item);
+	border-radius: 8px;
+	display: grid;
+	gap: .85rem;
+	grid-template-columns: minmax(0, 1fr) minmax(90px, 22%) minmax(110px, auto);
+	margin-top: .5rem;
+	padding: .75rem .9rem;
+}
+
+.phocaupload-file {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.phocaupload-file strong {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.phocaupload-progress {
+	accent-color: var(--phocaupload-accent);
+	height: .5rem;
+	width: 100%;
+}
+
+.phocaupload-state {
+	color: var(--phocaupload-muted);
+	font-size: .85rem;
+	text-align: right;
+}
+
+.phocaupload-item.is-done .phocaupload-state {
+	color: var(--phocaupload-success);
+}
+.phocaupload-item.is-error {
+	background: var(--phocaupload-error-surface);
+	border-color: var(--phocaupload-error-border);
+	box-shadow: inset 3px 0 var(--phocaupload-error-accent);
+}
+
+.phocaupload-item.is-error .phocaupload-state {
+	background: var(--phocaupload-error-message-surface);
+	border-radius: 6px;
+	color: var(--phocaupload-error);
+	font-weight: 600;
+	grid-column: 1 / -1;
+	padding: .5rem .65rem;
+	text-align: left;
+}
+
+.phocaupload-item.is-error .phocaupload-state::before {
+	content: "! ";
+	font-weight: 800;
+}
+
+.phocaupload-item.is-error .phocaupload-progress {
+	display: none;
+}
+.phocaupload-toolbar {
+	align-items: center;
+	display: flex;
+	gap: .4rem;
+	justify-content: flex-end;
+	margin-bottom: .65rem;
+}
+
+.phocaupload-button {
+	align-items: center;
+	appearance: none;
+	background: var(--phocaupload-surface);
+	border: 1px solid var(--phocaupload-button-border);
+	border-radius: 7px;
+	color: var(--phocaupload-button-text);
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-size: .86rem;
+	font-weight: 600;
+	gap: .4rem;
+	height: 36px;
+	justify-content: center;
+	min-width: 88px;
+	padding: 0 .7rem;
+	transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+	white-space: nowrap;
+}
+
+.phocaupload-button:hover:not(:disabled),
+.phocaupload-button:focus-visible {
+	background: var(--phocaupload-button-hover-surface);
+	border-color: var(--phocaupload-button-hover-border);
+	color: var(--phocaupload-button-hover-text);
+	outline: none;
+}
+
+.phocaupload-button:focus-visible {
+	box-shadow: 0 0 0 3px var(--phocaupload-focus-ring);
+}
+
+.phocaupload-button:disabled {
+	cursor: not-allowed;
+	opacity: .48;
+}
+
+.phocaupload-button.phocaupload-start:not(:disabled) {
+	background: var(--phocaupload-button-start);
+	border-color: var(--phocaupload-button-start);
+	color: var(--phocaupload-on-accent);
+}
+
+.phocaupload-button.phocaupload-start:not(:disabled):hover {
+	background: var(--phocaupload-button-start-hover);
+}
+
+.phocaupload-button[data-mode="stop"] {
+	background: var(--phocaupload-button-stop-surface);
+	border-color: var(--phocaupload-button-stop-border);
+	color: var(--phocaupload-button-stop-text);
+}
+
+.phocaupload-button svg {
+	fill: none;
+	height: 17px;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.8;
+	width: 17px;
+}
+
+.phocaupload-button[data-mode="stop"] .phocaupload-refresh-icon,
+.phocaupload-button[data-mode="refresh"] .phocaupload-stop-icon {
+	display: none;
+}
+
+.phocaupload-feedback {
+	align-items: center;
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	margin: 0 0 .7rem;
+	min-height: 1.5rem;
+}
+
+.phocaupload-refresh-status {
+	align-items: center;
+	display: flex;
+	gap: .5rem;
+}
+
+.phocaupload-refresh-status[hidden] {
+	display: none;
+}
+
+.phocaupload-refresh-countdown {
+	color: var(--phocaupload-countdown);
+	font-size: .78rem;
+}
+
+.phocaupload-refresh-progress {
+	accent-color: var(--phocaupload-accent);
+	height: .38rem;
+	width: 86px;
+}
+
+.phocaupload-refresh-status.is-stopped .phocaupload-refresh-progress {
+	display: none;
+}
+
+@media (max-width: 640px) {
+	.phocaupload-toolbar {
+		justify-content: flex-start;
+	}
+
+	.phocaupload-feedback {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: .35rem;
+	}
+
+	.phocaupload-item {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.phocaupload-progress {
+		grid-column: 1 / -1;
+		grid-row: 2;
+	}
+
+	.phocaupload-state {
+		grid-column: 2;
+		grid-row: 1;
+	}
+}
+
+@media (max-width: 380px) {
+	.phocaupload-button {
+		flex: 1;
+		gap: .25rem;
+		min-width: 0;
+		padding: 0 .35rem;
+	}
+
+	.phocaupload-button span {
+		font-size: .76rem;
+	}
+}

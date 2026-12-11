@@ -7,9 +7,10 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Size\Size;
 use Joomla\CMS\Language\Text;
 $d  = $displayData;
-$size = new PhocacartSize();
+$size = new Size();
 
 
 // Size

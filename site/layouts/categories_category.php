@@ -7,6 +7,10 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Image\Image;
+use Phoca\Component\Phocacart\Administrator\Render\RenderFront;
+use Phoca\Component\Phocacart\Administrator\Route\Route as PhocaRoute;
+use Phoca\Component\Phocacart\Administrator\Text\Text as PhocaText;
 use Joomla\CMS\Layout\FileLayout;
 use Joomla\CMS\Router\Route;
 
@@ -18,11 +22,11 @@ $v		= $d['v'];
 $t		= $d['t'];
 $s      = $d['s'];
 
-$image 	= PhocacartImage::getThumbnailName($t['path'], $v->image, $d['image_size']);
-$link	= Route::_(PhocacartRoute::getCategoryRoute($v->id, $v->alias));
+$image 	= Image::getThumbnailName($t['path'], $v->image, $d['image_size']);
+$link	= Route::_(PhocaRoute::getCategoryRoute($v->id, $v->alias));
 
 //echo '<div class="ph-image-box">';
-$dI	= array();
+$dI	= [];
 if (isset($image->rel) && $image->rel != '') {
 
     $dI['t']			    = $t;
@@ -36,7 +40,7 @@ if (isset($image->rel) && $image->rel != '') {
 
 } else if ($v->icon_class != '') {
     echo '<div class="ph-image-box-content">';
-	echo '<div class="ph-image-box-content-item"><span class="'. PhocacartText::filterValue($v->icon_class, 'text').' ph-image-box-content-icon"></span></div>';
+	echo '<div class="ph-image-box-content-item"><span class="'. PhocaText::filterValue($v->icon_class, 'text').' ph-image-box-content-icon"></span></div>';
 	echo '</div>';
 }  else {
 	// No image, add possible image per CSS
@@ -51,7 +55,7 @@ if (isset($image->rel) && $image->rel != '') {
 //echo '</div>';
 //echo '<div class="ph-caption">';
 
-echo PhocacartRenderFront::renderCategoryHeader($t['category_name_link'], $v);
+echo RenderFront::renderCategoryHeader($t['category_name_link'], $v);
 
 
 if (!empty($v->subcategories) && (int)$t['csv_display_subcategories'] > 0) {
@@ -61,7 +65,7 @@ if (!empty($v->subcategories) && (int)$t['csv_display_subcategories'] > 0) {
 		if ($j == (int)$t['csv_display_subcategories']) {
 			break;
 		}
-		$link2	= Route::_(PhocacartRoute::getCategoryRoute($v2->id, $v2->alias));
+		$link2	= Route::_(PhocaRoute::getCategoryRoute($v2->id, $v2->alias));
 		echo '<li><a href="'.$link2.'">'.$v2->title.'</a></li>';
 		$j++;
 	}
@@ -78,7 +82,7 @@ echo '</div>';
 
 if ((int)$t['display_view_category_button'] > 0) {
 
-	$d2									= array();
+	$d2									= [];
 	$d2['link']							= $link;
     $d2['s']							= $s;
 	$d2['display_view_category_button']	= $t['display_view_category_button'];

@@ -8,6 +8,7 @@
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Subscription\Subscription;
 use Joomla\CMS\Language\Text;
 
 /** @var array $displayData */
@@ -28,9 +29,9 @@ $statusStyles = [
 ];
 $statusStyle = $styles[$statusStyles[$eventType] ?? 'status-active'] ?? '';
 */
-$statusClass = \PhocacartSubscription::getStatusStyle($subscription->status);
+$statusClass = Subscription::getStatusStyle($subscription->status);
 $statusStyle = $styles[$statusClass ?? 'status-pending'] ?? '';
-$statusText = Text::_(\PhocacartSubscription::getStatus($subscription->status));
+$statusText = Text::_(Subscription::getStatus($subscription->status));
 
 ?>
 <div style="<?= $styles['card'] ?>">

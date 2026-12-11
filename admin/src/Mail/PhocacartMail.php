@@ -1,5 +1,5 @@
 <?php
-namespace Joomla\Component\PhocaCart\Administrator\Mail;
+namespace Phoca\Component\Phocacart\Administrator\Mail;
 
 defined('_JEXEC') or die;
 

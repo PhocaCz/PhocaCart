@@ -21,6 +21,19 @@
  */
 
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Image\Image;
+use Phoca\Component\Phocacart\Administrator\Language\Language as PhocaLanguage;
+use Phoca\Component\Phocacart\Administrator\Order\Order;
+use Phoca\Component\Phocacart\Administrator\Order\OrderCalculation;
+use Phoca\Component\Phocacart\Administrator\Path\Path as PhocaPath;
+use Phoca\Component\Phocacart\Administrator\Pdf\Pdf;
+use Phoca\Component\Phocacart\Administrator\Pos\PosPrint;
+use Phoca\Component\Phocacart\Administrator\Product\Product;
+use Phoca\Component\Phocacart\Administrator\Render\RenderFront;
+use Phoca\Component\Phocacart\Administrator\Reward\Reward;
+use Phoca\Component\Phocacart\Administrator\Tax\Tax;
+use Phoca\Component\Phocacart\Administrator\Text\Text as PhocaText;
+use Phoca\Component\Phocacart\Administrator\Utils\Utils;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\FileLayout;
 use Joomla\CMS\Uri\Uri;
@@ -28,7 +41,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Factory;
-use Phoca\PhocaCart\Dispatcher\Dispatcher;
+use Phoca\Component\Phocacart\Administrator\Dispatcher\EventDispatcher;
 
 $layoutAl 	= new FileLayout('alert', null, array('component' => 'com_phocacart', 'client' => 0));
 
@@ -40,7 +53,7 @@ $d = $displayData;
 $store_title						= $d['params']->get( 'store_title', '' );
 $store_logo							= $d['params']->get( 'store_logo', '' );
 $store_info							= $d['params']->get( 'store_info', '' );
-$store_info							= PhocacartRenderFront::renderArticle($store_info, $d['format']);
+$store_info							= RenderFront::renderArticle($store_info, $d['format']);
 //$invoice_prefix					= $d['params']->get( 'invoice_prefix', '');
 //$invoice_number_format			= $d['params']->get( 'invoice_number_format', '');
 //$invoice_number_chars				= $d['params']->get( 'invoice_number_chars', 12);
@@ -55,7 +68,7 @@ $store_info_pos							= $d['params']->get( 'store_info_pos', '' );
 $store_info_footer_pos					= $d['params']->get( 'store_info_footer_pos', '' );
 
 // Used in Phoca PDF Phocacart plugin because of converting the TCPDF QR code into html
-//$pdf_invoice_qr_code					= PhocacartText::removeVariable($d['params']->get( 'pdf_invoice_qr_code', '' ), '{invoiceqr}');
+//$pdf_invoice_qr_code					= PhocaText::removeVariable($d['params']->get( 'pdf_invoice_qr_code', '' ), '{invoiceqr}');
 $pdf_invoice_signature_image			= $d['params']->get( 'pdf_invoice_signature_image', '' );
 //$pdf_invoice_qr_information				= $d['params']->get( 'pdf_invoice_qr_information', '' );
 $pdf_invoice_qr_information             = ($d['common']->currency_pdf_invoice_qr_information ?? '') !== '' ? $d['common']->currency_pdf_invoice_qr_information : $d['params']->get('pdf_invoice_qr_information', '');
@@ -86,8 +99,8 @@ $tax_calculation_sales	 			 = $d['params']->get( 'tax_calculation_sales', 1);
 $tax_calculation_sales_change_subtotal = $d['params']->get( 'tax_calculation_sales_change_subtotal', 0);
 
 
-$store_logo = PhocacartUtils::realCleanImageUrl($store_logo);
-$store_logo_pos = PhocacartUtils::realCleanImageUrl($store_logo_pos);
+$store_logo = Utils::realCleanImageUrl($store_logo);
+$store_logo_pos = Utils::realCleanImageUrl($store_logo_pos);
 
 if($d['type'] == 1 && $d['common']->order_number == '') {
 	echo $layoutAl->render(array('type' => 'error', 'text' => Text::_('COM_PHOCACART_ORDER_DOES_NOT_EXIST')));
@@ -107,10 +120,10 @@ if($d['type'] == 2 && $d['common']->invoice_number == '') {
 }
 
 if(!isset($d['bas']['b'])) {
-	$d['bas']['b'] = array();
+	$d['bas']['b'] = [];
 }
 if(!isset($d['bas']['s'])) {
-	$d['bas']['s'] = array();
+	$d['bas']['s'] = [];
 }
 
 /*
@@ -159,8 +172,8 @@ $pR 	= false;
 
 if ($d['format'] == 'raw' && $d['type'] == 4) {
 	$pR 	= true;
-	$oPr	= array();
-	$pP 	= new PhocacartPosPrint(0);
+	$oPr	= [];
+	$pP 	= new PosPrint(0);
 
 
 }
@@ -292,7 +305,7 @@ if ($d['format'] == 'pdf') {
 // -----------
 // R E N D E R
 // -----------
-$o = array();
+$o = [];
 $o[] = '<div '.$box.'>';
 
 
@@ -351,26 +364,26 @@ $o[] = '<td colspan="2" '.$sep2.'></td>';
 $o[] = '<td colspan="5">';
 if ($d['type'] == 1) {
 	$o[] = '<div><h1>'.Text::_('COM_PHOCACART_ORDER').'</h1></div>';
-	$o[] = '<div><b>'.Text::_('COM_PHOCACART_ORDER_NR').'</b>: '.PhocacartOrder::getOrderNumber($d['common']->id, $d['common']->date, $d['common']->order_number).'</div>';
+	$o[] = '<div><b>'.Text::_('COM_PHOCACART_ORDER_NR').'</b>: '.Order::getOrderNumber($d['common']->id, $d['common']->date, $d['common']->order_number).'</div>';
 	$o[] = '<div><b>'.Text::_('COM_PHOCACART_ORDER_DATE').'</b>: '.HTMLHelper::date($d['common']->date, 'DATE_FORMAT_LC4').'</div>';
 } else if ($d['type'] == 2) {
 
 	$o[] = '<div><h1>'.Text::_('COM_PHOCACART_INVOICE').'</h1></div>';
-	$o[] = '<div><b>'.Text::_('COM_PHOCACART_INVOICE_NR').'</b>: '.PhocacartOrder::getInvoiceNumber($d['common']->id, $d['common']->date, $d['common']->invoice_number).'</div>';
+	$o[] = '<div><b>'.Text::_('COM_PHOCACART_INVOICE_NR').'</b>: '.Order::getInvoiceNumber($d['common']->id, $d['common']->date, $d['common']->invoice_number).'</div>';
 	$o[] = '<div><b>'.Text::_('COM_PHOCACART_INVOICE_DATE').'</b>: '.HTMLHelper::date($d['common']->invoice_date, 'DATE_FORMAT_LC4').'</div>';
 
 	if ($display_time_of_supply_invoice	== 1 && $d['common']->invoice_time_of_supply != '' && $d['common']->invoice_time_of_supply != '0000-00-00 00:00:00') {
         $o[] = '<div><b>' . Text::_('COM_PHOCACART_DATE_OF_TAXABLE_SUPPLY') . '</b>: ' . HTMLHelper::date($d['common']->invoice_time_of_supply, 'DATE_FORMAT_LC4') . '</div>';
     }
 
-    $o[] = '<div><b>'.Text::_('COM_PHOCACART_INVOICE_DUE_DATE').'</b>: '.PhocacartOrder::getInvoiceDueDate($d['common']->id, $d['common']->date, $d['common']->invoice_due_date, 'DATE_FORMAT_LC4').'</div>';
-	$o[] = '<div><b>'.Text::_('COM_PHOCACART_PAYMENT_REFERENCE_NUMBER').'</b>: '.PhocacartOrder::getPaymentReferenceNumber($d['common']->id, $d['common']->date, $d['common']->invoice_prn).'</div>';
+    $o[] = '<div><b>'.Text::_('COM_PHOCACART_INVOICE_DUE_DATE').'</b>: '.Order::getInvoiceDueDate($d['common']->id, $d['common']->date, $d['common']->invoice_due_date, 'DATE_FORMAT_LC4').'</div>';
+	$o[] = '<div><b>'.Text::_('COM_PHOCACART_PAYMENT_REFERENCE_NUMBER').'</b>: '.Order::getPaymentReferenceNumber($d['common']->id, $d['common']->date, $d['common']->invoice_prn).'</div>';
 	// Display order number in invoice because order number can be different to invoice number
-	$o[] = '<div><b>'.Text::_('COM_PHOCACART_ORDER_NR').'</b>: '.PhocacartOrder::getOrderNumber($d['common']->id, $d['common']->date, $d['common']->order_number).'</div>';
+	$o[] = '<div><b>'.Text::_('COM_PHOCACART_ORDER_NR').'</b>: '.Order::getOrderNumber($d['common']->id, $d['common']->date, $d['common']->order_number).'</div>';
 
 } else if ($d['type'] == 3) {
 	$o[] = '<div><h1>'.Text::_('COM_PHOCACART_DELIVERY_NOTE').'</h1></div>';
-	$o[] = '<div style="margin:0;"><b>'.Text::_('COM_PHOCACART_ORDER_NR').'</b>: '.PhocacartOrder::getOrderNumber($d['common']->id, $d['common']->date, $d['common']->order_number).'</div>';
+	$o[] = '<div style="margin:0;"><b>'.Text::_('COM_PHOCACART_ORDER_NR').'</b>: '.Order::getOrderNumber($d['common']->id, $d['common']->date, $d['common']->order_number).'</div>';
 	$o[] = '<div style="margin:0"><b>'.Text::_('COM_PHOCACART_ORDER_DATE').'</b>: '.HTMLHelper::date($d['common']->date, 'DATE_FORMAT_LC4').'</div>';
 
 }
@@ -398,7 +411,7 @@ if ($pR) {
 	$oPr[] = $pP->printImage($store_logo_pos);
 }
 if ($pR) {
-	$storeTitlePos = array();
+	$storeTitlePos = [];
 	if ($store_title_pos != '') {
 		$storeTitlePos = explode("\n", $store_title_pos);
 	}
@@ -408,9 +421,9 @@ if ($pR) {
 }
 if ($pR) {
 
-	$storeInfoPos = array();
+	$storeInfoPos = [];
 	if ($store_info_pos != '') {
-		$store_info_pos 	= PhocacartText::completeText($store_info_pos, $d['preparereplace'], 1);
+		$store_info_pos 	= PhocaText::completeText($store_info_pos, $d['preparereplace'], 1);
 		$storeInfoPos = explode("\n", strip_tags($store_info_pos));
 	}
 
@@ -432,15 +445,15 @@ $o[] = '<td colspan="5"><b>'.Text::_('COM_PHOCACART_SHIPPING_ADDRESS').'</b></td
 // BILLING
 // -----------
 
-$ob = array();
-$ob2 = array();// specific case for $oidn_global_billing_desc
+$ob = [];
+$ob2 = [];// specific case for $oidn_global_billing_desc
 if (!empty($d['bas']['b'])) {
 
 	$v = $d['bas']['b'];
 
 
 	if ($v['company'] != '') { $ob[] = '<b>'.$v['company'].'</b><br />';}
-	$name = array();
+	$name = [];
 	if ($v['name_degree'] != '') { $name[] = $v['name_degree'];}
 	if ($v['name_first'] != '') { $name[] = $v['name_first'];}
 	if ($v['name_middle'] != '') { $name[] = $v['name_middle'];}
@@ -448,7 +461,7 @@ if (!empty($d['bas']['b'])) {
 	if (!empty($name)) {$ob[] = '<b>' . implode(" ", $name).'</b><br />';}
 	if ($v['address_1'] != '') { $ob[] = $v['address_1'].'<br />';}
 	if ($v['address_2'] != '') { $ob[] = $v['address_2'].'<br />';}
-	$city = array();
+	$city = [];
 	if ($v['zip'] != '') { $city[] = $v['zip'];}
 	if ($v['city'] != '') { $city[] = $v['city'];}
 	if (!empty($city)) {$ob[] = implode(" ", $city).'<br />';}
@@ -468,16 +481,16 @@ if (!empty($d['bas']['b'])) {
 		if ($d['common']->oidn_spec_billing_desc != '') {
 			$oidnBillingDescArticle = $d['common']->oidn_spec_billing_desc;
 		} else if ((int)$oidn_global_billing_desc > 0) {
-			$oidnBillingDescArticle = PhocacartRenderFront::renderArticle((int)$oidn_global_billing_desc, $d['format']);
+			$oidnBillingDescArticle = RenderFront::renderArticle((int)$oidn_global_billing_desc, $d['format']);
 		}
 
 		if ($oidnBillingDescArticle != '') {
 			//$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
-			$oidnBillingDescArticle 	= PhocacartPdf::skipStartAndLastTag($oidnBillingDescArticle, 'p');
-			$oidnBillingDescArticle 	= PhocacartText::completeText($oidnBillingDescArticle, $d['preparereplace'], 1);
-			//$oidnBillingDescArticle 	= PhocacartText::completeTextFormFields($oidnBillingDescArticle, $d['bas']['b'], 1);
-			//$oidnBillingDescArticle 	= PhocacartText::completeTextFormFields($oidnBillingDescArticle, $d['bas']['s'], 2);
-			$oidnBillingDescArticle 	= PhocacartText::completeTextFormFields($oidnBillingDescArticle, $d['bas']['b'], $d['bas']['s']);
+			$oidnBillingDescArticle 	= Pdf::skipStartAndLastTag($oidnBillingDescArticle, 'p');
+			$oidnBillingDescArticle 	= PhocaText::completeText($oidnBillingDescArticle, $d['preparereplace'], 1);
+			//$oidnBillingDescArticle 	= PhocaText::completeTextFormFields($oidnBillingDescArticle, $d['bas']['b'], 1);
+			//$oidnBillingDescArticle 	= PhocaText::completeTextFormFields($oidnBillingDescArticle, $d['bas']['s'], 2);
+			$oidnBillingDescArticle 	= PhocaText::completeTextFormFields($oidnBillingDescArticle, $d['bas']['b'], $d['bas']['s']);
 			$ob2[] = $oidnBillingDescArticle;
 		}
 	}
@@ -488,12 +501,12 @@ if (!empty($d['bas']['b'])) {
 // -----------
 // SHIPPING
 // -----------
-$os = array();
-$os2 = array();// specific case for $oidn_global_shipping_desc
+$os = [];
+$os2 = [];// specific case for $oidn_global_shipping_desc
 if (!empty($d['bas']['s'])) {
 	$v = $d['bas']['s'];
 	if ($v['company'] != '') { $os[] = '<b>'.$v['company'].'</b><br />';}
-	$name = array();
+	$name = [];
 	if ($v['name_degree'] != '') { $name[] = $v['name_degree'];}
 	if ($v['name_first'] != '') { $name[] = $v['name_first'];}
 	if ($v['name_middle'] != '') { $name[] = $v['name_middle'];}
@@ -501,7 +514,7 @@ if (!empty($d['bas']['s'])) {
 	if (!empty($name)) {$os[] = '<b>' . implode(" ", $name).'</b><br />';}
 	if ($v['address_1'] != '') { $os[] = $v['address_1'].'<br />';}
 	if ($v['address_2'] != '') { $os[] = $v['address_2'].'<br />';}
-	$city = array();
+	$city = [];
 	if ($v['zip'] != '') { $city[] = $v['zip'];}
 	if ($v['city'] != '') { $city[] = $v['city'];}
 	if (!empty($city)) {$os[] = implode(" ", $city).'<br />';}
@@ -522,17 +535,17 @@ if (!empty($d['bas']['s'])) {
 		if ($d['common']->oidn_spec_shipping_desc != '') {
 			$oidnShippingDescArticle = $d['common']->oidn_spec_shipping_desc;
 		} else if ((int)$oidn_global_shipping_desc > 0) {
-			$oidnShippingDescArticle = PhocacartRenderFront::renderArticle((int)$oidn_global_shipping_desc, $d['format']);
+			$oidnShippingDescArticle = RenderFront::renderArticle((int)$oidn_global_shipping_desc, $d['format']);
 		}
 
 
 		if ($oidnShippingDescArticle != '') {
 			//$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
-			$oidnShippingDescArticle 	= PhocacartPdf::skipStartAndLastTag($oidnShippingDescArticle, 'p');
-			$oidnShippingDescArticle 	= PhocacartText::completeText($oidnShippingDescArticle, $d['preparereplace'], 1);
-			//$oidnShippingDescArticle 	= PhocacartText::completeTextFormFields($oidnShippingDescArticle, $d['bas']['b'], 1);
-			//$oidnShippingDescArticle 	= PhocacartText::completeTextFormFields($oidnShippingDescArticle, $d['bas']['s'], 2);
-			$oidnShippingDescArticle 	= PhocacartText::completeTextFormFields($oidnShippingDescArticle, $d['bas']['b'], $d['bas']['s']);
+			$oidnShippingDescArticle 	= Pdf::skipStartAndLastTag($oidnShippingDescArticle, 'p');
+			$oidnShippingDescArticle 	= PhocaText::completeText($oidnShippingDescArticle, $d['preparereplace'], 1);
+			//$oidnShippingDescArticle 	= PhocaText::completeTextFormFields($oidnShippingDescArticle, $d['bas']['b'], 1);
+			//$oidnShippingDescArticle 	= PhocaText::completeTextFormFields($oidnShippingDescArticle, $d['bas']['s'], 2);
+			$oidnShippingDescArticle 	= PhocaText::completeTextFormFields($oidnShippingDescArticle, $d['bas']['b'], $d['bas']['s']);
 			$os2[] = $oidnShippingDescArticle;
 		}
 	}
@@ -572,57 +585,57 @@ if ($d['type'] == 2) {
 	if ($d['common']->invoice_spec_top_desc != '') {
 		$invoiceTopDescArticle = $d['common']->invoice_spec_top_desc;
 	} else if ((int)$invoice_global_top_desc > 0) {
-		$invoiceTopDescArticle = PhocacartRenderFront::renderArticle((int)$invoice_global_top_desc, $d['format']);
+		$invoiceTopDescArticle = RenderFront::renderArticle((int)$invoice_global_top_desc, $d['format']);
 	}
 
 	if ($invoiceTopDescArticle != '') {
 		$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
-		$invoiceTopDescArticle 	= PhocacartPdf::skipStartAndLastTag($invoiceTopDescArticle, 'p');
+		$invoiceTopDescArticle 	= Pdf::skipStartAndLastTag($invoiceTopDescArticle, 'p');
 
         if ($d['qrcode'] != '' && $d['format'] == 'pdf') {
             $invoiceTopDescArticle = str_replace('{invoiceqr}', '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}', $invoiceTopDescArticle);
             $d['preparereplace']['invoiceqr'] = '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}'; // in case {invoiceqr} will be insed other variables like {paymentdescriptioninfo}
         }
 
-		$invoiceTopDescArticle 	= PhocacartText::completeText($invoiceTopDescArticle, $d['preparereplace'], 1);
-		//$invoiceTopDescArticle 	= PhocacartText::completeTextFormFields($invoiceTopDescArticle, $d['bas']['b'], 1);
-		//$invoiceTopDescArticle 	= PhocacartText::completeTextFormFields($invoiceTopDescArticle, $d['bas']['s'], 2);
-		$invoiceTopDescArticle 	= PhocacartText::completeTextFormFields($invoiceTopDescArticle, $d['bas']['b'], $d['bas']['s']);
+		$invoiceTopDescArticle 	= PhocaText::completeText($invoiceTopDescArticle, $d['preparereplace'], 1);
+		//$invoiceTopDescArticle 	= PhocaText::completeTextFormFields($invoiceTopDescArticle, $d['bas']['b'], 1);
+		//$invoiceTopDescArticle 	= PhocaText::completeTextFormFields($invoiceTopDescArticle, $d['bas']['s'], 2);
+		$invoiceTopDescArticle 	= PhocaText::completeTextFormFields($invoiceTopDescArticle, $d['bas']['b'], $d['bas']['s']);
 
 		$o[] = '<table '.$bDesc.'><tr><td>'.$invoiceTopDescArticle.'</td></tr></table>';
 	}
 } else if ($d['type'] == 1) {
-	$orderTopDescArticle = PhocacartRenderFront::renderArticle((int)$order_global_top_desc, $d['format']);
+	$orderTopDescArticle = RenderFront::renderArticle((int)$order_global_top_desc, $d['format']);
 
 	if ($orderTopDescArticle != '') {
 		$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
-		$orderTopDescArticle 	= PhocacartPdf::skipStartAndLastTag($orderTopDescArticle, 'p');
+		$orderTopDescArticle 	= Pdf::skipStartAndLastTag($orderTopDescArticle, 'p');
 
         if ($d['qrcode'] != '' && $d['format'] == 'pdf') {
             $orderTopDescArticle = str_replace('{invoiceqr}', '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}', $orderTopDescArticle);
             $d['preparereplace']['invoiceqr'] = '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}'; // in case {invoiceqr} will be insed other variables like {paymentdescriptioninfo}
         }
 
-		$orderTopDescArticle 	= PhocacartText::completeText($orderTopDescArticle, $d['preparereplace'], 1);
-		//$orderTopDescArticle 	= PhocacartText::completeTextFormFields($orderTopDescArticle, $d['bas']['b'], 1);
-		//$orderTopDescArticle 	= PhocacartText::completeTextFormFields($orderTopDescArticle, $d['bas']['s'], 2);
-		$orderTopDescArticle 	= PhocacartText::completeTextFormFields($orderTopDescArticle, $d['bas']['b'], $d['bas']['s']);
+		$orderTopDescArticle 	= PhocaText::completeText($orderTopDescArticle, $d['preparereplace'], 1);
+		//$orderTopDescArticle 	= PhocaText::completeTextFormFields($orderTopDescArticle, $d['bas']['b'], 1);
+		//$orderTopDescArticle 	= PhocaText::completeTextFormFields($orderTopDescArticle, $d['bas']['s'], 2);
+		$orderTopDescArticle 	= PhocaText::completeTextFormFields($orderTopDescArticle, $d['bas']['b'], $d['bas']['s']);
 		$o[] = '<table '.$bDesc.'><tr><td>'.$orderTopDescArticle.'</td></tr></table>';
 	}
 } else if ($d['type'] == 3) {
-	$dnTopDescArticle = PhocacartRenderFront::renderArticle((int)$dn_global_top_desc, $d['format']);
+	$dnTopDescArticle = RenderFront::renderArticle((int)$dn_global_top_desc, $d['format']);
 
 	if ($dnTopDescArticle != '') {
 		$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
-		$dnTopDescArticle 	= PhocacartPdf::skipStartAndLastTag($dnTopDescArticle, 'p');
+		$dnTopDescArticle 	= Pdf::skipStartAndLastTag($dnTopDescArticle, 'p');
 
         if ($d['qrcode'] != '' && $d['format'] == 'pdf') {
             $dnTopDescArticle = str_replace('{invoiceqr}', '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}', $dnTopDescArticle);
             $d['preparereplace']['invoiceqr'] = '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}'; // in case {invoiceqr} will be insed other variables like {paymentdescriptioninfo}
         }
 
-		$dnTopDescArticle 	= PhocacartText::completeText($dnTopDescArticle, $d['preparereplace'], 1);
-		$dnTopDescArticle 	= PhocacartText::completeTextFormFields($dnTopDescArticle, $d['bas']['b'], $d['bas']['s']);
+		$dnTopDescArticle 	= PhocaText::completeText($dnTopDescArticle, $d['preparereplace'], 1);
+		$dnTopDescArticle 	= PhocaText::completeTextFormFields($dnTopDescArticle, $d['bas']['b'], $d['bas']['s']);
 		$o[] = '<table '.$bDesc.'><tr><td>'.$dnTopDescArticle.'</td></tr></table>';
 	}
 }
@@ -646,7 +659,7 @@ $dDiscount 	= 0; // Display Discount (Coupon, cnetto)
 $cTitle		= 3; // Colspan Title
 
 
-$p = array();
+$p = [];
 if (!empty($d['products'])) {
 
 	// Prepare header and body
@@ -686,15 +699,15 @@ if (!empty($d['products'])) {
 
 	foreach($d['products'] as $k => $v) {
 
-		// $codes = PhocacartProduct::getProductCodes((int)$v->product_id);
+		// $codes = Product::getProductCodes((int)$v->product_id);
 		// echo $codes['isbn']; getting codes like isbn, ean, jpn, serial_number from product
 		// codes are the latest stored in database not codes which were valid in date of order
 
 		/*
-		$productImage 		= PhocacartProduct::getImageByProductId($v->product_id);
-		$path				= PhocacartPath::getPath('productimage');// add before foreach
+		$productImage 		= Product::getImageByProductId($v->product_id);
+		$path				= PhocaPath::getPath('productimage');// add before foreach
 		if ($productImage != '') {
-			$productThumbnail 	= PhocacartImage::getThumbnailName($path, $productImage, 'small');
+			$productThumbnail 	= Image::getThumbnailName($path, $productImage, 'small');
 			$productImageOutput = '<img src="'.Uri::root().''.$productThumbnail->rel.'" alt="" />';
 		}
 		*/
@@ -786,10 +799,10 @@ if (!empty($d['products'])) {
 			$oPr[] = $pP->printLineColumns(array((int)$v->quantity . ' x ' . $d['price']->getPriceFormat($v->brutto), $d['price']->getPriceFormat($brutto)));
 		}
 
-		$lastSaleNettoUnit 	= array();
-		$lastSaleNetto 		= array();
-		$lastSaleTax 		= array();
-		$lastSaleBrutto 	= array();
+		$lastSaleNettoUnit 	= [];
+		$lastSaleNetto 		= [];
+		$lastSaleTax 		= [];
+		$lastSaleBrutto 	= [];
 		if (!empty($d['discounts'][$v->product_id_key]) && $d['type'] != 3) {
 
 			$lastSaleNettoUnit[$v->product_id_key] 	= $nettoUnit;
@@ -887,7 +900,7 @@ if ($tax_calculation > 0 || $d['type'] == 3) {
 // -----------
 // TOTAL
 // -----------
-$t = array();
+$t = [];
 $toPay = '';
 
 $tColspanLeft = 5;
@@ -931,7 +944,7 @@ if (!empty($d['total'])) {
 		} else if ($v->type == 'netto') {
 			$t[] = '<tr '.$totalF.'>';
 			$t[] = '<td colspan="'.$tColspanLeft.'"></td>';
-			$t[] = '<td colspan="'.$tColspanMid.'"><b>'. PhocacartLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))).'</b></td>';
+			$t[] = '<td colspan="'.$tColspanMid.'"><b>'. PhocaLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))).'</b></td>';
 
             if ($tax_calculation_sales	== 2 && $tax_calculation_sales_change_subtotal == 1) {
                 $t[] = '<td style="text-align:right" colspan="'.$tColspanRight.'"><b>'.$d['price']->getPriceFormat($netto).'</b></td>';
@@ -942,7 +955,7 @@ if (!empty($d['total'])) {
 
             $t[] = '</tr>';
 
-			if ($pR) { $oPr[] = $pP->printLineColumns(array(PhocacartLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))), $d['price']->getPriceFormat($v->amount))); }
+			if ($pR) { $oPr[] = $pP->printLineColumns(array(PhocaLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))), $d['price']->getPriceFormat($v->amount))); }
 
 		} else if ($v->type == 'brutto') {
 
@@ -951,14 +964,14 @@ if (!empty($d['total'])) {
 
 			$t[] = '<tr '.$totalF.'>';
 			$t[] = '<td colspan="'.$tColspanLeft.'"></td>';
-			$t[] = '<td colspan="'.$tColspanMid.'"><b>'.PhocacartLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))).'</b></td>';
+			$t[] = '<td colspan="'.$tColspanMid.'"><b>'.PhocaLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))).'</b></td>';
 			$t[] = '<td style="text-align:right" colspan="'.$tColspanRight.'"><b>'.$amount.'</b></td>';
 			$t[] = '</tr>';
 
 
 			if ($pR) {
 				$oPr[] = $pP->printSeparator();
-				$oPr[] = $pP->printLineColumns(array(PhocacartLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))), $amount), 0, 'pDoubleSize');
+				$oPr[] = $pP->printLineColumns(array(PhocaLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))), $amount), 0, 'pDoubleSize');
 				$oPr[] = $pP->printFeed(2);
 			}
 
@@ -973,20 +986,20 @@ if (!empty($d['total'])) {
 
 			$t[] = '<tr '.$totalF.'>';
 			$t[] = '<td colspan="'.$tColspanLeft.'"></td>';
-			$t[] = '<td colspan="'.$tColspanMid.'">'.PhocacartLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))).'</td>';
+			$t[] = '<td colspan="'.$tColspanMid.'">'.PhocaLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))).'</td>';
 			$t[] = '<td style="text-align:right" colspan="'.$tColspanRight.'">'.$amount.'</td>';
 			$t[] = '</tr>';
 
-			if ($pR) { $oPr[] = $pP->printLineColumns(array(PhocacartLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))), $amount)); }
+			if ($pR) { $oPr[] = $pP->printLineColumns(array(PhocaLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' '), 1 => array($v->title_lang_suffix2, ' '))), $amount)); }
 
 		} else {
 			$t[] = '<tr '.$totalF.'>';
 			$t[] = '<td colspan="'.$tColspanLeft.'"></td>';
-			$t[] = '<td colspan="'.$tColspanMid.'">'.PhocacartLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' - '), 1 => array($v->title_lang_suffix2, ' '))).'</td>';
+			$t[] = '<td colspan="'.$tColspanMid.'">'.PhocaLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' - '), 1 => array($v->title_lang_suffix2, ' '))).'</td>';
 			$t[] = '<td style="text-align:right" colspan="'.$tColspanRight.'">'.$d['price']->getPriceFormat($v->amount).'</td>';
 			$t[] = '</tr>';
 
-			if ($pR) { $oPr[] = $pP->printLineColumns(array(PhocacartLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' - '), 1 => array($v->title_lang_suffix2, ' '))), $d['price']->getPriceFormat($v->amount))); }
+			if ($pR) { $oPr[] = $pP->printLineColumns(array(PhocaLanguage::renderTitle($v->title, $v->title_lang, array(0 => array($v->title_lang_suffix, ' - '), 1 => array($v->title_lang_suffix2, ' '))), $d['price']->getPriceFormat($v->amount))); }
 
 		}
 
@@ -1031,56 +1044,56 @@ if ($d['type'] == 2) {
 	if ($d['common']->invoice_spec_middle_desc != '') {
 		$invoiceMiddleDescArticle = $d['common']->invoice_spec_middle_desc;
 	} else if ((int)$invoice_global_middle_desc > 0) {
-		$invoiceMiddleDescArticle = PhocacartRenderFront::renderArticle((int)$invoice_global_middle_desc, $d['format']);
+		$invoiceMiddleDescArticle = RenderFront::renderArticle((int)$invoice_global_middle_desc, $d['format']);
 	}
 
 	if ($invoiceMiddleDescArticle != '') {
 		$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
-		$invoiceMiddleDescArticle 	= PhocacartPdf::skipStartAndLastTag($invoiceMiddleDescArticle, 'p');
+		$invoiceMiddleDescArticle 	= Pdf::skipStartAndLastTag($invoiceMiddleDescArticle, 'p');
 
         if ($d['qrcode'] != '' && $d['format'] == 'pdf') {
             $invoiceMiddleDescArticle = str_replace('{invoiceqr}', '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}', $invoiceMiddleDescArticle);
             $d['preparereplace']['invoiceqr'] = '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}'; // in case {invoiceqr} will be insed other variables like {paymentdescriptioninfo}
         }
 
-		$invoiceMiddleDescArticle 	= PhocacartText::completeText($invoiceMiddleDescArticle, $d['preparereplace'], 1);
-		//$invoiceMiddleDescArticle 	= PhocacartText::completeTextFormFields($invoiceMiddleDescArticle, $d['bas']['b'], 1);
-		//$invoiceMiddleDescArticle 	= PhocacartText::completeTextFormFields($invoiceMiddleDescArticle, $d['bas']['s'], 2);
-		$invoiceMiddleDescArticle 	= PhocacartText::completeTextFormFields($invoiceMiddleDescArticle, $d['bas']['b'], $d['bas']['s']);
+		$invoiceMiddleDescArticle 	= PhocaText::completeText($invoiceMiddleDescArticle, $d['preparereplace'], 1);
+		//$invoiceMiddleDescArticle 	= PhocaText::completeTextFormFields($invoiceMiddleDescArticle, $d['bas']['b'], 1);
+		//$invoiceMiddleDescArticle 	= PhocaText::completeTextFormFields($invoiceMiddleDescArticle, $d['bas']['s'], 2);
+		$invoiceMiddleDescArticle 	= PhocaText::completeTextFormFields($invoiceMiddleDescArticle, $d['bas']['b'], $d['bas']['s']);
 		$o[] = '<table '.$bDesc.'><tr><td>'.$invoiceMiddleDescArticle.'</td></tr></table>';
 	}
 } else if ($d['type'] == 1) {
-	$orderMiddleDescArticle = PhocacartRenderFront::renderArticle((int)$order_global_middle_desc, $d['format']);
+	$orderMiddleDescArticle = RenderFront::renderArticle((int)$order_global_middle_desc, $d['format']);
 
 	if ($orderMiddleDescArticle != '') {
 		$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
-		$orderMiddleDescArticle 	= PhocacartPdf::skipStartAndLastTag($orderMiddleDescArticle, 'p');
+		$orderMiddleDescArticle 	= Pdf::skipStartAndLastTag($orderMiddleDescArticle, 'p');
 
         if ($d['qrcode'] != '' && $d['format'] == 'pdf') {
             $orderMiddleDescArticle = str_replace('{invoiceqr}', '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}', $orderMiddleDescArticle);
             $d['preparereplace']['invoiceqr'] = '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}'; // in case {invoiceqr} will be insed other variables like {paymentdescriptioninfo}
         }
 
-        $orderMiddleDescArticle 	= PhocacartText::completeText($orderMiddleDescArticle, $d['preparereplace'], 1);
-		//$orderMiddleDescArticle 	= PhocacartText::completeTextFormFields($orderMiddleDescArticle, $d['bas']['b'], 1);
-		//$orderMiddleDescArticle 	= PhocacartText::completeTextFormFields($orderMiddleDescArticle, $d['bas']['s'], 2);
-		$orderMiddleDescArticle 	= PhocacartText::completeTextFormFields($orderMiddleDescArticle, $d['bas']['b'], $d['bas']['s']);
+        $orderMiddleDescArticle 	= PhocaText::completeText($orderMiddleDescArticle, $d['preparereplace'], 1);
+		//$orderMiddleDescArticle 	= PhocaText::completeTextFormFields($orderMiddleDescArticle, $d['bas']['b'], 1);
+		//$orderMiddleDescArticle 	= PhocaText::completeTextFormFields($orderMiddleDescArticle, $d['bas']['s'], 2);
+		$orderMiddleDescArticle 	= PhocaText::completeTextFormFields($orderMiddleDescArticle, $d['bas']['b'], $d['bas']['s']);
 		$o[] = '<table '.$bDesc.'><tr><td>'.$orderMiddleDescArticle.'</td></tr></table>';
 	}
 } else if ($d['type'] == 3) {
-	$dnMiddleDescArticle = PhocacartRenderFront::renderArticle((int)$dn_global_middle_desc, $d['format']);
+	$dnMiddleDescArticle = RenderFront::renderArticle((int)$dn_global_middle_desc, $d['format']);
 
 	if ($dnMiddleDescArticle != '') {
 		$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
-		$dnMiddleDescArticle 	= PhocacartPdf::skipStartAndLastTag($dnMiddleDescArticle, 'p');
+		$dnMiddleDescArticle 	= Pdf::skipStartAndLastTag($dnMiddleDescArticle, 'p');
 
         if ($d['qrcode'] != '' && $d['format'] == 'pdf') {
             $dnMiddleDescArticle = str_replace('{invoiceqr}', '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}', $dnMiddleDescArticle);
             $d['preparereplace']['invoiceqr'] = '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}'; // in case {invoiceqr} will be insed other variables like {paymentdescriptioninfo}
         }
 
-		$dnMiddleDescArticle 	= PhocacartText::completeText($dnMiddleDescArticle, $d['preparereplace'], 1);
-		$dnMiddleDescArticle 	= PhocacartText::completeTextFormFields($dnMiddleDescArticle, $d['bas']['b'], $d['bas']['s']);
+		$dnMiddleDescArticle 	= PhocaText::completeText($dnMiddleDescArticle, $d['preparereplace'], 1);
+		$dnMiddleDescArticle 	= PhocaText::completeTextFormFields($dnMiddleDescArticle, $d['bas']['b'], $d['bas']['s']);
 		$o[] = '<table '.$bDesc.'><tr><td>'.$dnMiddleDescArticle.'</td></tr></table>';
 	}
 }
@@ -1094,7 +1107,7 @@ if ($d['type'] == 2) {
 
 if (($d['format'] == 'html' || $d['format'] == '') && $d['type'] == 2 && ($d['qrcode'] != '')) {
 
-    $o[] = PhocacartUtils::getQrImage($d['qrcode']);
+    $o[] = Utils::getQrImage($d['qrcode']);
 }
 
 
@@ -1221,12 +1234,12 @@ if (($display_tax_recapitulation_invoice == 1 && $d['type'] == 2 ) ||  ($display
 			$oPr[] = $pP->printFeed(1);
 		}
 	}
-	/*$orderCalc 		= new PhocacartOrderCalculation();
-	$calcItems		= array();
+	/*$orderCalc 		= new OrderCalculation();
+	$calcItems		= [];
 	$calcItems[0]	= $d['common'];
 	$orderCalc->calculateOrderItems($calcItems);
 	$calcTotal		= $orderCalc->getTotal();
-	$taxes 			= PhocacartTax::getAllTaxes();
+	$taxes 			= Tax::getAllTaxes();
 	if (!empty($calcTotal)) {
 		foreach ($calcTotal as $k => $v) {
 
@@ -1273,8 +1286,8 @@ if (($display_tax_recapitulation_invoice == 1 && $d['type'] == 2 ) ||  ($display
 
 if (($display_reward_points_invoice == 1 && $d['type'] == 2 ) ||  ($display_reward_points_pos == 1 && $d['type'] == 4 )) {
 	if ((int)$d['common']->user_id > 0 && (int)$d['common']->id > 0) {
-		$pointsUser 	= PhocacartReward::getTotalPointsByUserIdExceptCurrentOrder($d['common']->user_id, $d['common']->id);
-		$pointsOrder 	= PhocacartReward::getTotalPointsByOrderId($d['common']->id);
+		$pointsUser 	= Reward::getTotalPointsByUserIdExceptCurrentOrder($d['common']->user_id, $d['common']->id);
+		$pointsOrder 	= Reward::getTotalPointsByOrderId($d['common']->id);
 
 
 		$o[] = '<div>'.Text::_('COM_PHOCACART_YOUR_CURRENT_REWARD_POINTS_BALANCE').': '.$pointsUser.'</div>';
@@ -1297,57 +1310,57 @@ if ($d['type'] == 2) {
 	if ($d['common']->invoice_spec_bottom_desc != '') {
 		$invoiceBottomDescArticle = $d['common']->invoice_spec_bottom_desc;
 	} else if ((int)$invoice_global_bottom_desc > 0) {
-		$invoiceBottomDescArticle = PhocacartRenderFront::renderArticle((int)$invoice_global_bottom_desc, $d['format']);
+		$invoiceBottomDescArticle = RenderFront::renderArticle((int)$invoice_global_bottom_desc, $d['format']);
 	}
 	if ($invoiceBottomDescArticle != '') {
 		$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
 
-		$invoiceBottomDescArticle 	= PhocacartPdf::skipStartAndLastTag($invoiceBottomDescArticle, 'p');
+		$invoiceBottomDescArticle 	= Pdf::skipStartAndLastTag($invoiceBottomDescArticle, 'p');
 
         if ($d['qrcode'] != '' && $d['format'] == 'pdf') {
             $invoiceBottomDescArticle = str_replace('{invoiceqr}', '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}', $invoiceBottomDescArticle);
             $d['preparereplace']['invoiceqr'] = '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}'; // in case {invoiceqr} will be insed other variables like {paymentdescriptioninfo}
         }
 
-        $invoiceBottomDescArticle 	= PhocacartText::completeText($invoiceBottomDescArticle, $d['preparereplace'], 1);
-		//$invoiceBottomDescArticle 	= PhocacartText::completeTextFormFields($invoiceBottomDescArticle, $d['bas']['b'], 1);
-		//$invoiceBottomDescArticle 	= PhocacartText::completeTextFormFields($invoiceBottomDescArticle, $d['bas']['s'], 2);
-		$invoiceBottomDescArticle 	= PhocacartText::completeTextFormFields($invoiceBottomDescArticle, $d['bas']['b'], $d['bas']['s']);
+        $invoiceBottomDescArticle 	= PhocaText::completeText($invoiceBottomDescArticle, $d['preparereplace'], 1);
+		//$invoiceBottomDescArticle 	= PhocaText::completeTextFormFields($invoiceBottomDescArticle, $d['bas']['b'], 1);
+		//$invoiceBottomDescArticle 	= PhocaText::completeTextFormFields($invoiceBottomDescArticle, $d['bas']['s'], 2);
+		$invoiceBottomDescArticle 	= PhocaText::completeTextFormFields($invoiceBottomDescArticle, $d['bas']['b'], $d['bas']['s']);
 		$o[] = '<table '.$bDesc.'><tr><td>'.$invoiceBottomDescArticle.'</td></tr></table>';
 	}
 } else if ($d['type'] == 1) {
-	$orderBottomDescArticle = PhocacartRenderFront::renderArticle((int)$order_global_bottom_desc, $d['format']);
+	$orderBottomDescArticle = RenderFront::renderArticle((int)$order_global_bottom_desc, $d['format']);
 
 	if ($orderBottomDescArticle != '') {
 		$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
-		$orderBottomDescArticle 	= PhocacartPdf::skipStartAndLastTag($orderBottomDescArticle, 'p');
+		$orderBottomDescArticle 	= Pdf::skipStartAndLastTag($orderBottomDescArticle, 'p');
 
         if ($d['qrcode'] != '' && $d['format'] == 'pdf') {
             $orderBottomDescArticle = str_replace('{invoiceqr}', '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}', $orderBottomDescArticle);
             $d['preparereplace']['invoiceqr'] = '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}'; // in case {invoiceqr} will be insed other variables like {paymentdescriptioninfo}
         }
-		$orderBottomDescArticle 	= PhocacartText::completeText($orderBottomDescArticle, $d['preparereplace'], 1);
-		//$orderBottomDescArticle 	= PhocacartText::completeTextFormFields($orderBottomDescArticle, $d['bas']['b'], 1);
-		//$orderBottomDescArticle 	= PhocacartText::completeTextFormFields($orderBottomDescArticle, $d['bas']['s'], 2);
-		$orderBottomDescArticle 	= PhocacartText::completeTextFormFields($orderBottomDescArticle, $d['bas']['b'], $d['bas']['s']);
+		$orderBottomDescArticle 	= PhocaText::completeText($orderBottomDescArticle, $d['preparereplace'], 1);
+		//$orderBottomDescArticle 	= PhocaText::completeTextFormFields($orderBottomDescArticle, $d['bas']['b'], 1);
+		//$orderBottomDescArticle 	= PhocaText::completeTextFormFields($orderBottomDescArticle, $d['bas']['s'], 2);
+		$orderBottomDescArticle 	= PhocaText::completeTextFormFields($orderBottomDescArticle, $d['bas']['b'], $d['bas']['s']);
 		$o[] = '<table '.$bDesc.'><tr><td>'.$orderBottomDescArticle.'</td></tr></table>';
 
 
 	}
 } else if ($d['type'] == 3) {
-	$dnBottomDescArticle = PhocacartRenderFront::renderArticle((int)$dn_global_bottom_desc, $d['format']);
+	$dnBottomDescArticle = RenderFront::renderArticle((int)$dn_global_bottom_desc, $d['format']);
 
 	if ($dnBottomDescArticle != '') {
 		$o[] = '<div '.$hrSmall.'>&nbsp;</div>';
-		$dnBottomDescArticle 	= PhocacartPdf::skipStartAndLastTag($dnBottomDescArticle, 'p');
+		$dnBottomDescArticle 	= Pdf::skipStartAndLastTag($dnBottomDescArticle, 'p');
 
         if ($d['qrcode'] != '' && $d['format'] == 'pdf') {
             $dnBottomDescArticle = str_replace('{invoiceqr}', '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}', $dnBottomDescArticle);
             $d['preparereplace']['invoiceqr'] = '{phocapdfqrcode|' . urlencode($d['qrcode']) . '}'; // in case {invoiceqr} will be insed other variables like {paymentdescriptioninfo}
         }
 
-		$dnBottomDescArticle 	= PhocacartText::completeText($dnBottomDescArticle, $d['preparereplace'], 1);
-		$dnBottomDescArticle 	= PhocacartText::completeTextFormFields($dnBottomDescArticle, $d['bas']['b'], $d['bas']['s']);
+		$dnBottomDescArticle 	= PhocaText::completeText($dnBottomDescArticle, $d['preparereplace'], 1);
+		$dnBottomDescArticle 	= PhocaText::completeTextFormFields($dnBottomDescArticle, $d['bas']['b'], $d['bas']['s']);
 		$o[] = '<table '.$bDesc.'><tr><td>'.$dnBottomDescArticle.'</td></tr></table>';
 	}
 }
@@ -1371,13 +1384,13 @@ if ($pR) {
 	}
 
 
-	$oPr[] = $pP->printLine(array(Text::_('COM_PHOCACART_RECEIPT_NR').': '.PhocacartOrder::getReceiptNumber($d['common']->id, $d['common']->date, $d['common']->receipt_number)), 'pLeft');
+	$oPr[] = $pP->printLine(array(Text::_('COM_PHOCACART_RECEIPT_NR').': '.Order::getReceiptNumber($d['common']->id, $d['common']->date, $d['common']->receipt_number)), 'pLeft');
 	$oPr[] = $pP->printLine(array(Text::_('COM_PHOCACART_PURCHASE_DATE').': '.HTMLHelper::date($d['common']->date, 'DATE_FORMAT_LC6')), 'pLeft');
 	$oPr[] = $pP->printFeed(1);
 
-	$storeInfoFooterPos = array();
+	$storeInfoFooterPos = [];
 	if ($store_info_footer_pos != '') {
-		$store_info_footer_pos 	= PhocacartText::completeText($store_info_footer_pos, $d['preparereplace'], 1);
+		$store_info_footer_pos 	= PhocaText::completeText($store_info_footer_pos, $d['preparereplace'], 1);
 		$storeInfoFooterPos = explode("\n", strip_tags($store_info_footer_pos));
 	}
 
@@ -1404,7 +1417,7 @@ if ($pR) {
 
 	$oPr2 = HTMLHelper::_('content.prepare', $oPr2);
 
-	Dispatcher::dispatchChangeText($oPr2);
+	EventDispatcher::dispatchChangeText($oPr2);
 
 	echo $oPr2;
 } else {
@@ -1421,6 +1434,6 @@ if ($pR) {
 	}
 	$o2 = HTMLHelper::_('content.prepare', $o2);
 
-	Dispatcher::dispatchChangeText($o2);
+	EventDispatcher::dispatchChangeText($o2);
 	echo $o2;
 }

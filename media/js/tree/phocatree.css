@@ -1,0 +1,237 @@
+:root {
+    --phoca-tree-text: #263238;
+    --phoca-tree-muted: #687780;
+    --phoca-tree-hover: #eef3f6;
+    --phoca-tree-current: #e6f1fb;
+    --phoca-tree-current-text: #155a91;
+    --phoca-tree-folder: #b7791f;
+    --phoca-tree-line: #b8c5ce;
+    --phoca-tree-focus: #2672ce;
+    --phoca-tree-toggle-bg: #f0f3f5;
+    --phoca-tree-toggle-open-bg: #dceaf5;
+}
+
+[data-bs-theme="dark"] {
+    --phoca-tree-text: #e8edf0;
+    --phoca-tree-muted: #aab5bc;
+    --phoca-tree-hover: #303a41;
+    --phoca-tree-current: #263d50;
+    --phoca-tree-current-text: #a9d2fa;
+    --phoca-tree-folder: #e9b65b;
+    --phoca-tree-line: #596873;
+    --phoca-tree-focus: #83b9ff;
+    --phoca-tree-toggle-bg: #303a41;
+    --phoca-tree-toggle-open-bg: #263d50;
+}
+
+.phoca-tree {
+    color: var(--phoca-tree-text);
+}
+
+.phoca-tree ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.phoca-tree--interactive .phoca-tree__item,
+.phoca-tree--static li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    align-items: start;
+}
+
+.phoca-tree--interactive .phoca-tree__item > a,
+.phoca-tree--static li > a {
+    display: inline-flex;
+    width: 100%;
+    min-height: 1.65rem;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.1rem 0.25rem;
+    color: var(--phoca-tree-text);
+    text-decoration: none;
+    border-radius: 0.35rem;
+    box-sizing: border-box;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.phoca-tree--interactive .phoca-tree__item--leaf > a {
+    grid-column: 1 / span 2;
+    padding-left: 0.25rem;
+}
+
+.phoca-tree--static li > a {
+    grid-column: 1 / span 2;
+    padding-left: 0.25rem;
+}
+
+.phoca-tree--static li > ul {
+    grid-column: 1 / span 2;
+    margin-left: 0.75rem;
+}
+
+.phoca-tree--interactive .phoca-tree__item:not(.phoca-tree__item--leaf) > a {
+    padding-left: 0.4rem;
+}
+
+.phoca-tree--interactive .phoca-tree__item > a:hover,
+.phoca-tree--static li > a:hover {
+    color: var(--phoca-tree-text);
+    background: var(--phoca-tree-hover);
+}
+
+.phoca-tree__item--current > a,
+.phoca-tree--static .ph-active > a {
+    color: var(--phoca-tree-current-text);
+    font-weight: 600;
+    background: var(--phoca-tree-current);
+}
+
+.phoca-tree--static li > a::before {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 1rem;
+    content: "";
+    background-color: var(--phoca-tree-folder);
+    -webkit-mask: url("folder.svg") center / contain no-repeat;
+    mask: url("folder.svg") center / contain no-repeat;
+}
+
+.phoca-tree--interactive .phoca-tree__children,
+.phoca-tree--static li > ul {
+    position: relative;
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    padding: 0 0 0 0.35rem;
+}
+
+.phoca-tree--interactive .phoca-tree__children > .phoca-tree__item::before,
+.phoca-tree--static li > ul > li::before {
+    position: absolute;
+    top: 0.825rem;
+    left: -0.35rem;
+    width: 0.35rem;
+    content: "";
+    border-top: 1.5px solid var(--phoca-tree-line);
+}
+
+.phoca-tree--interactive .phoca-tree__children > .phoca-tree__item:not(:last-child)::after,
+.phoca-tree--static li > ul > li:not(:last-child)::after {
+    position: absolute;
+    top: 0.825rem;
+    bottom: -0.825rem;
+    left: -0.35rem;
+    width: 1.5px;
+    content: "";
+    background: var(--phoca-tree-line);
+    z-index: 0;
+}
+
+.phoca-tree--interactive .phoca-tree__item > a:focus-visible,
+.phoca-tree__toggle:focus-visible {
+    outline: 2px solid var(--phoca-tree-focus);
+    outline-offset: 1px;
+}
+
+.phoca-tree__folder {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 1rem;
+    background-color: var(--phoca-tree-folder);
+    -webkit-mask: url("folder.svg") center / contain no-repeat;
+    mask: url("folder.svg") center / contain no-repeat;
+}
+
+.phoca-tree__toggle {
+    display: inline-flex;
+    width: 0.9rem;
+    height: 1.65rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--phoca-tree-text);
+    background: var(--phoca-tree-toggle-bg);
+    border: 0;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    grid-column: 1;
+    grid-row: 1;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+}
+
+.phoca-tree__toggle::before {
+    width: 0.4rem;
+    height: 0.4rem;
+    content: "";
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 140ms ease;
+}
+
+.phoca-tree__item--open > .phoca-tree__toggle::before {
+    transform: rotate(45deg);
+}
+
+.phoca-tree__toggle:hover {
+    color: var(--phoca-tree-text);
+    background: var(--phoca-tree-hover);
+}
+
+.phoca-tree__toggle[aria-expanded="true"] {
+    color: var(--phoca-tree-current-text);
+    background: var(--phoca-tree-toggle-open-bg);
+}
+
+.phoca-tree--static li > a {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 640px) {
+    .phoca-tree--interactive .phoca-tree__item {
+        grid-template-columns: 1.2rem minmax(0, 1fr);
+    }
+
+    .phoca-tree__toggle {
+        width: 2.25rem;
+        height: 2.25rem;
+        margin-left: -0.55rem;
+    }
+
+    .phoca-tree--interactive .phoca-tree__item > a {
+        min-height: 2.25rem;
+    }
+
+    .phoca-tree--interactive .phoca-tree__item:not(.phoca-tree__item--leaf) > a {
+        padding-left: 0.8rem;
+    }
+
+    .phoca-tree--interactive .phoca-tree__item--leaf > a {
+        padding-left: 0.25rem;
+    }
+
+    .phoca-tree--interactive .phoca-tree__children > .phoca-tree__item::before {
+        top: 1.125rem;
+    }
+
+    .phoca-tree--interactive .phoca-tree__children > .phoca-tree__item:not(:last-child)::after {
+        top: 1.125rem;
+        bottom: -1.125rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phoca-tree__toggle::before {
+        transition: none;
+    }
+}

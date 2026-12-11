@@ -8,8 +8,10 @@
 
 defined('_JEXEC') or die();
 
+use Phoca\Component\Phocacart\Administrator\Path\Path as PhocaPath;
+use Phoca\Component\Phocacart\Administrator\Route\Route as PhocaRoute;
 use Joomla\CMS\Language\Text;
-use Phoca\PhocaCart\Constants\EmailDocumentType;
+use Phoca\Component\Phocacart\Administrator\Constants\EmailDocumentType;
 
 /** @var array $displayData */
 /** @var Joomla\Registry\Registry $params */
@@ -77,9 +79,9 @@ if ($products) {
             echo '<ul style="margin: 0">';
             foreach ($productDownloads as $download) {
                 if ($order->user_id) {
-                    $downloadLink = PhocacartPath::getRightPathLink(PhocacartRoute::getDownloadRoute());
+                    $downloadLink = PhocaPath::getRightPathLink(PhocaRoute::getDownloadRoute());
                 } else {
-                    $downloadLink = PhocacartPath::getRightPathLink(PhocacartRoute::getDownloadRoute() . '&o=' . $order->order_token . '&d=' . $download['token']);
+                    $downloadLink = PhocaPath::getRightPathLink(PhocaRoute::getDownloadRoute() . '&o=' . $order->order_token . '&d=' . $download['token']);
                 }
                 echo '<li style="margin: 0"><a href="' . $downloadLink. '" target="_blank">' . $download['title'] . '</a></li>';
             }

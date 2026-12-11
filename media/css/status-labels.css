@@ -1,0 +1,67 @@
+.ph-status-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: 999px;
+    white-space: nowrap;
+    background-color: var(--ph-subscription-status-neutral-bg);
+    color: var(--ph-subscription-status-neutral-text);
+}
+
+.ph-status-label-status-active {
+    background-color: var(--ph-subscription-status-active-bg);
+    color: var(--ph-subscription-status-active-text);
+    border: 1px solid var(--ph-subscription-status-active-border);
+}
+
+.ph-status-label-status-future {
+    background-color: var(--ph-subscription-status-future-bg);
+    color: var(--ph-subscription-status-future-text);
+    border: 1px solid var(--ph-subscription-status-future-border);
+}
+
+.ph-status-label-status-expired {
+    background-color: var(--ph-subscription-status-expired-bg);
+    color: var(--ph-subscription-status-expired-text);
+    border: 1px solid var(--ph-subscription-status-expired-border);
+}
+
+.ph-status-label-status-on-hold {
+    background-color: var(--ph-subscription-status-on-hold-bg);
+    color: var(--ph-subscription-status-on-hold-text);
+    border: 1px solid var(--ph-subscription-status-on-hold-border);
+}
+
+.ph-status-label-status-pending {
+    background-color: var(--ph-subscription-status-pending-bg);
+    color: var(--ph-subscription-status-pending-text);
+    border: 1px solid var(--ph-subscription-status-pending-border);
+}
+
+.ph-status-label-status-failed {
+    background-color: var(--ph-subscription-status-failed-bg);
+    color: var(--ph-subscription-status-failed-text);
+    border: 1px solid var(--ph-subscription-status-failed-border);
+}
+
+.ph-status-label-status-in-trial {
+    background-color: var(--ph-subscription-status-trial-bg);
+    color: var(--ph-subscription-status-trial-text);
+    border: 1px solid var(--ph-subscription-status-trial-border);
+}
+
+.ph-status-label-status-card-expired {
+    background-color: var(--ph-subscription-status-card-expired-bg);
+    color: var(--ph-subscription-status-card-expired-text);
+    border: 1px solid var(--ph-subscription-status-card-expired-border);
+}
+
+.ph-status-label-status-canceled {
+    background-color: var(--ph-subscription-status-canceled-bg);
+    color: var(--ph-subscription-status-canceled-text);
+    border: 1px solid var(--ph-subscription-status-canceled-border);
+}

@@ -13,6 +13,7 @@
  **********************************************************************************************************************/
 
 defined('_JEXEC') or die();
+use Phoca\Component\Phocacart\Administrator\Utils\Utils;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 $d 				= $displayData;
@@ -52,7 +53,7 @@ $displayData 	= null;
 
 <p><?php echo Text::_( 'COM_PHOCACART_SUBJECT' ) ?>: <b><?php echo $d['subject'] ?></b></p>
 <p><?php echo Text::_( 'COM_PHOCACART_MESSAGE' ) ?>:</p>
-<div><?php echo PhocacartUtils::wordDelete($d['message'], $d['numcharemail'], '...') ?></div>
+<div><?php echo Utils::wordDelete($d['message'], $d['numcharemail'], '...') ?></div>
 
 <p>&nbsp;</p>
 <p><a href="<?php echo $d['url'] ?>"><?php echo $d['url'] ?></a></p>
