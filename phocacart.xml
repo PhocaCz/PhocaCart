@@ -7,7 +7,7 @@
 	<authorUrl>https://www.phoca.cz</authorUrl>
 	<copyright>Jan Pavelka</copyright>
 	<license>GNU/GPL</license>
-	<version>7.0.0Alpha2</version>
+	<version>7.0.0Alpha3</version>
 	<description>COM_PHOCACART_XML_DESCRIPTION</description>
 	<namespace path="src">Phoca\Component\Phocacart</namespace>
 	<scriptfile>script.php</scriptfile>

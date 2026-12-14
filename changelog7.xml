@@ -3,6 +3,14 @@
 	<changelog>
 		<element>com_phocacart</element>
 		<type>component</type>
+		<version>7.0.0Alpha3</version>
+		<note>
+			<item><![CDATA[Public Alpha]]></item>
+		</note>
+	</changelog>
+	<changelog>
+		<element>com_phocacart</element>
+		<type>component</type>
 		<version>7.0.0Alpha2</version>
 		<note>
 			<item><![CDATA[Public Alpha]]></item>

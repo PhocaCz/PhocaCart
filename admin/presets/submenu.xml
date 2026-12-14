@@ -404,9 +404,8 @@
     <menuitem
       title="COM_PHOCACART_STATISTICS"
       type="heading"
-      quicktask="option=com_phocacart&amp;view=statistics"
-      quicktask-title="COM_PHOCACART_STATISTICS"
-      quicktask-icon="chart"
+      icon="chart"
+      class="class:chart"
     >
       <menuitem
         title="COM_PHOCACART_STATISTICS"
