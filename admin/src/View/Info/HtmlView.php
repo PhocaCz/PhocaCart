@@ -38,7 +38,7 @@ class HtmlView extends BaseHtmlView
     protected function addToolbar() {
         // require_once JPATH_COMPONENT . '/helpers/' . $this->t['c'] . 'cp.php';
         $class = $this->t['n'] . 'CpHelper';
-        $canDo = ('\Phoca\Component\Phocacart\Administrator\Helper\\' . $class)::getActions($this->t['c']);
+        $canDo = \Phoca\Component\Phocacart\Administrator\Helper\CpHelper::getActions();
 
         ToolbarHelper::title(Text::_($this->t['l'] . '_PM_INFO'), 'info-circle');
 

@@ -1,4 +1,8 @@
 <?xml version="1.0"?>
+<!--
+  This preset is also used to build the grouped boxes in the Phoca Cart Control Panel (Cp\HtmlView).
+  Any changes to groups or items in this file automatically update the Control Panel Groups view.
+-->
 <menu
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns="urn:joomla.org"
@@ -141,6 +145,34 @@
       />
 
       <menuitem
+        title="COM_PHOCACART_CUSTOMER_GROUPS"
+        type="component"
+        element="com_phocacart"
+        link="index.php?option=com_phocacart&amp;view=groups"
+      />
+
+      <menuitem
+        title="COM_PHOCACART_REWARD_POINTS"
+        type="component"
+        element="com_phocacart"
+        link="index.php?option=com_phocacart&amp;view=rewards"
+      />
+
+      <menuitem
+        title="COM_PHOCACART_FORM_FIELDS"
+        type="component"
+        element="com_phocacart"
+        link="index.php?option=com_phocacart&amp;view=formfields"
+      />
+
+      <menuitem
+        title="COM_PHOCACART_REVIEWS"
+        type="component"
+        element="com_phocacart"
+        link="index.php?option=com_phocacart&amp;view=reviews"
+      />
+
+      <menuitem
         title="COM_PHOCACART_WISH_LISTS"
         type="component"
         element="com_phocacart"
@@ -152,35 +184,7 @@
         type="component"
         element="com_phocacart"
         link="index.php?option=com_phocacart&amp;view=questions"
-      />
-
-      <menuitem
-        title="COM_PHOCACART_REVIEWS"
-        type="component"
-        element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=reviews"
-      />
-
-      <menuitem
-        title="COM_PHOCACART_CUSTOMER_GROUPS"
-        type="component"
-        element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=groups"
-      />
-
-      <menuitem
-        title="COM_PHOCACART_FORM_FIELDS"
-        type="component"
-        element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=formfields"
-      />
-
-      <menuitem
-        title="COM_PHOCACART_REWARD_POINTS"
-        type="component"
-        element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=rewards"
-      />
+        />
 
       <menuitem
         title="COM_PHOCACART_SUBMITTED_ITEMS"
@@ -342,11 +346,11 @@
       />
 
       <menuitem
-        title="COM_PHOCACART_CONTENT_TYPES"
+        title="COM_PHOCACART_TAXES"
         type="component"
         element="com_phocacart"
-        link="index.php?option=com_phocacart&amp;view=contenttypes"
-        quicktask="index.php?option=com_phocacart&amp;task=contenttype.add"
+        link="index.php?option=com_phocacart&amp;view=taxes"
+        quicktask="index.php?option=com_phocacart&amp;task=tax.add"
         quicktask-title="COM_PHOCACART_MENU_ADD_NEW_ITEM"
         quicktask-permission="core.create"
       />

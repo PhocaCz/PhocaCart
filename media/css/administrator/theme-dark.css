@@ -30,6 +30,11 @@
         background-image: linear-gradient(-45deg, rgb(72, 86, 106), rgb(72, 86, 106));
     }
 
+    .ph-cp-layout-grouped .ph-cp-item-icon{
+        background: transparent;
+        background-image:none;
+    }
+
     .ph-admin-additional-box {
         /*background: rgb(255, 222, 125, 0.4);*/
         background: #b59410;

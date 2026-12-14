@@ -54,7 +54,7 @@ echo '<input type="hidden" name="task" value="" />'
 .'<input type="hidden" name="option" value="'.$this->t['o'].'" />'
 .'<input type="hidden" name="controller" value="'.$this->t['c'].'info" />';
 
-echo HTMLHelper::_('image', $this->t['i'] . 'logo.png', 'Phoca.cz');
+echo HTMLHelper::_('image', $this->t['i'] . 'phoca.svg', 'Phoca.cz');
 
 echo '<p>&nbsp;</p>';
 

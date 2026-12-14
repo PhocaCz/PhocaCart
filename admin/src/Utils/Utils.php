@@ -553,6 +553,57 @@ class Utils
 		return $best;
 	}
 
+	/**
+	 * Return the active administrator mod_menu preset name if it matches one of the given presets.
+	 *
+	 * @param   array<int, string>  $presetNames
+	 * @return  string|null
+	 */
+	public static function getActiveAdminMenuPreset(array $presetNames = ['submenu', 'complete']): ?string
+	{
+		try {
+			$db = Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class);
+			$query = $db->getQuery(true)
+				->select($db->quoteName('params'))
+				->from($db->quoteName('#__modules'))
+				->where($db->quoteName('client_id') . ' = 1')
+				->where($db->quoteName('published') . ' = 1')
+				->where($db->quoteName('module') . ' = ' . $db->quote('mod_menu'));
+
+			$db->setQuery($query);
+			$modules = $db->loadColumn();
+
+			if (empty($modules)) {
+				return null;
+			}
+
+			foreach ($modules as $paramsJson) {
+				$moduleParams = new \Joomla\Registry\Registry($paramsJson);
+				if ($moduleParams->get('menutype', '*') === '*') {
+					$preset = (string) $moduleParams->get('preset', '');
+					if (in_array($preset, $presetNames, true)) {
+						return $preset;
+					}
+				}
+			}
+		} catch (\Throwable $e) {
+			return null;
+		}
+
+		return null;
+	}
+
+	/**
+	 * Check whether an active administrator mod_menu module uses a specific menu preset (e.g. 'submenu').
+	 *
+	 * @param   string  $presetName  Preset filename without extension
+	 * @return  bool
+	 */
+	public static function isAdminMenuPresetActive(string $presetName = 'submenu'): bool
+	{
+		return self::getActiveAdminMenuPreset([$presetName]) !== null;
+	}
+
 	public static function loadAdministrationPresetAssets($webAssetManager) {
 		$preset = self::getAdministrationPreset();
 		$app = Factory::getApplication();

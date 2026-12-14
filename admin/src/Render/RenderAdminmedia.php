@@ -86,10 +86,7 @@ class RenderAdminmedia
 
 		//HTMLHelper::_('stylesheet', 'media/com_phocacart/bootstrap/css/bootstrap.glyphicons.min.css', array('version' => 'auto'));
 		//HTMLHelper::_('stylesheet', 'media/com_phocacart/bootstrap/css/bootstrap-grid.min.css', array('version' => 'auto'));
-		///HTMLHelper::_('stylesheet', 'media/com_phocacart/css/administrator/phocacart.css', array('version' => 'auto'));
-		///HTMLHelper::_('stylesheet', 'media/com_phocacart/css/administrator/phocacarttheme.css', array('version' => 'auto'));
 		$wa->registerAndUseStyle('com_phocacart.phocacart', 'media/com_phocacart/css/administrator/phocacart.css', ['version' => 'auto']);
-		$a =$wa->registerAndUseStyle('com_phocacart.phocacarttheme', 'media/com_phocacart/css/administrator/phocacarttheme.css', ['version' => 'auto']);
 		Utils::loadAdministrationPresetAssets($wa);
 
 		//HTMLHelper::_('stylesheet', 'media/com_phocacart/css/administrator/phocacartcustom.css', array('version' => 'auto'));
@@ -105,7 +102,7 @@ class RenderAdminmedia
 
 		//if ($this->compatible) {
 			////HTMLHelper::_('stylesheet', 'media/com_phocacart/css/administrator/4.css', array('version' => 'auto'));
-			$wa->registerAndUseStyle('com_phocacart.v4', 'media/com_phocacart/css/administrator/4.css', ['version' => 'auto']);
+			//$wa->registerAndUseStyle('com_phocacart.v4', 'media/com_phocacart/css/administrator/4.css', ['version' => 'auto']);
 		//} else {
 		//	HTMLHelper::_('stylesheet', 'media/com_phocacart/css/administrator/3.css', array('version' => 'auto'));
 		//}
@@ -121,7 +118,7 @@ class RenderAdminmedia
 			$wa->registerAndUseStyle('com_phocacart.rtl', 'media/com_phocacart/css/administrator/rtl.css', ['version' => 'auto']);
 		}
 
-		$wa->registerAndUseStyle('com_phocacart.themedark', 'media/com_phocacart/css/administrator/theme-dark.css', ['version' => 'auto'], [], ['template.active']);
+		//$wa->registerAndUseStyle('com_phocacart.themedark', 'media/com_phocacart/css/administrator/theme-dark.css', ['version' => 'auto'], [], ['template.active']);
 
 		// EDIT IN PLACE
 		$wa->registerAndUseScript('com_phocacart.edit', 'media/com_phocacart/js/edit/phocaedit.js', ['version' => 'auto'], ['defer' => true]);
@@ -130,10 +127,9 @@ class RenderAdminmedia
 
 	public function loadOptions($load = 0) {
 		if ($load == 1) {
-			///HTMLHelper::_('stylesheet', 'media/com_phocacart/css/administrator/phocacartoptions.css', array('version' => 'auto'));
-			$app				= Factory::getApplication();
-			$wa 				= $app->getDocument()->getWebAssetManager();
-			$wa->registerAndUseStyle('com_phocacart.phocacartoptions', 'media/com_phocacart/css/administrator/phocacartoptions.css', ['version' => 'auto']);
+			$app = Factory::getApplication();
+			$wa  = $app->getDocument()->getWebAssetManager();
+			$wa->registerAndUseStyle('com_phocacart.phocacart', 'media/com_phocacart/css/administrator/phocacart.css', ['version' => 'auto']);
 		}
 	}
 

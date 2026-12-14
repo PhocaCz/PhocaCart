@@ -33,6 +33,10 @@ class HtmlView extends BaseHtmlView
 	protected $t;
 	protected $r;
 	protected $s;
+	protected $views = [];
+	protected $groupedViews = [];
+	protected $cpDefaultLayout = 'flat';
+	protected $cpShowStatistics = true;
 
 	function display($tpl = null) {
 		$this->t	= Utils::setVars();
@@ -106,10 +110,17 @@ class HtmlView extends BaseHtmlView
 			}
 		}
 
+		// This preset (administrator/components/com_phocacart/presets/submenu.xml) is used to build
+		// the grouped boxes in the Control Panel; any changes to submenu.xml automatically update this view.
+		$this->groupedViews = $this->buildGroupedViews('submenu');
+
 		$this->t['version'] = Utils::getPhocaVersion('com_phocacart');
 
 		$paramsC = Utils::getComponentParameters();
 		$this->t['enable_wizard']	= $paramsC->get( 'enable_wizard', 1 );
+		$defaultLayout = (string) $paramsC->get('cp_default_layout', 'flat');
+		$this->cpDefaultLayout = in_array($defaultLayout, ['flat', 'grouped'], true) ? $defaultLayout : 'flat';
+		$this->cpShowStatistics = (int) $paramsC->get('cp_show_statistics', 1) === 1;
 
 		new RenderAdminmedia();
 
@@ -138,6 +149,24 @@ class HtmlView extends BaseHtmlView
 		ToolbarHelper::help( 'screen.phocacart', true );
 
 		$this->addModal();
+
+		if (!empty($this->groupedViews)) {
+			$isGroupedDefault = $this->cpDefaultLayout === 'grouped';
+			$defaultAttr = htmlspecialchars($this->cpDefaultLayout, ENT_QUOTES, 'UTF-8');
+			$flatTitle = htmlspecialchars(Text::_('JALL'), ENT_QUOTES, 'UTF-8');
+			$groupedTitle = htmlspecialchars(Text::_('COM_PHOCACART_GROUPS'), ENT_QUOTES, 'UTF-8');
+
+			$flatBtn = '<joomla-toolbar-button><button type="button" class="btn ph-cp-switch-btn' . (!$isGroupedDefault ? ' btn-primary is-active' : '') . '" data-ph-cp-mode="flat" data-ph-cp-default="' . $defaultAttr . '" title="' . $flatTitle . '" aria-label="' . $flatTitle . '"><span class="ph-icon-cp icon-item" aria-hidden="true"></span></button></joomla-toolbar-button>';
+			$groupedBtn = '<joomla-toolbar-button><button type="button" class="btn ph-cp-switch-btn' . ($isGroupedDefault ? ' btn-primary is-active' : '') . '" data-ph-cp-mode="grouped" data-ph-cp-default="' . $defaultAttr . '" title="' . $groupedTitle . '" aria-label="' . $groupedTitle . '"><span class="ph-icon-cp icon-group" aria-hidden="true"></span></button></joomla-toolbar-button>';
+
+			$bar->appendButton('Custom', $flatBtn);
+			$bar->appendButton('Custom', $groupedBtn);
+		}
+
+		$statDefault = $this->cpShowStatistics ? '1' : '0';
+		$statTitle = htmlspecialchars(Text::_('COM_PHOCACART_STATISTICS'), ENT_QUOTES, 'UTF-8');
+		$statBtn = '<joomla-toolbar-button><button type="button" class="btn ph-cp-switch-btn' . ($this->cpShowStatistics ? ' btn-primary is-active' : '') . '" data-ph-cp-stat-toggle="1" data-ph-cp-stat-default="' . $statDefault . '" aria-pressed="' . ($this->cpShowStatistics ? 'true' : 'false') . '" title="' . $statTitle . '" aria-label="' . $statTitle . '"><span class="ph-icon-cp icon-stats" aria-hidden="true"></span></button></joomla-toolbar-button>';
+		$bar->appendButton('Custom', $statBtn);
 	}
 
 	protected function addModal() {
@@ -203,6 +232,99 @@ class HtmlView extends BaseHtmlView
 		$this->t['modalwindowdynamic'] = $rV->modalWindowDynamic($idMd, $textButton, $w, $h, false, $autoOpenModal, $linkWizard, 'ph-body-iframe-wizard', $customFooter, $pageClass);
 
 
+	}
+
+	/**
+	 * Group CP views dynamically from the active administrator menu preset XML.
+	 *
+	 * @param   string  $presetName  Preset filename without extension
+	 * @return  array<int|string, array{title: string, items: array}>
+	 */
+	protected function buildGroupedViews(string $presetName = 'submenu'): array
+	{
+		$app = \Joomla\CMS\Factory::getApplication();
+		$templatePreset = JPATH_THEMES . '/' . $app->getTemplate() . '/html/com_menus/presets/' . $presetName . '.xml';
+		$componentPreset = JPATH_ADMINISTRATOR . '/components/com_phocacart/presets/' . $presetName . '.xml';
+		$presetFile = is_file($templatePreset) ? $templatePreset : $componentPreset;
+
+		if (!is_file($presetFile)) {
+			return [];
+		}
+
+		$xml = @simplexml_load_file($presetFile, 'SimpleXMLElement', LIBXML_NOCDATA);
+		if (!$xml instanceof \SimpleXMLElement) {
+			return [];
+		}
+
+		// Map external links (e.g. com_fields) back to their key in $this->views
+		$externalLinkMap = [];
+		foreach ($this->views as $viewKey => $viewParams) {
+			if (!empty($viewParams[3])) {
+				$externalLinkMap[$viewParams[3]] = $viewKey;
+			}
+		}
+
+		// Locate the Phoca Cart root heading if present, otherwise use root menuitem children
+		$groupNodes = $xml->menuitem;
+		if (count($xml->menuitem) === 1 && (string) $xml->menuitem[0]['type'] === 'heading' && count($xml->menuitem[0]->menuitem) > 0) {
+			$groupNodes = $xml->menuitem[0]->menuitem;
+		}
+
+		$grouped = [];
+		foreach ($groupNodes as $groupIndex => $groupNode) {
+			if ((string) $groupNode['type'] !== 'heading') {
+				continue;
+			}
+
+			$items = [];
+			foreach ($groupNode->menuitem as $itemNode) {
+				$link = (string) $itemNode['link'];
+				if ($link === '') {
+					continue;
+				}
+
+				$matchedKey = null;
+				if (isset($externalLinkMap[$link])) {
+					$matchedKey = $externalLinkMap[$link];
+				} else {
+					$queryStr = parse_url($link, PHP_URL_QUERY);
+					if ($queryStr !== null && $queryStr !== false) {
+						parse_str($queryStr, $queryParams);
+						if (
+							isset($queryParams['option'], $queryParams['view'])
+							&& $queryParams['option'] === $this->t['o']
+							&& isset($this->views[$queryParams['view']])
+						) {
+							$matchedKey = $queryParams['view'];
+						}
+					}
+				}
+
+				if ($matchedKey !== null) {
+					$items[$matchedKey] = $this->views[$matchedKey];
+				}
+			}
+
+			if (!empty($items)) {
+				$title = (string) $groupNode['title'];
+				$groupKey = strtolower(preg_replace('/[^a-zA-Z0-9_-]+/', '-', $title)) ?: (string) $groupIndex;
+				$firstItem = reset($items);
+				$groupIcon = (string) ($groupNode['quicktask-icon'] ?: '');
+				if ($groupIcon === '' || strpos($groupIcon, 'icon-') === false) {
+					$groupIcon = $firstItem[1] ?? 'duotone icon-folder-open';
+				}
+				$groupColor = $firstItem[2] ?? '#4f46e5';
+
+				$grouped[$groupKey] = [
+					'title' => $title,
+					'icon'  => $groupIcon,
+					'color' => $groupColor,
+					'items' => $items,
+				];
+			}
+		}
+
+		return $grouped;
 	}
 }
 ?>

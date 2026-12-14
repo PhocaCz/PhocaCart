@@ -1420,6 +1420,16 @@
         <option value="minimal">COM_PHOCACART_ADMIN_PRESET_MINIMAL</option>
       </field>
 
+      <field name="cp_default_layout" type="list" default="flat" class="form-select" label="COM_PHOCACART_FIELD_CP_DEFAULT_LAYOUT_LABEL" description="COM_PHOCACART_FIELD_CP_DEFAULT_LAYOUT_DESC">
+        <option value="flat">JALL</option>
+        <option value="grouped">COM_PHOCACART_GROUPS</option>
+      </field>
+
+      <field name="cp_show_statistics" type="list" default="1" class="form-select" label="COM_PHOCACART_FIELD_CP_SHOW_STATISTICS_LABEL" description="COM_PHOCACART_FIELD_CP_SHOW_STATISTICS_DESC">
+        <option value="1">COM_PHOCACART_YES</option>
+        <option value="0">COM_PHOCACART_NO</option>
+      </field>
+
       <field name="enable_logging" default="0" type="list" label="COM_PHOCACART_FIELD_ENABLE_LOGGING_LABEL" description="COM_PHOCACART_FIELD_ENABLE_LOGGING_DESC" class="form-select">
         <option value="0">COM_PHOCACART_NO</option>
         <option value="1">COM_PHOCACART_YES_ALL</option>

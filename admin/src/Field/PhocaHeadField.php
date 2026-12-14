@@ -29,7 +29,7 @@ class PhocaHeadField extends FormField
 		/** @var CMSWebApplicationInterface $app */
 $app = Factory::getApplication();
 		$wa  = $app->getDocument()->getWebAssetManager();
-		$wa->registerAndUseStyle('com_phocacart.phocacartoptions', $ts.'/'.$tc.'options.css', array('version' => 'auto'));
+		$wa->registerAndUseStyle('com_phocacart.phocacart', $ts . $tc . '.css', array('version' => 'auto'));
 		//HTMLHelper::stylesheet( $ts.'/'.$tc.'options.css' );
 		//echo '<div style="clear:both;"></div>';
 		$phocaImage	= ( (string)$this->element['phocaimage'] ? $this->element['phocaimage'] : '' );
