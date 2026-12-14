@@ -88,7 +88,7 @@
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaCart/releases/download/7.0.0Alpha2/com_phocacart_v7.0.0Alpha2.zip</downloadurl>
 		</downloads>
-		<sha512>4672969fa194637f2e5663cd1b5fd1055d413902f9f56d10b93e510e55efa1507aa666e30fa3bdaeb96f87093906b2f631b55399dc8075f83967b5eea66e6450</sha512>
+		<sha512>770353f847ff29478e20c76bfaac18ed84bfab2a4d08356d6a6da8631f4885505708d9c8e4a11d343daa9843d7fae46e5fda76529571cde0f94d5d339874326e</sha512>
 		<tags>
 			<tag>stable</tag>
 		</tags>
