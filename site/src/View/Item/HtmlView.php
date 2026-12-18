@@ -113,6 +113,8 @@ $app = Factory::getApplication();
 		$this->t['title_next_prev']			    = $this->p->get( 'title_next_prev', 1 );
 		$this->t['display_public_download']     = $this->p->get( 'display_public_download', 1 );
 		$this->t['display_file_play']     		= $this->p->get( 'display_file_play', 1 );
+		$this->t['display_audio_player']		= RenderFront::isAudioPlayerEnabled(3);
+		$this->t['display_audio_player_dock']	= RenderFront::isAudioDockEnabled();
 		$this->t['display_external_link']	    = $this->p->get( 'display_external_link', 1 );
 		$this->t['enable_rewards']			    = $this->p->get( 'enable_rewards', 1 );
 		$this->t['enable_price_history'] 	    = $this->p->get( 'enable_price_history', 0 );
@@ -280,6 +282,10 @@ $app = Factory::getApplication();
 
 			$this->t['pathitem'] 		= PhocaPath::getPath('productimage');
 			$this->t['pathpublicfile'] 	= PhocaPath::getPath('publicfile');
+
+			if ($this->t['display_audio_player']) {
+				RenderFront::renderAudioPlayerAssets();
+			}
 
 		}
 

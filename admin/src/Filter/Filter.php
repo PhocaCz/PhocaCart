@@ -125,8 +125,6 @@ class Filter
         $s              = $app->getInput()->get('s', '', 'array'); // Specifications
 
 
-
-
         // CATEGORY id
         $cIdIN = '';
         //- $cIdIK = '';
@@ -214,6 +212,7 @@ class Filter
         //- $aIK = '';
         if (!empty($a)) {
             foreach ($a as $k => $v) {
+
                 $alias = strip_tags($k);
                 $parameter = strip_tags($v);
                 $alias = trim(PhocaText::filterValue($alias, 'alphanumeric'));

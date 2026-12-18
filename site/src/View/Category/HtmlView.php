@@ -164,6 +164,13 @@ class HtmlView extends BaseHtmlView
 			$this->_prepareDocument();
 			$this->t['pathcat'] = PhocaPath::getPath('categoryimage');
 			$this->t['pathitem'] = PhocaPath::getPath('productimage');
+			$this->t['pathpublicfile']      = PhocaPath::getPath('publicfile');
+			$this->t['display_file_play']   = $this->p->get('display_file_play', 1);
+			$this->t['display_audio_player'] = RenderFront::isAudioPlayerEnabled(1);
+			if ($this->t['display_audio_player']) {
+				RenderFront::renderAudioPlayerAssets();
+			}
+			$this->t['display_audio_player_dock'] = RenderFront::isAudioDockEnabled();
 
 			$model->hit((int)$this->t['categoryid']);
 

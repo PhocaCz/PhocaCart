@@ -74,6 +74,9 @@ if (!empty($d['tags'])) { echo '<div class="ph-tag-box">'  . '<span class="ph-ta
 // MANUFACTURER
 if (!empty($d['manufacturer'])) { echo '<div class="ph-manufacturer-box">'  . '<span class="ph-manufacturer-box-header">'.Text::_('COM_PHOCACART_MANUFACTURER'). '</span>: ' .  $d['manufacturer'] . '</div>';}
 
+// AUDIO PLAYER
+if (!empty($d['audio_player'])) { echo $d['audio_player'];}
+
 
 echo '<div class="ph-item-action-box ph-caption ph-category-action-box-buttons '.$d['lt'].'">';
 

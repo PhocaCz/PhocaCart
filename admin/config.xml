@@ -461,6 +461,27 @@
         <option value="1">COM_PHOCACART_YES</option>
       </field>
 
+      <field name="display_audio_player" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_DISPLAY_AUDIO_PLAYER_LABEL"
+             description="COM_PHOCACART_FIELD_DISPLAY_AUDIO_PLAYER_DESC">
+        <option value="0">COM_PHOCACART_NO</option>
+        <option value="1">COM_PHOCACART_YES</option>
+      </field>
+
+      <field name="display_audio_player_views" type="list" multiple="true" default="3" label="COM_PHOCACART_FIELD_DISPLAY_AUDIO_PLAYER_VIEWS_LABEL"
+             description="COM_PHOCACART_FIELD_DISPLAY_AUDIO_PLAYER_VIEWS_DESC"
+             >
+        <option value="1">COM_PHOCACART_FIELD_VALUE_AUDIO_PLAYER_CATEGORY_VIEW</option>
+        <option value="2">COM_PHOCACART_FIELD_VALUE_AUDIO_PLAYER_ITEMS_VIEW</option>
+        <option value="3">COM_PHOCACART_FIELD_VALUE_AUDIO_PLAYER_ITEM_VIEW</option>
+      </field>
+
+      <field name="display_audio_player_dock" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_PHOCACART_FIELD_DISPLAY_AUDIO_PLAYER_DOCK_LABEL"
+             description="COM_PHOCACART_FIELD_DISPLAY_AUDIO_PLAYER_DOCK_DESC"
+             >
+        <option value="0">COM_PHOCACART_NO</option>
+        <option value="1">COM_PHOCACART_YES</option>
+      </field>
+
       <field name="display_external_link" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="COM_PHOCACART_FIELD_DISPLAY_EXTERNAL_LINK_LABEL"
              description="COM_PHOCACART_FIELD_DISPLAY_EXTERNAL_LINK_DESC">
         <option value="0">COM_PHOCACART_NO</option>

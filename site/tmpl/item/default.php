@@ -614,6 +614,7 @@ if (!empty($x) && isset($x->id) && (int)$x->id > 0) {
 		$d['id']				= (int)$x->id;
 		$d['publicplayfile']	= $x->public_play_file;
 		$d['pathpublicfile'] 	= $this->t['pathpublicfile'];
+		$d['display_audio_player'] = !empty($this->t['display_audio_player']);
 		$d['title']				= '';
 		if ($x->public_play_text != '') {
 			$d['title']			= $x->public_play_text;
@@ -1180,4 +1181,10 @@ if ($popupAskAQuestion == 2) {
 
 echo '<div>&nbsp;</div>';
 echo UtilsInfo::getInfo();
+
+// AUDIO PLAYER DOCK
+if (!empty($this->t['display_audio_player_dock'])) {
+	$layoutAudioDock = new FileLayout('audio_player_dock', null, ['component' => 'com_phocacart']);
+	echo $layoutAudioDock->render([]);
+}
 

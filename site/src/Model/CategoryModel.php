@@ -268,6 +268,7 @@ class CategoryModel extends BaseDatabaseModel
                 'a.stock', 'a.stock_calculation', 'a.min_quantity', 'a.min_multiple_quantity', 'a.max_quantity',
                 'a.stockstatus_a_id', 'a.stockstatus_n_id', 'a.date', 'a.sales', 'a.featured',
                 'a.external_id', 'a.unit_amount', 'a.unit_unit', 'a.external_link', 'a.external_text', 'a.price', 'a.gift_types',
+                'a.public_play_file', 'a.public_play_text',
                 'a.subscription_period', 'a.subscription_unit', 'a.subscription_signup_fee', 'a.subscription_renewal_discount', 'a.subscription_renewal_discount_calculation_type', 'a.subscription_grace_period_days'
             ];
 

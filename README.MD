@@ -110,7 +110,7 @@ If you need additional information beyond this GitHub repository, further docume
 ### Version (Joomla! 6.x)
 6.2.0
 ### Version (Joomla! 7.x)
-7.0.0Alpha3
+7.0.0Alpha4
 
 ### License
 

@@ -20,6 +20,7 @@ use Phoca\Component\Phocacart\Administrator\Path\Path as PhocaPath;
 use Phoca\Component\Phocacart\Administrator\Route\Route as PhocaRoute;
 use Phoca\Component\Phocacart\Administrator\Text\Text as PhocaText;
 use Phoca\Component\Phocacart\Administrator\Utils\Utils;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Associations;
 use Joomla\CMS\Language\Text;
@@ -874,6 +875,67 @@ $app = Factory::getApplication();
         }
         return '';
 
+    }
+
+    /**
+     * Returns true when the interactive audio player is enabled for the given view type.
+     * View types: 1 = Category view, 2 = Items view, 3 = Item (product detail) view.
+     */
+    public static function isAudioPlayerEnabled(int $viewType): bool
+    {
+        $params = ComponentHelper::getParams('com_phocacart');
+
+        if ((int)$params->get('display_audio_player', 0) !== 1) {
+            return false;
+        }
+
+        $rawViews = $params->get('display_audio_player_views', [3]);
+        if (is_string($rawViews)) {
+            $views = array_map('intval', array_filter(explode(',', $rawViews), 'strlen'));
+        } else {
+            $views = array_map('intval', (array)$rawViews);
+        }
+
+        return in_array($viewType, $views, true);
+    }
+
+    /**
+     * Returns true when the bottom dock player is enabled.
+     */
+    public static function isAudioDockEnabled(): bool
+    {
+        $params = ComponentHelper::getParams('com_phocacart');
+        return (int)$params->get('display_audio_player', 0) === 1
+            && (int)$params->get('display_audio_player_dock', 0) === 1;
+    }
+
+    /**
+     * Registers and loads the audio player CSS and JS assets once per page.
+     * Also injects localized strings via Joomla script options (phLangPCAudio).
+     */
+    public static function renderAudioPlayerAssets(): void
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+
+        $app = Factory::getApplication();
+        $doc = $app->getDocument();
+
+        $oLang = [
+            'play'      => Text::_('COM_PHOCACART_AUDIO_PLAY'),
+            'pause'     => Text::_('COM_PHOCACART_AUDIO_PAUSE'),
+            'of'        => Text::_('COM_PHOCACART_AUDIO_OF'),
+            'loadError' => Text::_('COM_PHOCACART_AUDIO_LOAD_ERROR'),
+        ];
+
+        $doc->addScriptOptions('phLangPCAudio', $oLang);
+
+        $wa = $doc->getWebAssetManager();
+        $wa->registerAndUseStyle('com_phocacart.audioplayer.css', 'media/com_phocacart/js/audioplayer/phocaaudioplayer.css', ['version' => 'auto']);
+        $wa->registerAndUseScript('com_phocacart.audioplayer.js', 'media/com_phocacart/js/audioplayer/phocaaudioplayer.js', ['version' => 'auto'], ['defer' => true]);
     }
 
 }

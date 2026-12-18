@@ -489,6 +489,20 @@ $layoutIG = new FileLayout('items_grid', null, ['component' => 'com_phocacart'])
 			$dL['manufacturer'] .= Manufacturer::getManufacturerRendered((int)$v->manufacturerid, $v->manufacturertitle, $v->manufactureralias, $t['manufacturer_alias'], $t['category_display_manufacturer'], 0, '');
 		}
 
+		// AUDIO PLAYER
+		$dL['audio_player'] = '';
+		if (!empty($t['display_file_play']) && !empty($t['display_audio_player']) && isset($v->public_play_file) && $v->public_play_file != '' && isset($t['pathpublicfile'])) {
+			$dAP = [];
+			$dAP['id']                 = (int)$v->id;
+			$dAP['publicplayfile']     = $v->public_play_file;
+			$dAP['pathpublicfile']     = $t['pathpublicfile'];
+			$dAP['display_audio_player'] = true;
+			$dAP['title']              = isset($v->public_play_text) ? $v->public_play_text : '';
+			$layoutAudioPlayer = new FileLayout('product_play', null, ['component' => 'com_phocacart']);
+			$dL['audio_player'] = $layoutAudioPlayer->render($dAP);
+			$audioTrackCount = ($audioTrackCount ?? 0) + 1;
+		}
+
 		if ($lt == 'list') {
 			echo $layoutIL->render($dL);
 		} else if ( $lt == 'gridlist') {
@@ -512,6 +526,12 @@ $layoutIG = new FileLayout('items_grid', null, ['component' => 'com_phocacart'])
 	echo '<div class="ph-cb '.($viewType === 'Items' ? $lt : '').'"></div>';
 
 	echo $renderPagination($t);
+
+	// AUDIO PLAYER DOCK — rendered once after all products if dock is enabled and at least one track was shown
+	if (!empty($t['display_audio_player_dock']) && !empty($audioTrackCount)) {
+		$layoutAudioDock = new FileLayout('audio_player_dock', null, ['component' => 'com_phocacart']);
+		echo $layoutAudioDock->render([]);
+	}
 
 	echo '</div>'. "\n"; // end items
 $state->categoryId = $t['categoryid'];
