@@ -105,20 +105,17 @@ $app = Factory::getApplication();
 		}
 
 		if (!$app->isClient('administrator')) {
-			if ((int)$user->id < 1 && $token == '') {
-				PhocaLog::add(2, 'Render E-Invoice - ERROR', (int)$id, Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND') . 'User not found');
-				echo Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND');
-				return;
-			}
-			if ($user->id != $common->user_id && $token == '') {
-				PhocaLog::add(2, 'Render E-Invoice - ERROR', (int)$id, Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND') . 'User doesn\'t match');
-				echo Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND');
-				return;
-			}
-			if ((int)$user->id < 1 && $token != '' && ($token != $common->order_token)) {
-				PhocaLog::add(2, 'Render E-Invoice - ERROR', (int)$id, Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND') . 'Token doesn\'t match');
-				echo Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND');
-				return;
+			// ACCESS: the logged-in owner of the order OR anyone (guest or logged-in) who supplies the valid order token
+			$isOwner = ((int)$user->id > 0 && isset($common->user_id) && (int)$user->id === (int)$common->user_id);
+
+			if (!$isOwner) {
+				$orderToken = isset($common->order_token) ? (string)$common->order_token : '';
+
+				if ((string)$token === '' || $orderToken === '' || !hash_equals($orderToken, (string)$token)) {
+					PhocaLog::add(2, 'Render E-Invoice - ERROR', (int)$id, Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND') . 'User or token doesn\'t match');
+					echo Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND');
+					return;
+				}
 			}
 		}
 
