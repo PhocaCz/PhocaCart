@@ -50,7 +50,7 @@ class ManufacturerModel extends AdminModel
             'title_long',
             'link',
             'description',
-            'booking_button_text',
+            //'booking_button_text',
             'metatitle',
             'metakey',
             'metadesc',
