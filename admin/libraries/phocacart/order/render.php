@@ -116,24 +116,17 @@ class PhocacartOrderRender
 					die (Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND'));
 				}
 
-				if ((int)$user->id < 1 && $token == '') {
-					PhocacartLog::add(2, 'Render Order - ERROR', (int)$id, Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND') . 'User not found (1)');
+				// ACCESS: the logged-in owner of the order OR anyone (guest or logged-in) who supplies the valid order token.
+				// A token is only compared when the owner check fails, and a non-empty token never replaces the owner check for other users.
+				$isOwner = ((int)$user->id > 0 && isset($d['common']->user_id) && (int)$user->id === (int)$d['common']->user_id);
 
-					// Add some debug here including debug_print_backtrace(); too see the flow which comes to this error - if from status or from view
+				if (!$isOwner) {
+					$orderToken = isset($d['common']->order_token) ? (string)$d['common']->order_token : '';
 
-					die (Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND'));
-				}
-				if (!isset($d['common']->user_id) && $token == '') {
-					PhocacartLog::add(2, 'Render Order - ERROR', (int)$id, Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND') . 'User not found (2)');
-					die (Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND'));
-				}
-				if ($user->id != $d['common']->user_id && $token == '') {
-					PhocacartLog::add(2, 'Render Order - ERROR', (int)$id, Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND') . 'User doesn\'t match');
-					die (Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND'));
-				}
-				if ((int)$user->id < 1 && $token != '' && ($token != $d['common']->order_token)) {
-					PhocacartLog::add(2, 'Render Order - ERROR', (int)$id, Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND') . 'Token doesn\'t match');
-					die (Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND'));
+					if ((string)$token === '' || $orderToken === '' || !hash_equals($orderToken, (string)$token)) {
+						PhocacartLog::add(2, 'Render Order - ERROR', (int)$id, Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND') . 'User or token doesn\'t match');
+						die (Text::_('COM_PHOCACART_ERROR_NO_ORDER_FOUND'));
+					}
 				}
 			}
 

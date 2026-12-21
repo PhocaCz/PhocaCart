@@ -905,10 +905,15 @@ class PhocacartOrderStatus
         // $orderToken is set in case we will not check the user:
         // - in case of guest users
         // - in case of payment method server contacts the server to change the status
-        if ($orderToken != '' && $orderToken == $common->order_token && $guest) {
+        // Strict (timing-safe) token comparison, an empty token or an order without a token never matches
+        $tokenMatches = ($orderToken !== ''
+            && isset($common->order_token) && (string)$common->order_token !== ''
+            && hash_equals((string)$common->order_token, (string)$orderToken));
+
+        if ($tokenMatches && $guest) {
             // User is guest - not logged-in user run this script
             return true;
-        } else if ($orderToken != '' && $orderToken == $common->order_token) {
+        } else if ($tokenMatches) {
             // Payment method server returned status which will change order status - payment method runs this script
             return true;
         } else if ($user->id == $common->user_id) {

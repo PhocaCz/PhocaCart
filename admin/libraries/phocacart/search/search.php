@@ -302,6 +302,20 @@ class PhocacartSearch
         ];
     }
 
+    private static function isValidAlias($alias): bool
+    {
+        if (!is_string($alias) && !is_numeric($alias)) {
+            return false;
+        }
+
+        $alias = trim((string) $alias);
+        if ($alias === '' || strlen($alias) > 255) {
+            return false;
+        }
+
+        return preg_match('/^[\p{L}\p{N}._-]+$/u', $alias) === 1;
+    }
+
     private static function getSqlPartsArray($searchArea, $value, $searchParams = []): array
     {
         $where = '';
@@ -311,90 +325,126 @@ class PhocacartSearch
         $inA = [];
         $inAS = [];
 
+        $maxKeys   = 20;
+        $maxValues = 15;
+        $maxJoins  = 15;
+
         if (is_array($value) && $value) {
 
             $iS = 0;
             $iA = 0;
+            $keyCount = 0;
             foreach ($value as $k => $v) {
-                $a = explode(',', $v);
-                $a = array_unique($a);
+                if ($keyCount >= $maxKeys) {
+                    break;
+                }
+
+                $k = trim((string) $k);
+                if (!self::isValidAlias($k)) {
+                    continue;
+                }
+
+                if (!is_string($v) && !is_numeric($v)) {
+                    continue;
+                }
+
+                $rawValues = explode(',', (string) $v);
+                $a = [];
+                foreach ($rawValues as $rawVal) {
+                    $rawVal = trim($rawVal);
+                    if (self::isValidAlias($rawVal)) {
+                        $a[] = $rawVal;
+                    }
+                }
+                $a = array_values(array_unique($a));
+                if (empty($a)) {
+                    continue;
+                }
+                if (count($a) > $maxValues) {
+                    $a = array_slice($a, 0, $maxValues);
+                }
+
+                $keyCount++;
 
                 $aQuoted = [];
                 foreach ($a as $vQ) {
                     $aQuoted[] = $db->quote($vQ);
                 }
 
-                if ($k && $v) {
-                    if ($searchArea == 'a') {
+                if ($searchArea == 'a') {
 
 
-                        // Attributes
-                        // QUERY METHOD ANY (product to display must include one of selected attributes)
-                        if (I18nHelper::useI18n()) {
-                            ///$inA[] = '(coalesce(i18n_at2.alias, at2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_v2.alias, v2.alias) IN (' . '\'' . implode('\',\'', $a) . '\'' . '))';
-                            $inA[] = '(coalesce(i18n_at2.alias, at2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_v2.alias, v2.alias) IN (' . implode(',', $aQuoted) . '))';
-                        } else {
-                            ///$inA[] = '(at2.alias = ' . $db->quote($k) . ' AND v2.alias IN (' . '\'' . implode('\',\'', $a) . '\'' . '))';
-                            $inA[] = '(at2.alias = ' . $db->quote($k) . ' AND v2.alias IN (' . implode(',', $aQuoted) . '))';
-                        }
-
-
-                        // QUERY METHOD ALL (product to display must include all attributes togehter)
-                        $i = 0;
-                        foreach ($a as $v2) {
-
-                            if (I18nHelper::useI18n()) {
-                                ///$inAS[$iA] = 'coalesce(i18n_at2.alias, at2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_v2x'.$iA.'.alias, v2x'.$iA.'.alias) = "' . $v2 . '"';
-                                $inAS[$iA] = 'coalesce(i18n_at2.alias, at2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_v2x'.$iA.'.alias, v2x'.$iA.'.alias) = ' . $db->quote($v2);
-                            } else {
-                                ///$inAS[$iA] = 'at2.alias = ' . $db->quote($k) . ' AND v2x' . $iA . '.alias = "' . $v2 . '"';
-                                $inAS[$iA] = 'at2.alias = ' . $db->quote($k) . ' AND v2x' . $iA . '.alias = ' . $db->quote($v2);
-                            }
-
-                            $i++;
-                            $iA++;
-                        }
-                    }
-                    else if ($searchArea == 's') {
-                        // Specifications
-                        // QUERY METHOD ANY (product to display must include one of selected specifications)
-                        if (I18nHelper::useI18n()) {
-                            ///$inA[] = '(coalesce(i18n_s2.alias, s2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_s2.alias_value, s2.alias_value) IN (' . '\'' . implode('\',\'', $a) . '\'' . '))';
-                            $inA[] = '(coalesce(i18n_s2.alias, s2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_s2.alias_value, s2.alias_value) IN (' . implode(',', $aQuoted) . '))';
-                        } else {
-                            ///$inA[] = '(s2.alias = ' . $db->quote($k) . ' AND s2.alias_value IN (' . '\'' . implode('\',\'', $a) . '\'' . '))';
-                            $inA[] = '(s2.alias = ' . $db->quote($k) . ' AND s2.alias_value IN (' . implode(',', $aQuoted) . '))';
-                        }
-
-                        // QUERY METHOD ALL (product to display must include all specifications togehter)
-                        $i = 0;
-                        foreach ($a as $v2) {
-                            //$inAS[$i] = 's2x' . $i . '.alias = ' . $db->quote($k) . ' AND s2x' . $i . '.alias_value = "' . $v2 . '"';
-
-                            if (I18nHelper::useI18n()) {
-                                ///$inAS[$iS] = 'coalesce(i18n_s2x'.$iS.'.alias, s2x'.$iS.'.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_s2x'.$iS.'.alias_value, s2x'.$iS.'.alias_value) = "' . $v2 . '"';
-                                $inAS[$iS] = 'coalesce(i18n_s2x'.$iS.'.alias, s2x'.$iS.'.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_s2x'.$iS.'.alias_value, s2x'.$iS.'.alias_value) = ' . $db->quote($v2);
-                            } else {
-                                ///$inAS[$iS] = 's2x' . $iS . '.alias = ' . $db->quote($k) . ' AND s2x' . $iS . '.alias_value = "' . $v2 . '"';
-                                $inAS[$iS] = 's2x' . $iS . '.alias = ' . $db->quote($k) . ' AND s2x' . $iS . '.alias_value = ' . $db->quote($v2);
-                            }
-
-                            $i++;
-                            $iS++;
-
-                        }
+                    // Attributes
+                    // QUERY METHOD ANY (product to display must include one of selected attributes)
+                    if (I18nHelper::useI18n()) {
+                        ///$inA[] = '(coalesce(i18n_at2.alias, at2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_v2.alias, v2.alias) IN (' . '\'' . implode('\',\'', $a) . '\'' . '))';
+                        $inA[] = '(coalesce(i18n_at2.alias, at2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_v2.alias, v2.alias) IN (' . implode(',', $aQuoted) . '))';
+                    } else {
+                        ///$inA[] = '(at2.alias = ' . $db->quote($k) . ' AND v2.alias IN (' . '\'' . implode('\',\'', $a) . '\'' . '))';
+                        $inA[] = '(at2.alias = ' . $db->quote($k) . ' AND v2.alias IN (' . implode(',', $aQuoted) . '))';
                     }
 
+
+                    // QUERY METHOD ALL (product to display must include all attributes togehter)
+                    $i = 0;
+                    foreach ($a as $v2) {
+                        if ($iA >= $maxJoins) {
+                            break;
+                        }
+
+                        if (I18nHelper::useI18n()) {
+                            ///$inAS[$iA] = 'coalesce(i18n_at2.alias, at2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_v2x'.$iA.'.alias, v2x'.$iA.'.alias) = "' . $v2 . '"';
+                            $inAS[$iA] = 'coalesce(i18n_at2.alias, at2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_v2x'.$iA.'.alias, v2x'.$iA.'.alias) = ' . $db->quote($v2);
+                        } else {
+                            ///$inAS[$iA] = 'at2.alias = ' . $db->quote($k) . ' AND v2x' . $iA . '.alias = "' . $v2 . '"';
+                            $inAS[$iA] = 'at2.alias = ' . $db->quote($k) . ' AND v2x' . $iA . '.alias = ' . $db->quote($v2);
+                        }
+
+                        $i++;
+                        $iA++;
+                    }
+                }
+                else if ($searchArea == 's') {
+                    // Specifications
+                    // QUERY METHOD ANY (product to display must include one of selected specifications)
+                    if (I18nHelper::useI18n()) {
+                        ///$inA[] = '(coalesce(i18n_s2.alias, s2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_s2.alias_value, s2.alias_value) IN (' . '\'' . implode('\',\'', $a) . '\'' . '))';
+                        $inA[] = '(coalesce(i18n_s2.alias, s2.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_s2.alias_value, s2.alias_value) IN (' . implode(',', $aQuoted) . '))';
+                    } else {
+                        ///$inA[] = '(s2.alias = ' . $db->quote($k) . ' AND s2.alias_value IN (' . '\'' . implode('\',\'', $a) . '\'' . '))';
+                        $inA[] = '(s2.alias = ' . $db->quote($k) . ' AND s2.alias_value IN (' . implode(',', $aQuoted) . '))';
+                    }
+
+                    // QUERY METHOD ALL (product to display must include all specifications togehter)
+                    $i = 0;
+                    foreach ($a as $v2) {
+                        if ($iS >= $maxJoins) {
+                            break;
+                        }
+                        //$inAS[$i] = 's2x' . $i . '.alias = ' . $db->quote($k) . ' AND s2x' . $i . '.alias_value = "' . $v2 . '"';
+
+                        if (I18nHelper::useI18n()) {
+                            ///$inAS[$iS] = 'coalesce(i18n_s2x'.$iS.'.alias, s2x'.$iS.'.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_s2x'.$iS.'.alias_value, s2x'.$iS.'.alias_value) = "' . $v2 . '"';
+                            $inAS[$iS] = 'coalesce(i18n_s2x'.$iS.'.alias, s2x'.$iS.'.alias) = ' . $db->quote($k) . ' AND coalesce(i18n_s2x'.$iS.'.alias_value, s2x'.$iS.'.alias_value) = ' . $db->quote($v2);
+                        } else {
+                            ///$inAS[$iS] = 's2x' . $iS . '.alias = ' . $db->quote($k) . ' AND s2x' . $iS . '.alias_value = "' . $v2 . '"';
+                            $inAS[$iS] = 's2x' . $iS . '.alias = ' . $db->quote($k) . ' AND s2x' . $iS . '.alias_value = ' . $db->quote($v2);
+                        }
+
+                        $i++;
+                        $iS++;
+
+                    }
                 }
             }
         }
         $condition = $inA;
 
 
-        if ($condition != '') {
+        if (!empty($condition)) {
             switch ($searchArea) {
                 case 'a': // Attributes
-                    if ($searchParams['sql_filter_method_attribute'] == 1) {
+                    if (($searchParams['sql_filter_method_attribute'] ?? 0) == 1) {
                         // QUERY METHOD ALL (product to display must include all attributes togehter)
                         if (!empty($inAS)) {
                             $where = ' a.id IN (SELECT at2.product_id FROM #__phocacart_attributes AS at2';
@@ -444,7 +494,7 @@ class PhocacartSearch
                     break;
 
                 case 's': // Specifications
-                    if ($searchParams['sql_filter_method_specification'] == 1) {
+                    if (($searchParams['sql_filter_method_specification'] ?? 0) == 1) {
 
                         // QUERY METHOD ALL (product to display must include all specifications togehter)
                         if (!empty($inAS)) {

@@ -3,6 +3,15 @@
 	<changelog>
 		<element>com_phocacart</element>
 		<type>component</type>
+		<version>6.2.1</version>
+		<security>
+			<item><![CDATA[Order documents and e-invoice can be opened only by the order owner or with the valid order token]]></item>
+			<item><![CDATA[Order token is now compared strictly]]></item>
+		</security>
+	</changelog>
+	<changelog>
+		<element>com_phocacart</element>
+		<type>component</type>
 		<version>6.2.0</version>
 		<addition>
 			<item><![CDATA[Added support for Booking feature]]></item>
