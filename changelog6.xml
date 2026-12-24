@@ -3,6 +3,14 @@
 	<changelog>
 		<element>com_phocacart</element>
 		<type>component</type>
+		<version>6.2.2</version>
+		<change>
+			<item><![CDATA[Removed booking_button_text from i18n]]></item>
+		</change>
+	</changelog>
+	<changelog>
+		<element>com_phocacart</element>
+		<type>component</type>
 		<version>6.2.1</version>
 		<security>
 			<item><![CDATA[Order documents and e-invoice can be opened only by the order owner or with the valid order token]]></item>
