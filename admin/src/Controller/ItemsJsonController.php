@@ -17,6 +17,9 @@ use Joomla\CMS\Application\CMSWebApplicationInterface;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Response\JsonResponse;
+use Joomla\CMS\Session\Session;
+use Joomla\Utilities\ArrayHelper;
+use Phoca\Component\Phocacart\Administrator\Audio\Waveform;
 use Joomla\Database\DatabaseInterface;
 use Phoca\Component\Phocacart\Administrator\Html\Grid\HtmlGridHelper;
 use Phoca\Component\Phocacart\Administrator\MVC\Controller\Ajax\FeaturedControllerTrait;
@@ -29,6 +32,52 @@ class ItemsJsonController extends CommonsController
     {
         $model = parent::getModel($name, $prefix, array('ignore_request' => true));
         return $model;
+    }
+
+    /** AJAX: Public Files To Play of the selected items */
+    public function waveformList() {
+        $this->checkWaveformRequest();
+        $ids = ArrayHelper::toInteger($this->input->post->get('cid', array(), 'array'));
+
+        $list = array();
+        foreach (Waveform::getFiles($ids) as $file) {
+            $exists = Waveform::getPlayFilePath((string) $file->public_play_file) !== '';
+            $list[] = array(
+                'id'    => (int) $file->id,
+                'title' => $file->title,
+                'file'  => $file->public_play_file,
+                'url'   => $exists ? Waveform::getPlayFileUrl($file->public_play_file) : ''
+            );
+        }
+        $this->sendJson(new JsonResponse($list));
+    }
+
+    /** AJAX: save the graph of one file */
+    public function waveformSave() {
+        $this->checkWaveformRequest();
+        $id    = $this->input->post->getInt('id');
+        $peaks = explode(',', $this->input->post->getString('peaks', ''));
+
+        if (Waveform::store($id, $peaks)) {
+            $this->sendJson(new JsonResponse());
+        }
+        $this->sendJson(new JsonResponse(null, Text::_('COM_PHOCACART_WAVEFORM_ERROR_SAVE'), true));
+    }
+
+    private function checkWaveformRequest() {
+        if (!Session::checkToken()) {
+            $this->sendJson(new JsonResponse(null, Text::_('JINVALID_TOKEN'), true));
+        }
+        if (!$this->app->getIdentity()->authorise('core.edit', $this->option)) {
+            $this->sendJson(new JsonResponse(null, Text::_('JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED'), true));
+        }
+    }
+
+    private function sendJson(JsonResponse $response) {
+        $this->app->setHeader('Content-Type', 'application/json; charset=utf-8', true);
+        $this->app->sendHeaders();
+        echo $response;
+        $this->app->close();
     }
 
     public function search()

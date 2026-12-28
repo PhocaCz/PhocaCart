@@ -495,6 +495,7 @@ $layoutIG = new FileLayout('items_grid', null, ['component' => 'com_phocacart'])
 			$dAP = [];
 			$dAP['id']                 = (int)$v->id;
 			$dAP['publicplayfile']     = $v->public_play_file;
+			$dAP['params'] = (string) ($v->params ?? '');
 			$dAP['pathpublicfile']     = $t['pathpublicfile'];
 			$dAP['display_audio_player'] = true;
 			$dAP['title']              = isset($v->public_play_text) ? $v->public_play_text : '';

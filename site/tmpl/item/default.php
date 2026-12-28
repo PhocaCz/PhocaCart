@@ -613,6 +613,7 @@ if (!empty($x) && isset($x->id) && (int)$x->id > 0) {
 		$d['s']					= $this->s;
 		$d['id']				= (int)$x->id;
 		$d['publicplayfile']	= $x->public_play_file;
+		$d['params'] = (string) ($x->params ?? '');
 		$d['pathpublicfile'] 	= $this->t['pathpublicfile'];
 		$d['display_audio_player'] = !empty($this->t['display_audio_player']);
 		$d['title']				= '';

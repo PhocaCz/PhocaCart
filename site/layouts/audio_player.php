@@ -9,6 +9,7 @@
 defined('_JEXEC') or die();
 
 use Phoca\Component\Phocacart\Administrator\File\File as PhocaFile;
+use Phoca\Component\Phocacart\Administrator\Audio\Waveform;
 
 $d    = $displayData;
 $file = $d['publicplayfile'] ?? '';
@@ -60,6 +61,7 @@ $mimeMap = [
 ];
 $mime = $mimeMap[$ext] ?? 'audio/' . $ext;
 $src  = htmlspecialchars($path . $file, ENT_QUOTES, 'UTF-8');
+$peaks = Waveform::getPeaks($d['params'] ?? '', (string) $file);
 $seed = round(abs(sin($id * 7.3 + 1.0) * 9.0), 2);
 ?>
 <div class="pc-audio-wrap">
@@ -83,7 +85,7 @@ $seed = round(abs(sin($id * 7.3 + 1.0) * 9.0), 2);
                     aria-valuemin="0"
                     aria-valuemax="100"
                     aria-valuenow="0"
-                    data-seed="<?php echo $seed; ?>"></canvas>
+                    data-seed="<?php echo $seed; ?>"<?php if ($peaks) : ?> data-peaks="<?php echo implode(',', $peaks); ?>"<?php endif; ?>></canvas>
             <div class="pc-audio-times">
                 <span class="pc-audio-cur">0:00</span>
                 <span class="pc-audio-dur">0:00</span>

@@ -131,14 +131,26 @@ document.addEventListener('DOMContentLoaded', function () {
 		const usedWidth = barCount * barWidth + (barCount - 1) * gap;
 		const offset = (width - usedWidth) / 2;
 		const seed = Number(canvas.getAttribute('data-seed') || 0);
+		// Real waveform values (0-99) if they were created in administration
+		const data = canvas.getAttribute('data-peaks');
+		const peaks = data ? data.split(',').map(Number) : null;
 
 		for (let index = 0; index < barCount; index++) {
-			const amplitude = Math.abs(
-				Math.sin(index * 0.41 + seed) *
-				Math.cos(index * 0.13 + seed * 1.7) *
-				Math.sin(index * 0.071 + seed * 0.5)
-			);
-			const barHeight = Math.max(8, (0.2 + amplitude * 0.8) * height);
+			let barHeight;
+			if (peaks) {
+				const from = Math.floor(index * peaks.length / barCount);
+				const to = Math.max(from + 1, Math.floor((index + 1) * peaks.length / barCount));
+				const part = peaks.slice(from, to);
+				const average = part.reduce((sum, value) => sum + value, 0) / part.length;
+				barHeight = Math.max(3, average / 99 * height);
+			} else {
+				const amplitude = Math.abs(
+					Math.sin(index * 0.41 + seed) *
+					Math.cos(index * 0.13 + seed * 1.7) *
+					Math.sin(index * 0.071 + seed * 0.5)
+				);
+				barHeight = Math.max(8, (0.2 + amplitude * 0.8) * height);
+			}
 			const x = offset + index * (barWidth + gap);
 			const y = (height - barHeight) / 2;
 
@@ -254,6 +266,9 @@ document.addEventListener('DOMContentLoaded', function () {
 	/* ---------- State ---------- */
 	function setPlayingState(track, isPlaying) {
 		track.classList.toggle('is-playing', isPlaying);
+		if (isPlaying) {
+			track.classList.add('is-active');
+		}
 		const button = track.querySelector('.pc-audio-play');
 		const title = track.getAttribute('data-title') || '';
 
@@ -281,6 +296,11 @@ document.addEventListener('DOMContentLoaded', function () {
 			const wave = track.querySelector('.pc-audio-wave');
 			if (wave) {
 				dockWave.setAttribute('data-seed', wave.getAttribute('data-seed') || '0.6');
+				if (wave.hasAttribute('data-peaks')) {
+					dockWave.setAttribute('data-peaks', wave.getAttribute('data-peaks'));
+				} else {
+					dockWave.removeAttribute('data-peaks');
+				}
 			}
 			dock.classList.remove('is-playing');
 			dockPlay.classList.remove('is-on');
@@ -533,6 +553,13 @@ document.addEventListener('DOMContentLoaded', function () {
 		attachSeekHandlers(dockWave, function () {
 			return activeTrack || tracks[0];
 		});
+	}
+
+	// Show the first track in the dock right away, this is the one the dock button plays
+	if (hasDock) {
+		setActiveTrack(tracks[0]);
+		// Highlight the track only once it is played
+		tracks[0].classList.remove('is-active');
 	}
 
 	window.addEventListener('resize', drawAll);

@@ -162,6 +162,8 @@ class HtmlView extends BaseHtmlView
             }
 		}
 
+
+
 		// Add a batch button
 		if ($user->authorise('core.edit'))
 		{
@@ -181,6 +183,15 @@ class HtmlView extends BaseHtmlView
 			])
 			->icon('icon-image')
 			->listCheck(true);
+
+		if ($canDo->get('core.edit')) {
+			$childBar->standardButton('waveform')->text($this->t['l'].'_WAVEFORM_CREATE')->task($this->t['tasks'].'.waveform')->icon('icon-music')->listCheck(true);
+
+			foreach (['PROCESSING', 'CHANGED', 'SKIPPED', 'FAILED', 'DONE'] as $key) {
+				Text::script($this->t['l'].'_WAVEFORM_'.$key);
+			}
+			Factory::getApplication()->getDocument()->getWebAssetManager()->registerAndUseScript('com_phocacart.admin.waveform', 'media/com_phocacart/js/administrator/phocacartwaveform.js', ['version' => 'auto'], ['defer' => true], ['core']);
+		}
 
 		ToolbarHelper::divider();
 		ToolbarHelper::help( 'screen.'.$this->t['c'], true );
