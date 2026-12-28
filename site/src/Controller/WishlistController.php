@@ -69,6 +69,8 @@ class WishlistController extends FormController
 
 	public function setwatchdog()
     {
+        Session::checkToken('get') or jexit('Invalid Token');
+
         /** @var CMSWebApplicationInterface $app */
 $app = Factory::getApplication();
         $user = $app->getIdentity();
@@ -78,13 +80,12 @@ $app = Factory::getApplication();
         $catid = $this->input->get( 'catid', 0, 'int' );
         $return = $this->input->get('return', '', 'string');
 
-        if ($return) {
-            $return = base64_decode($return);
-        } else {
-            $return = Route::_(PhocaRoute::getItemRoute($id, $catid));
-        }
+        // Allow only URLs inside this site (prevents open redirect)
+        $return = (string) base64_decode($return, true);
 
-        $return = Route::_($return);
+        if (strpos($return, Uri::base()) !== 0) {
+            $return = Route::_(PhocaRoute::getItemRoute($id, $catid), false);
+        }
 
         if (!$params->get('watchdog_enable', 0)) {
             $app->enqueueMessage(Text::_('COM_PHOCACART_ERROR_WATCHDOG_NOT_ENABLED'), 'error');
@@ -103,7 +104,7 @@ $app = Factory::getApplication();
         $product = Product::getProductByProductId($id);
         if (!$product) {
             $app->enqueueMessage(Text::_('COM_PHOCACART_ERROR_WATCHDOG_PRODUCT'), 'error');
-            $this->setRedirect(Route::_('inex.php?option=com_phocacart'));
+            $this->setRedirect(Route::_('index.php?option=com_phocacart', false));
             $this->redirect();
             return;
         }

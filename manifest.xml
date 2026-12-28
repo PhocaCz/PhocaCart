@@ -82,13 +82,13 @@
 		<description><![CDATA[ Phoca Cart is a powerful, fully-featured e-commerce solution built natively for Joomla. ]]></description>
 		<element>com_phocacart</element>
 		<type>component</type>
-		<version>7.0.0Alpha6</version>
-		<infourl title="Phoca Cart 7.0.0Alpha6">http://www.phoca.cz/version/index.php?phocacart=7.0.0Alpha6</infourl>
+		<version>7.0.0Alpha7</version>
+		<infourl title="Phoca Cart 7.0.0Alpha7">http://www.phoca.cz/version/index.php?phocacart=7.0.0Alpha7</infourl>
 		<changelogurl>https://raw.githubusercontent.com/PhocaCz/PhocaCart/master/changelog7.xml</changelogurl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaCart/releases/download/7.0.0Alpha6/com_phocacart_v7.0.0Alpha6.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaCart/releases/download/7.0.0Alpha7/com_phocacart_v7.0.0Alpha7.zip</downloadurl>
 		</downloads>
-		<sha512>6751718d037c21acd8447d1373d9a281ae071d4a2f084ead0b3b309fd757bffbce7791168c496cb32bd3ebcc0c43c4affb56058dea1bdab6fab780803afc2c59</sha512>
+		<sha512>890a9a349fc1cc3f905a3e8c093eef0ab918ec44f788a76e1fdb857aba46723f5dfe254babcdd6b3d7de47d5273100dc79be99fa7c4bebb741aec5c86252da2e</sha512>
 		<tags>
 			<tag>stable</tag>
 		</tags>

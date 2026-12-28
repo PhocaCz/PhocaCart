@@ -13,15 +13,37 @@ use Joomla\Filesystem\Folder;
 use Joomla\Filesystem\File;
 use Joomla\Filesystem\Path;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Installer\InstallerAdapter;
+use Joomla\CMS\Installer\InstallerScriptInterface;
+use Joomla\CMS\Log\Log;
+use Joomla\Database\DatabaseInterface;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Phoca\Component\Phocacart\Administrator\Mail\MailHelper;
 use Phoca\Component\Phocacart\Administrator\Mail\MailTemplate;
-/* 
+/*
 // jimport( 'joomla.filesystem.folder' );
  */
-class com_phocacartInstallerScript
+return new class () implements InstallerScriptInterface
 {
+	/** First version using the new MVC structure */
+	private const NEW_MVC_VERSION = '7.0.0';
+
+	/** Obsolete files of the old MVC, relative to the component folder */
+	private const OBSOLETE_FILES = [
+		JPATH_ADMINISTRATOR => ['controller.php', 'phocacart.php'],
+		JPATH_SITE          => ['controller.php', 'phocacart.php', 'router.php'],
+	];
+
+	/** Obsolete folders of the old MVC, relative to the component folder */
+	private const OBSOLETE_FOLDERS = [
+		JPATH_ADMINISTRATOR => ['controllers', 'helpers', 'libraries', 'models', 'tables', 'views'],
+		JPATH_SITE          => ['controllers', 'helpers', 'models', 'tables', 'views'],
+	];
+
+	/** Version installed before the update, empty if unknown */
+	private string $previousVersion = '';
+
 
 	protected $extension 	= 'com_phocacart';
 	protected $updatetext 	= 'COM_PHOCACART_UPDATE_TEXT';
@@ -113,8 +135,8 @@ class com_phocacartInstallerScript
 
 	function enablePlugins() {
         // Enable plugins
-        $db = Factory::getContainer()->get('DatabaseDriver');
-        $query = $db->getQuery(true);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+        $query = $db->createQuery();
         $query->update('#__extensions');
         $query->set($db->quoteName('enabled') . ' = 1');
         $query->whereIn($db->quoteName('name'), $this->enablePlugins, \Joomla\Database\ParameterType::STRING);
@@ -124,7 +146,7 @@ class com_phocacartInstallerScript
         return true;
     }
 
-	function install($parent) {
+	public function install(InstallerAdapter $parent): bool {
 		$this->loadLanguage($parent);
 		$msg = $this->createFolders();
 		$this->enablePlugins();
@@ -132,13 +154,13 @@ class com_phocacartInstallerScript
 		return true;
 	}
 
-	function uninstall($parent) {
+	public function uninstall(InstallerAdapter $parent): bool {
 		return true;
 	}
 
     private function checkMailTemplates() {
-$db = Factory::getContainer()->get('DatabaseDriver');
-        $query = $db->getQuery(true)
+$db = Factory::getContainer()->get(DatabaseInterface::class);
+        $query = $db->createQuery()
             ->select('*')
             ->from('#__phocacart_order_statuses');
         $db->setQuery($query);
@@ -196,7 +218,7 @@ $db = Factory::getContainer()->get('DatabaseDriver');
         );
     }
 
-	function update($parent) {
+	public function update(InstallerAdapter $parent): bool {
 		$msg = $this->createFolders();
 		Factory::getApplication()->enqueueMessage($msg, 'message');
         $this->checkMailTemplates();
@@ -218,13 +240,23 @@ $db = Factory::getContainer()->get('DatabaseDriver');
 		return true;
 	}
 
-	function preflight($type, $parent) {
+	public function preflight(string $type, InstallerAdapter $parent): bool {
 		$this->loadLanguage($parent);
+
+		// Read the version now, the installer overwrites it in #__extensions later
+		if ($type === 'update') {
+			$this->previousVersion = $this->getInstalledVersion();
+		}
+
 		return true;
 	}
 
-	function postflight($type, $parent)  {
+	public function postflight(string $type, InstallerAdapter $parent): bool {
 		$this->loadLanguage($parent);
+
+		if ($type === 'update' && ($this->previousVersion === '' || version_compare($this->previousVersion, self::NEW_MVC_VERSION, '<'))) {
+			$this->deleteObsoleteItems();
+		}
 
 		if ($type == 'update' || $type == 'install') {
 
@@ -351,6 +383,74 @@ $o .= '</div>';
 		return true;
 	}
 
+
+	private function getInstalledVersion(): string
+	{
+		try {
+			$db    = Factory::getContainer()->get(DatabaseInterface::class);
+			$query = $db->createQuery()
+				->select($db->quoteName('manifest_cache'))
+				->from($db->quoteName('#__extensions'))
+				->where($db->quoteName('type') . ' = ' . $db->quote('component'))
+				->where($db->quoteName('element') . ' = ' . $db->quote($this->extension));
+
+			$data = json_decode((string) $db->setQuery($query)->loadResult(), true);
+
+			return \is_array($data) ? (string) ($data['version'] ?? '') : '';
+		} catch (\Throwable $e) {
+			$this->logError('Unable to read the previous version: ' . $e->getMessage());
+
+			return '';
+		}
+	}
+
+	private function deleteObsoleteItems(): void
+	{
+		foreach (self::OBSOLETE_FILES as $root => $files) {
+			foreach ($files as $file) {
+				$path = $root . '/components/' . $this->extension . '/' . $file;
+
+				if (!is_file($path)) {
+					continue;
+				}
+
+				try {
+					if (!File::delete($path)) {
+						$this->logError('Failed to delete obsolete file: ' . $path);
+					}
+				} catch (\Throwable $e) {
+					$this->logError('Error deleting file ' . $path . ': ' . $e->getMessage());
+				}
+			}
+		}
+
+		foreach (self::OBSOLETE_FOLDERS as $root => $folders) {
+			foreach ($folders as $folder) {
+				$path = $root . '/components/' . $this->extension . '/' . $folder;
+
+				if (!is_dir($path)) {
+					continue;
+				}
+
+				try {
+					if (!Folder::delete($path)) {
+						$this->logError('Failed to delete obsolete folder: ' . $path);
+					}
+				} catch (\Throwable $e) {
+					$this->logError('Error deleting folder ' . $path . ': ' . $e->getMessage());
+				}
+			}
+		}
+	}
+
+	private function logError(string $message): void
+	{
+		try {
+			Log::add($message, Log::WARNING, $this->extension);
+		} catch (\Throwable) {
+			// A logging failure must not break the update
+		}
+	}
 
 	function getStyle() {
 
@@ -559,4 +659,4 @@ a.upItemLink::before {
 }
 </style>";
 	}
-}
+};
