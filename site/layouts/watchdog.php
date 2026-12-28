@@ -11,6 +11,7 @@ defined('_JEXEC') or die();
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Phoca\PhocaCart\Tools\WatchDog;
 
@@ -30,7 +31,7 @@ if ($params->get('watchdog_enable', 0)) {
 <?php
     } else {
         $return = base64_encode(Uri::getInstance()->toString());
-        $link = Route::_('index.php?option=com_phocacart&task=wishlist.setwatchdog&id=' . $product->id . '&catid=' . $product->catid . '&return=' . $return);
+        $link = Route::_('index.php?option=com_phocacart&task=wishlist.setwatchdog&id=' . $product->id . '&catid=' . $product->catid . '&return=' . $return . '&' . Session::getFormToken() . '=1');
 ?>
       <div class="ph-watchdog">
         <a href="<?php echo $link ?>">

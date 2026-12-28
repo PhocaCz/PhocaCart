@@ -3,6 +3,18 @@
 	<changelog>
 		<element>com_phocacart</element>
 		<type>component</type>
+		<version>6.2.3</version>
+		<security>
+			<item><![CDATA[Improved security of request handling in the frontend]]></item>
+			<item><![CDATA[Improved validation of redirects]]></item>
+		</security>
+		<fix>
+			<item><![CDATA[Fixed minor bugs]]></item>
+		</fix>
+	</changelog>
+	<changelog>
+		<element>com_phocacart</element>
+		<type>component</type>
 		<version>6.2.2</version>
 		<change>
 			<item><![CDATA[Removed booking_button_text from i18n]]></item>
