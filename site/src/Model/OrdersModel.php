@@ -80,8 +80,11 @@ class OrdersModel extends BaseDatabaseModel
 		$wheres[] 	= ' o.published = 1';
 		if ($token != '') {
 			$wheres[]	= ' o.order_token = '.$this->_db->quote($token);
-		} else {
+		} else if ((int)$u->id > 0) {
 			$wheres[]	= ' o.user_id = '.(int)$u->id;
+		} else {
+			// Guest without token: never list guest orders (user_id = 0)
+			$wheres[]	= ' 1 = 0';
 		}
 		$wheres[]	= ' t.type = '.$this->_db->quote('brutto');
 

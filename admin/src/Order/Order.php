@@ -1290,8 +1290,8 @@ class Order
             // STOCK MOVEMENT (including a) Main Product, b) Product Variations method)
 
             // Change Status is not setting the status, it is about do getting info about status for sending emails, checking stock,
-            if ($guest) {
-                // Don't check the user (status.php, render.php)
+            if ($guest || (int)$d['user_id'] === 0) {
+                // Guest or anonymous (POS) order: there is no owner to check, prove access by the order token (status.php, render.php)
                 OrderStatus::changeStatus($row->id, $d['status_id'], $d['order_token']);// Notify user, notify others, emails send - will be decided in function
             } else {
                 OrderStatus::changeStatus($row->id, $d['status_id']);// Notify user, notify others, emails send - will be decided in function
@@ -3427,12 +3427,21 @@ $app = Factory::getApplication();
 			$orderToken = '';
 		}
 
+		$orderToken = (string)$orderToken;
+		$orderUser  = (int)$orderUser;
+
+		// ACCESS: either a valid order token or a logged-in owner.
+		// user_id = 0 means "guest order" and never identifies an owner.
+		if ($orderToken === '' && $orderUser <= 0) {
+			return null;
+		}
+
         $wheres		= [];
 		$wheres[] 	= ' o.published = 1';
-		if ($orderToken != '') {
+		if ($orderToken !== '') {
 			$wheres[]	= ' o.order_token = '.$db->quote($orderToken);
 		} else {
-			$wheres[]	= ' o.user_id = '.(int)$orderUser;
+			$wheres[]	= ' o.user_id = '.$orderUser;
 		}
 		$wheres[]	= ' t.type = '.$db->quote('brutto');
 
@@ -3454,6 +3463,12 @@ $app = Factory::getApplication();
 
 		$db->setQuery($query);
         $order = $db->loadAssoc();
+
+		// Database collation can be case-insensitive, so compare the token exactly
+		if ($order && $orderToken !== '' && !hash_equals((string)$order['order_token'], $orderToken)) {
+			return null;
+		}
+
         return $order;
 	}
 
