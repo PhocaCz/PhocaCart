@@ -3,6 +3,17 @@
 	<changelog>
 		<element>com_phocacart</element>
 		<type>component</type>
+		<version>6.2.4</version>
+		<security>
+			<item><![CDATA[Improved access check in the Right of Withdrawal view]]></item>
+		</security>
+		<change>
+			<item><![CDATA[Security hardening: orders list and order e-mail notifications]]></item>
+		</change>
+	</changelog>
+	<changelog>
+		<element>com_phocacart</element>
+		<type>component</type>
 		<version>6.2.3</version>
 		<security>
 			<item><![CDATA[Improved security of request handling in the frontend]]></item>

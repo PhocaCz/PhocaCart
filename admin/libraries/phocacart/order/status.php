@@ -916,7 +916,7 @@ class PhocacartOrderStatus
         } else if ($tokenMatches) {
             // Payment method server returned status which will change order status - payment method runs this script
             return true;
-        } else if ($user->id == $common->user_id) {
+        } else if ($user && (int)$user->id > 0 && (int)$user->id === (int)$common->user_id) {
             // User is the customer who made the order
             return true;
         }
