@@ -168,6 +168,21 @@ class PhocacartOrderRender
 			}
 		}
 
+		// Customer data ignores {phocapdf...} tags; the payment QR code is already built above
+		$noTags = static fn($v) => is_string($v) ? str_replace(['{', '}'], ['&#123;', '&#125;'], $v) : $v;
+
+		foreach (['b', 's'] as $k) {
+			if (!empty($d['bas'][$k])) {
+				$d['bas'][$k] = array_map($noTags, $d['bas'][$k]);
+			}
+		}
+
+		foreach ($d['preparereplace'] as $k => $v) {
+			if (in_array($k, ['name', 'email', 'customercomment'], true) || str_starts_with((string) $k, 'shippingbranch')) {
+				$d['preparereplace'][$k] = $noTags($v);
+			}
+		}
+
 		return $layout->render($d);
 	}
 }

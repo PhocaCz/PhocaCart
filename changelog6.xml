@@ -3,6 +3,14 @@
 	<changelog>
 		<element>com_phocacart</element>
 		<type>component</type>
+		<version>6.2.5</version>
+		<note>
+			<item><![CDATA[Ready for Phoca PDF 6.2]]></item>
+		</note>
+	</changelog>
+	<changelog>
+		<element>com_phocacart</element>
+		<type>component</type>
 		<version>6.2.4</version>
 		<security>
 			<item><![CDATA[Improved access check in the Right of Withdrawal view]]></item>
